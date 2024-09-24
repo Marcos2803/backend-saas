@@ -1,0 +1,6 @@
+@alcateiasolucoesemtecnologia.WebApi.Barbearia_HostAddress = http://localhost:5228
+
+GET {{alcateiasolucoesemtecnologia.WebApi.Barbearia_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
