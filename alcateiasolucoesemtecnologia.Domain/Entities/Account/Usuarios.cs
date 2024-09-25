@@ -6,6 +6,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
     {
         public string? PrimeiroNome { get; set; }
         public string? UltimoNome { get;set; }
-        public int TipoConta { get; set; }
+        public int TipoContaId { get; set; }
+        public TipoConta? TipoConta { get; set; }
     }
 }

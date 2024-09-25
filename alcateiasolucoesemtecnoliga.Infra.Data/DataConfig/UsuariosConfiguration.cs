@@ -20,6 +20,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
             builder.Property(x => x.UltimoNome)
                .HasColumnType("varchar(100)")
                .IsRequired();
+
+            builder.HasOne(x => x.TipoConta)
+                .WithMany(x=>x.Usuarios)
+                .HasPrincipalKey(x=>x.Tipo);
         }
     }
 }
