@@ -11,7 +11,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         {
                 
         }
-
+        public DbSet<Usuarios> usuarios { get; set; }   
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.Entity<Usuarios>(new UsuariosConfiguration().Configure);
