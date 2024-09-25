@@ -16,6 +16,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.Entity<Usuarios>(new UsuariosConfiguration().Configure);
+            builder.Entity<TipoConta>(new TipoContaConfiguration().Configure);
             base.OnModelCreating(builder);
         }
     }
