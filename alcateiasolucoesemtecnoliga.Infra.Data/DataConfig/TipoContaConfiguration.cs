@@ -15,7 +15,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                 .IsRequired();
 
             builder.Property(x => x.Descricao)
-              .HasColumnType("varchar(50)")
+              .HasColumnType("varchar(200)")
               .IsRequired();
 
             builder.HasMany(x => x.Usuarios)

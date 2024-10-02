@@ -7,7 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Repository\Base\" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\alcateiasolucoesemtecnoliga.Infra.Data\alcateiasolucoesemtecnoliga.Infra.Data.csproj" />
+    <ProjectReference Include="..\alcateiasolucoesemtecnologia.Domain\alcateiasolucoesemtecnologia.Domain.csproj" />
   </ItemGroup>
 
 </Project>
