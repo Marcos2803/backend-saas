@@ -155,6 +155,45 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Profiles", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Bairro")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CaminhoAvatar")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Cidade")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Endereco")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Estado")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UsuariosId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuariosId");
+
+                    b.ToTable("Profiles", (string)null);
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.TipoConta", b =>
                 {
                     b.Property<int>("Id")
@@ -189,6 +228,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DataCadastro")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -257,6 +299,26 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.LogsError", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataLog")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("varchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LogsError", (string)null);
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -308,6 +370,15 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Profiles", b =>
+                {
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", "Usuarios")
+                        .WithMany("Profiles")
+                        .HasForeignKey("UsuariosId");
+
+                    b.Navigation("Usuarios");
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", b =>
                 {
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.TipoConta", "TipoConta")
@@ -322,6 +393,11 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.TipoConta", b =>
                 {
                     b.Navigation("Usuarios");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", b =>
+                {
+                    b.Navigation("Profiles");
                 });
 #pragma warning restore 612, 618
         }

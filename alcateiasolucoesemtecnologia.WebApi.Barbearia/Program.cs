@@ -1,30 +1,116 @@
 using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
+using alcateiasolucoesemtecnologia.Domain.Configurations;
+using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+using alcateiasolucoesemtecnologia.Domain.Intefaces;
+using alcateiasolucoesemtecnologia.Repositories.Repository;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+var environment = builder.Environment;
+var envName = builder.Environment.EnvironmentName;
+
+builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+    .AddJsonFile($"appsettings.{envName}.json", optional: true, reloadOnChange: true);
+
 if (string.IsNullOrEmpty(connectionString))
 {
     throw new InvalidOperationException("A string de conexão 'DefaultConnection' não foi encontrada.");
 }
 
-builder.Services.AddDbContext<DataContexto>(option =>
+builder.Services.AddDbContext<DataContexto>(options =>
 {
-    option.UseSqlServer(connectionString, sqlOptions =>
+   
+    options.UseSqlServer(connectionString, sqlOptions =>
     {
         sqlOptions.MigrationsAssembly("DataContexto");
         sqlOptions.EnableRetryOnFailure(5);
     });
 });
+
+builder.Services.AddAuthentication(x =>
+{
+    x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(x =>
+{
+
+    x.RequireHttpsMetadata = false;
+    x.SaveToken = true;
+    x.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        //IssuerSigningKey = new SymmetricSecurityKey(secret),
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidAudience = builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes("secret")),
+        // ClockSkew = TimeSpan.FromHours(1)
+    };
+});
+
+builder.Services.AddIdentity<Usuarios, IdentityRole>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = true;
+
+    options.Lockout.AllowedForNewUsers = true;
+    options.Password.RequireDigit = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredLength = 6;
+
+    //Logout configuração
+
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+    options.Lockout.MaxFailedAccessAttempts = 3;
+    options.Lockout.AllowedForNewUsers = true;
+}).AddEntityFrameworkStores<DataContexto>()
+  .AddDefaultTokenProviders(); 
+
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Alcatéia Sistema de gestão de sistemas",
+        Description = "Api responsável por gerenciamento de autenticação e regras de negocio",
+        Contact = new OpenApiContact() { Name = "Alcatéia Sistema de Gestão", Email = "lemosinfotec@gmail.com" },
+        Version = "v1"
+    });
+});
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+builder.Services.AddSwaggerAutorizeConfiguration();
+builder.Services.AddAutoMapper(typeof(Program));
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowSpecificOrigins", builder =>
+    {
+        builder.WithOrigins("https://localhost:3000", "https://localhost:3001")
+               .AllowAnyHeader()
+               .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
+
+app.UseCors("AllowSpecificOrigins");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -35,6 +121,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

@@ -25,7 +25,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "alcateiasolucoesemtecnologi
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "5.UI", "5.UI", "{804A2D83-7A81-4FCF-9DA4-1520E82DC830}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "alcateriasolucoesemtecnologia.UI.Web", "alcateriasolucoesemtecnologia.UI.Web\alcateriasolucoesemtecnologia.UI.Web.csproj", "{0B521364-54FA-4507-A518-DCE489D479EB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "alcateriasolucoesemtecnologia.UI.Web", "alcateriasolucoesemtecnologia.UI.Web\alcateriasolucoesemtecnologia.UI.Web.csproj", "{0B521364-54FA-4507-A518-DCE489D479EB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,0 +1,14 @@
+﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
+using AutoMapper;
+
+namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Mappgin
+{
+    public class MappginProfile:Profile
+    {
+        public MappginProfile()
+        {
+            CreateMap<UsuariosSignUpViewModels, Usuarios>().ReverseMap();
+        }
+    }
+}
