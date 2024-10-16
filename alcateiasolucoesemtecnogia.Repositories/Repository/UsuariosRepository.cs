@@ -1,6 +1,11 @@
-﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+﻿using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
+using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using System.Data;
+using System.Security.Claims;
 
 namespace alcateiasolucoesemtecnologia.Repositories.Repository
 {
@@ -8,10 +13,14 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
     {
         private readonly UserManager<Usuarios> _userManager;
         private readonly SignInManager<Usuarios> _signInManager;
-        public UsuariosRepository(UserManager<Usuarios> userManager, SignInManager<Usuarios> signInManager)
+        private readonly DataContexto _dataContexto;
+
+        public UsuariosRepository(UserManager<Usuarios> userManager, 
+            SignInManager<Usuarios> signInManager, DataContexto dataContexto)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _dataContexto = dataContexto;
         }
         public Task<IdentityResult> AddToRoleAsync(Usuarios user, string role)
         {
@@ -50,7 +59,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
 
         public async Task<Usuarios> FindUserByIdAsync(string userId)
         {
-            return await _userManager.FindByIdAsync(userId); 
+            return await _dataContexto.usuarios.FirstOrDefaultAsync(u => u.Id == userId);//_userManager.FindByIdAsync(userId); 
         }
 
         public async Task<Usuarios> FindUserByNameAsync(string userName)
@@ -68,9 +77,21 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             return await _userManager.GenerateEmailConfirmationTokenAsync(user);
         }
 
+        public async Task<IList<Claim>> GetClaimsAsync(Usuarios user)
+        {
+            
+            return await _userManager.GetClaimsAsync(user);
+        }
+
         public async Task<IList<string>> GetRolesAsync(Usuarios user)
         {
-            return await _userManager.GetRolesAsync(user);
+            var result = await _userManager.GetRolesAsync(user);
+            if (result.Any())
+            {
+                return result;
+            }
+            return new List<string>();
+            
         }
 
         public async Task<bool> IsEmailConfirmedAsync(Usuarios user)

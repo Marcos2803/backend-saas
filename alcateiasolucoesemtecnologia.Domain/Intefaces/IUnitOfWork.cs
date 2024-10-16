@@ -1,4 +1,5 @@
 ﻿using alcateiasolucoesemtecnologia.Domain.Intefaces.Base;
+using alcateiasolucoesemtecnologia.Domain.Jwt;
 
 namespace alcateiasolucoesemtecnologia.Domain.Intefaces
 {
@@ -7,6 +8,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IBaseRepository<T> BaseRepository<T>() where T : class;
         IUsuariosRepository UsuariosRepository { get; }
         ILogsErrorRepository LogErrorRepository { get; }
+        IGenerateJwtTokenrRepository GenerateJwtTokenrRepository { get; }
         
         Task Save();
     }

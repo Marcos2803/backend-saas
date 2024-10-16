@@ -1,5 +1,6 @@
 ﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 
 namespace alcateiasolucoesemtecnologia.Domain.Intefaces
 {
@@ -17,6 +18,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         Task<IdentityResult> ChangePasswordAsync(Usuarios users, string oldPassword, string newPassword);
         Task<bool> CheckPasswordAsync(Usuarios user, string password);
         Task<IList<string>> GetRolesAsync(Usuarios user);
+        Task<IList<Claim>> GetClaimsAsync(Usuarios user);
         Task<IdentityResult> AddToRoleAsync(Usuarios user, string role);
         Task<IdentityResult> RemoveFromRoleAsync(Usuarios user, string role);
         Task<IdentityResult> RemoveUserAsync(Usuarios user);

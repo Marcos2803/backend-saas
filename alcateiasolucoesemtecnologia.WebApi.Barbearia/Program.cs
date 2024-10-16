@@ -2,7 +2,9 @@ using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
 using alcateiasolucoesemtecnologia.Domain.Configurations;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
+using alcateiasolucoesemtecnologia.Domain.Jwt;
 using alcateiasolucoesemtecnologia.Repositories.Repository;
+using alcateiasolucoesemtecnologia.Repositories.Repository.Jwt;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -44,19 +46,18 @@ builder.Services.AddAuthentication(x =>
 .AddJwtBearer(x =>
 {
 
-    x.RequireHttpsMetadata = false;
+    x.RequireHttpsMetadata = true;
     x.SaveToken = true;
     x.TokenValidationParameters = new TokenValidationParameters
     {
         ValidateIssuerSigningKey = true,
-        //IssuerSigningKey = new SymmetricSecurityKey(secret),
-        ValidateIssuer = false,
-        ValidateAudience = false,
+        ValidateIssuer = true,
+        ValidateAudience = true,
         ValidateLifetime = true,
         ValidIssuer = builder.Configuration["Jwt:Issuer"],
         ValidAudience = builder.Configuration["Jwt:Audience"],
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes("secret")),
-        // ClockSkew = TimeSpan.FromHours(1)
+        ClockSkew = TimeSpan.FromHours(3)
     };
 });
 
@@ -91,11 +92,30 @@ builder.Services.AddSwaggerGen(c =>
         Contact = new OpenApiContact() { Name = "Alcatéia Sistema de Gestão", Email = "lemosinfotec@gmail.com" },
         Version = "v1"
     });
+
+    var securityScheme = new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat ="JWT",
+        In = ParameterLocation.Header,
+        Description = "Insira o token JWT no campo de texto: Bearer {token}"
+    };
+
+    var securityRequirement = new OpenApiSecurityRequirement
+    {
+        { securityScheme, new[] { "Bearer" } }
+    };
+
+    c.AddSecurityDefinition("Bearer", securityScheme);
+    c.AddSecurityRequirement(securityRequirement);
 });
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenRepository>();
 
-builder.Services.AddSwaggerAutorizeConfiguration();
+//builder.Services.AddSwaggerAutorizeConfiguration();
 builder.Services.AddAutoMapper(typeof(Program));
 
 builder.Services.AddCors(options =>

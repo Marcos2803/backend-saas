@@ -10,13 +10,13 @@ namespace alcateiasolucoesemtecnologia.Domain.Configurations
 {
     public static class SwaggerConfig
     {
-       public static void AddSwaggerAutorizeConfiguration(this IServiceCollection services)
+        public static void AddSwaggerAutorizeConfiguration(this IServiceCollection services)
         {
             object value = services.AddSwaggerGen(c =>
             {
                 c.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
                 {
-                   
+
                     Description = @"JWT Authorization header using the Bearer scheme. \r\n\r\n 
                   Enter 'Bearer' [space] and then your token in the text input below.
                   \r\n\r\nExample: 'Bearer 12345abcdef'",
