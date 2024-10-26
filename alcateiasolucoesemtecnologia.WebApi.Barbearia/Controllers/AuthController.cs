@@ -1,17 +1,15 @@
-﻿using alcateiasolucoesemtecnologia.Domain.Entities;
-using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Enumerables;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
+using alcateiasolucoesemtecnologia.Domain.Messages;
 using alcateiasolucoesemtecnologia.Domain.MessagesErros;
 using alcateiasolucoesemtecnologia.Domain.Services;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Newtonsoft.Json;
 using System.IdentityModel.Tokens.Jwt;
-using System.Text.Json;
+using System.Net;
 
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
@@ -24,15 +22,17 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public AuthController(IUnitOfWork unitOfWork, 
-            IMapper mapper, 
+
+        public AuthController(IUnitOfWork unitOfWork,
+            IMapper mapper,
             IHttpContextAccessor httpContextAccessor
-            
+
             )
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+
         }
         [AllowAnonymous]
         [HttpPost("SignUp")]
@@ -40,28 +40,30 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         {
             try
             {
-               
+
                 var mapper = _mapper.Map<Usuarios>(models);
                 var ExistUser = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(models.Email);
-                if (ExistUser == null) {
+                if (ExistUser == null)
+                {
                     mapper.DataCadastro = DateTime.Now;
                     mapper.TipoContaId = (int)TipoContaEnum.GUEST;
                     mapper.PasswordHash = models.Senha;
                     mapper.UserName = models.Email;
 
-                    if(models.Senha != models.ConfirmeSenha)
+                    if (models.Senha != models.ConfirmeSenha)
                     {
                         return BadRequest(ErrorMessages.CustomMessage("As senhas não conferem"));
                     }
 
                     var result = await _unitOfWork.UsuariosRepository.CreateUserAsync(mapper, models.Senha);
-                    if (result.Succeeded) {
+                    if (result.Succeeded)
+                    {
 
                         var token = await _unitOfWork.UsuariosRepository.GenerateEmailConfirmationTokenAsync(mapper);
                     }
                     else
                     {
-                        foreach(var erro in result.Errors)
+                        foreach (var erro in result.Errors)
                         {
                             return BadRequest(ErrorMessages.CustomMessage(erro.Description));
                         }
@@ -82,7 +84,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
 
 
-                
+
             }
             catch (Exception ex)
             {
@@ -108,6 +110,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
                 var mapper = _mapper.Map<Usuarios>(model);
                 var ckeckUser = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(model.UserName);
+
                 if (ckeckUser == null)
                 {
                     return Unauthorized(ErrorMessages.CustomMessage("Usuário não autorizado! Usuário não encontrado!"));
@@ -116,6 +119,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 {
                     return Unauthorized("E-mail não confirmado.");
                 }
+
                 var result = await _unitOfWork.UsuariosRepository.SignInManager(mapper, model.Password);
                 if (result.Succeeded)
                 {
@@ -123,7 +127,8 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     var tokenHandler = new JwtSecurityTokenHandler();
                     var jsonToken = tokenHandler.ReadToken(token) as JwtSecurityToken;
                     return Ok(
-                        new {
+                        new
+                        {
                             token = token,
                             TokenExpiraEm = jsonToken?.ValidTo,
                             UserName = model.UserName,
@@ -138,45 +143,89 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
             catch (Exception ex)
             {
-
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "SignIn",
+                    ex.Message,
+                    null,
+                    httpContext
+                    );
             }
             return BadRequest();
         }
         [HttpPost("ChangePassWord")]
-        public async Task<IActionResult> ChangePassword()
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
         {
             try
             {
-                return Ok();
+                var result = await _unitOfWork.UsuariosRepository.FindUserByNameAsync(model.Email);
+                if (result != null)
+                {
+                    var map = _mapper.Map<Usuarios>(model);
+                    await _unitOfWork.UsuariosRepository.ChangePasswordAsync(result, model.OldPassword, model.NewPassword);
+                    return Ok(SuccessMessage.Success);
+                }
+                else
+                {
+                    return BadRequest(ErrorMessages.NotFound);
+                }
+
             }
             catch (Exception ex)
             {
-
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "AuthController / ChangePassword",
+                    ex.Message,
+                    model.Email,
+                    httpContext
+                    );
             }
             return BadRequest();
         }
         [HttpPost("ForgotPassword")]
-        public async Task<IActionResult> ForgotPassword()
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
         {
             try
             {
-                return Ok();
+                var user = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(model.Email);
+                if (user != null)
+                {
+                    var token = await _unitOfWork.UsuariosRepository.ForgotPassword(user);
+                    var tokenUrl = new { token = token, email = model.Email };
+                    return Ok(tokenUrl);
+                }
+                else
+                {
+                    return NotFound();
+                }
+
             }
             catch (Exception ex)
             {
-
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "AuthController / ForgotPassword",
+                    ex.Message,
+                    model.Email,
+                    httpContext
+                    );
             }
             return BadRequest();
         }
 
         [HttpGet("GetRoles")]
-        public async Task<IActionResult> GetRoles(string Id)
+        [CustomAuthorizationFilterAttribute("Admin")]
+        public async Task<IActionResult> GetRolesUser(string Id)
         {
             try
-             {
-               
-               
-                var result = await _unitOfWork.UsuariosRepository.GetRolesAsync(new Usuarios
+            {
+
+
+                var result = await _unitOfWork.UsuariosRepository.GetRoles(new Usuarios
                 {
                     Id = Id
                 });
@@ -190,11 +239,12 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         }
 
         [HttpGet("GetUserById")]
+        [CustomAuthorizationFilterAttribute("Admin")]
         public async Task<IActionResult> GetUserById(string Id)
         {
             try
             {
-                var result = await _unitOfWork.UsuariosRepository.FindUserByIdAsync(Id);
+                var result = await _unitOfWork.UsuariosRepository.FindUserById(Id);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -203,6 +253,79 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
             return BadRequest();
         }
+        [HttpPost("ResetPassword")]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+        {
+            try
+            {
+                var user = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(model.Email);
+                if (user != null) {
 
+                    var result = await _unitOfWork.UsuariosRepository.ResetPasswordAsync(user, model.Token, model.Password);
+                    if (!result.Succeeded)
+                    {
+                        foreach (var erro in result.Errors)
+                        {
+                            ModelState.AddModelError("", erro.Description);
+                        }
+                    }
+                    return Ok(ErrorMessages.CustomMessage("Senha alterada com sucesso!"));
+                }
+                else
+                {
+                    return BadRequest(ErrorMessages.NotFound);
+                }
+            }
+            catch (Exception ex)
+            {
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "AuthController / ResetPassword",
+                    ex.Message,
+                    model.Email,
+                    httpContext
+                    );
+                throw ex;
+            }
+        }
+        [HttpPost("ConfirmarEmail")]
+        public async Task<IActionResult> ConfirmarEmail(ConfirmEmailViewModel model)
+        {
+            try
+            {
+                if (model.Email == null)
+                {
+                    return BadRequest("Token ou ID de usuário inválido.");
+                }
+                var email = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(model.Email);
+                if (email == null)
+                {
+                    return BadRequest("Usuário não encontrado.");
+                   
+                }
+                email.EmailConfirmed = true;
+                var token = await _unitOfWork.UsuariosRepository.ForgotPassword(email);
+                var result = await _unitOfWork.UsuariosRepository.ConfirmEmailAsync(email, token);
+                if (result.Succeeded)
+                {
+                    return Ok("E-mail confirmado com sucesso!");
+                }
+
+                return BadRequest("Falha ao confirmar o e-mail.");
+            }
+            catch (Exception ex)
+            {
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "AuthController / ConfirmarEmail",
+                    ex.Message,
+                    model.Email,
+                    httpContext
+                    );
+                return StatusCode((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
     }
 }

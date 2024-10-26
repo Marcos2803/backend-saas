@@ -9,7 +9,8 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IUsuariosRepository UsuariosRepository { get; }
         ILogsErrorRepository LogErrorRepository { get; }
         IGenerateJwtTokenrRepository GenerateJwtTokenrRepository { get; }
-        
+        IUserManagerRepository UserManagerRepository { get; }
+        IValidatedEmailRepository ValidatedEmailRepository { get; }
         Task Save();
     }
 }

@@ -21,7 +21,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<Usuarios>(new UsuariosConfiguration().Configure);
             builder.Entity<TipoConta>(new TipoContaConfiguration().Configure);
             builder.Entity<Profiles>(new ProfilesConfiguration().Configure);
-            builder.Entity<LogsError>(new LogsErrorConfiguration().Configure);  
+            builder.Entity<LogsError>(new LogsErrorConfiguration().Configure);
+            //builder.Entity<Roles>().HasNoDiscriminator();
             base.OnModelCreating(builder);
         }
     }

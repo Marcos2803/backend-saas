@@ -38,17 +38,16 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Jwt
                    
                 };
 
+            var user = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(usuarios.UserName);
 
-            var userClaims = await _unitOfWork.UsuariosRepository.GetClaimsAsync(usuarios);
+            var userClaims = await _unitOfWork.UsuariosRepository.GetClaimsAsync(user);
             if (userClaims != null)
             {
                 claims.AddRange(userClaims);
             }
+                                       
             
-                 // Adicionar claims de roles, caso existam
-            var user = await _unitOfWork.UsuariosRepository.FindUserByIdAsync(usuarios.Id);
-            
-            var roles = await _unitOfWork.UsuariosRepository.GetRolesAsync(user);
+            var roles = await _unitOfWork.UsuariosRepository.GetRoles(user);
 
             if (roles != null && roles.Any())
             {

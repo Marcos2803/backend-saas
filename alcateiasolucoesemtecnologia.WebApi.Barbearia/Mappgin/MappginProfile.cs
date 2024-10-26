@@ -10,6 +10,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Mappgin
         {
             CreateMap<UsuariosSignUpViewModels, Usuarios>().ReverseMap();
             CreateMap<UsuariosSignInViewModel, Usuarios>().ReverseMap();
+            CreateMap<CreateRolesViewModel,Roles>().ReverseMap();
+            CreateMap<DeleteRolesViewModel,Roles>().ReverseMap();
+            CreateMap<ConfirmEmailViewModel, Usuarios>().ReverseMap();
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
 using alcateiasolucoesemtecnologia.Domain.Intefaces.Base;
+using Microsoft.EntityFrameworkCore;
 
 namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
 {
@@ -11,14 +12,17 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
         {
             _dataContexto = dataContexto;
         }
-        public Task Atualizar(TEntity entity)
+        public async Task Atualizar(TEntity entity)
         {
-            throw new NotImplementedException();
+            _dataContexto.Set<TEntity>().Update(entity);
+            await SaveChangesAsync();
         }
 
-        public Task<TEntity> BuscarPorId(string Id)
+        public async Task<TEntity> BuscarPorId(string Id)
         {
-            throw new NotImplementedException();
+            return await _dataContexto.Set<TEntity>()
+                .AsNoTracking()
+                .FirstAsync(x=>Id.Contains(Id));
         }
 
         public Task<IEnumerable<TEntity>> BuscarPorTexto(string texto)
@@ -26,24 +30,51 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
             throw new NotImplementedException();
         }
 
-        public Task<IEnumerable<TEntity>> BuscarTodos()
+        public async Task<IEnumerable<TEntity>> BuscarTodos()
         {
-            throw new NotImplementedException();
+            return await _dataContexto.Set<TEntity>().AsNoTracking().ToListAsync();
         }
 
-        public Task Cadastrar(TEntity entity)
+        public async Task Cadastrar(TEntity entity)
         {
-            throw new NotImplementedException();
+            await _dataContexto.Set<TEntity>().AddAsync(entity);
+            await SaveChangesAsync();
+        }
+
+       
+        public async Task Excluir(int Id)
+        {
+            _dataContexto.Remove(Id);
+            await SaveChangesAsync();
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await _dataContexto.SaveChangesAsync();
         }
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            Dispose(true);
+            GC.SuppressFinalize(this);
         }
-
-        public Task Excluir(int Id)
+        private bool _disposed = false;
+        protected virtual void Dispose(bool disposing)
         {
-            throw new NotImplementedException();
+            if (_disposed)
+            {
+                return;
+            }
+
+            if (disposing)
+            {
+                // TODO: dispose managed state (managed objects).
+            }
+
+            // TODO: free unmanaged resources (unmanaged objects) and override a finalizer below.
+            // TODO: set large fields to null.
+
+            _disposed = true;
         }
     }
 }

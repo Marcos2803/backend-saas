@@ -3,6 +3,7 @@ using alcateiasolucoesemtecnologia.Domain.Configurations;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.Jwt;
+using alcateiasolucoesemtecnologia.Domain.Services;
 using alcateiasolucoesemtecnologia.Repositories.Repository;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Jwt;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -10,13 +11,14 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Newtonsoft.Json;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-
+ 
 var environment = builder.Environment;
 var envName = builder.Environment.EnvironmentName;
 
@@ -77,6 +79,8 @@ builder.Services.AddIdentity<Usuarios, IdentityRole>(options =>
     options.Lockout.MaxFailedAccessAttempts = 3;
     options.Lockout.AllowedForNewUsers = true;
 }).AddEntityFrameworkStores<DataContexto>()
+  .AddUserManager<UserManager<Usuarios>>()
+  .AddRoleManager<RoleManager<IdentityRole>>()
   .AddDefaultTokenProviders(); 
 
 builder.Services.AddControllers();
@@ -87,7 +91,7 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "Alcatéia Sistema de gestão de sistemas",
+        Title = "Alcatéia Sistema de gestão de barbearia",
         Description = "Api responsável por gerenciamento de autenticação e regras de negocio",
         Contact = new OpenApiContact() { Name = "Alcatéia Sistema de Gestão", Email = "lemosinfotec@gmail.com" },
         Version = "v1"
@@ -115,6 +119,7 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenRepository>();
 
+
 //builder.Services.AddSwaggerAutorizeConfiguration();
 builder.Services.AddAutoMapper(typeof(Program));
 
@@ -129,6 +134,8 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+
 
 app.UseCors("AllowSpecificOrigins");
 

@@ -4,5 +4,6 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
 {
     public class Roles:IdentityRole
     {
+       
     }
 }
