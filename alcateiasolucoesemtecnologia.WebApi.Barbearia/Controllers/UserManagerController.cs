@@ -186,5 +186,31 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 throw ex;
             }
         }
+
+        [HttpGet("ObterRolesPorId")]
+       public async Task<IActionResult> ObterRolesPorId(string UserId)
+        {
+            try
+            {
+                var result = await _unitOfWork.UserManagerRepository.GetByUserRolesById(UserId);
+                if (result.Any())
+                {
+                    return Ok(result.ToList());
+                }
+                return NotFound(ErrorMessages.NotFound);
+            }
+            catch (Exception ex)
+            {
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "UserManagerController / GetByUserId",
+                    ex.Message,
+                    null,
+                    httpContext
+                    );
+                throw ex;
+            }
+        }
     }
 }

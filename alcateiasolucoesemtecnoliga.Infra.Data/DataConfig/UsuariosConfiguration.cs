@@ -22,8 +22,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                .IsRequired();
 
             builder.HasOne(x => x.TipoConta)
-                .WithMany(x=>x.Usuarios)
-                .HasPrincipalKey(x=>x.Tipo);
+           .WithMany(x => x.Usuarios)
+           .HasForeignKey(x => x.TipoContaId);
+
+
         }
     }
 }

@@ -52,7 +52,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 
                     if (models.Senha != models.ConfirmeSenha)
                     {
-                        return BadRequest(ErrorMessages.CustomMessage("As senhas não conferem"));
+                        return BadRequest(new {message = ErrorMessages.CustomMessage("As senhas não conferem")});
                     }
 
                     var result = await _unitOfWork.UsuariosRepository.CreateUserAsync(mapper, models.Senha);
@@ -60,15 +60,16 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     {
 
                         var token = await _unitOfWork.UsuariosRepository.GenerateEmailConfirmationTokenAsync(mapper);
+                        return Ok(new {message = $"Conta criada com sucesso para, {models.PrimeiroNome}!" });
                     }
                     else
                     {
                         foreach (var erro in result.Errors)
                         {
-                            return BadRequest(ErrorMessages.CustomMessage(erro.Description));
+                            return BadRequest(new {message = ErrorMessages.CustomMessage(erro.Description) });
                         }
                     }
-                    return Ok($"Usuário {models.PrimeiroNome}, cadastrado com sucesso!");
+                   
                 }
                 else
                 {
@@ -80,7 +81,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                         ExistUser.Id,
                         httpContext
                         );
-                    return BadRequest(ErrorMessages.CustomMessage("Usuário já existe"));
+                    return BadRequest(new {message = ErrorMessages.CustomMessage("Usuário já existe") });
                 }
 
 
@@ -97,7 +98,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     httpContext
                     );
             }
-            return BadRequest();
+            return BadRequest(new {message = $"Ocorreu um erro interno. Tente novamente mais tarde." });
         }
         [HttpPost("SignIn")]
         public async Task<IActionResult> SignIn(UsuariosSignInViewModel model)
@@ -113,11 +114,11 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 
                 if (ckeckUser == null)
                 {
-                    return Unauthorized(ErrorMessages.CustomMessage("Usuário não autorizado! Usuário não encontrado!"));
+                    return Unauthorized(new { message = ErrorMessages.CustomMessage("Usuário não autorizado! Usuário não encontrado!") });
                 }
                 if (!await _unitOfWork.UsuariosRepository.IsEmailConfirmedAsync(ckeckUser))
                 {
-                    return Unauthorized("E-mail não confirmado.");
+                    return Unauthorized(new { message = "E-mail não confirmado." });
                 }
 
                 var result = await _unitOfWork.UsuariosRepository.SignInManager(mapper, model.Password);
@@ -129,7 +130,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     return Ok(
                         new
                         {
-                            token = token,
+                            token,
                             TokenExpiraEm = jsonToken?.ValidTo,
                             UserName = model.UserName,
                             Name = ckeckUser.PrimeiroNome
@@ -137,9 +138,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
                 if (result.IsLockedOut)
                 {
-                    return Unauthorized("Conta bloqueada. Tente novamente mais tarde.");
+                    return Unauthorized(new { message = "Conta bloqueada. Tente novamente mais tarde." });
                 }
-                return Unauthorized();
+                return Unauthorized(new { message = "Falha na autenticação. Verifique suas credenciais." });
             }
             catch (Exception ex)
             {
@@ -151,8 +152,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     null,
                     httpContext
                     );
+                return StatusCode(500, new { message = "Ocorreu um erro interno ao tentar realizar o login." });
             }
-            return BadRequest();
+           
         }
         [HttpPost("ChangePassWord")]
         public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)

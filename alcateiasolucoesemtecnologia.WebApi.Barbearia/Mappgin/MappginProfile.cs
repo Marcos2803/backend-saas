@@ -13,6 +13,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Mappgin
             CreateMap<CreateRolesViewModel,Roles>().ReverseMap();
             CreateMap<DeleteRolesViewModel,Roles>().ReverseMap();
             CreateMap<ConfirmEmailViewModel, Usuarios>().ReverseMap();
+            CreateMap<ProfilesViewModel, Profiles>()
+                .ForMember(dest => dest.Avatar, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.Avatar)? Convert.FromBase64String(src.Avatar):null))
+                .ReverseMap();
         }
     }
 }

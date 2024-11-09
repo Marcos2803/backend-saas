@@ -22,6 +22,8 @@ string connectionString = builder.Configuration.GetConnectionString("DefaultConn
 var environment = builder.Environment;
 var envName = builder.Environment.EnvironmentName;
 
+builder.Services.AddCors();
+
 builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
     .AddJsonFile($"appsettings.{envName}.json", optional: true, reloadOnChange: true);
 
@@ -123,21 +125,28 @@ builder.Services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenReposi
 //builder.Services.AddSwaggerAutorizeConfiguration();
 builder.Services.AddAutoMapper(typeof(Program));
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowSpecificOrigins", builder =>
-    {
-        builder.WithOrigins("https://localhost:3000", "https://localhost:3001")
-               .AllowAnyHeader()
-               .AllowAnyMethod();
-    });
-});
+//builder.Services.AddCors(options =>
+//{
+//    options.AddPolicy("AllowAll", builder =>
+//    {
+//        builder.AllowAnyOrigin()
+//                .AllowAnyMethod()
+//                .AllowAnyHeader()
+//                .AllowAnyOrigin();
+//    });
+//});
 
 var app = builder.Build();
 
+app.UseCors(options => options.WithOrigins(new[] {"http://localhost:3000"} )
+                       .AllowAnyHeader()
+                       .AllowAnyMethod()
+                       .AllowCredentials()
+                        );
+
+//app.UseCors("AllowAll");
 
 
-app.UseCors("AllowSpecificOrigins");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
