@@ -14,11 +14,11 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly DataContexto _dataContexto;
 
-        public UserManagerRepository(RoleManager<IdentityRole> roleManager, DataContexto dataContexto)
+        public UserManagerRepository(RoleManager<IdentityRole> roleManager)
         {
             
            _roleManager = roleManager;
-           _dataContexto = dataContexto;
+          
         }
         public async Task<string> AddNewRoles(Roles roles)
         {
@@ -108,14 +108,6 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             return null;
         }
 
-        public async Task<IEnumerable<RolesUsers>> GetByUserRolesById(string userId)
-        {
-            var result = await _dataContexto.UserRoles.FindAsync(userId);
-            if (result!=null)
-            {
-                return (IEnumerable<RolesUsers>)result;
-            }
-            return null;
-        }
+       
     }
 }

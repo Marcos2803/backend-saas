@@ -12,8 +12,8 @@ using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
 namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 {
     [DbContext(typeof(DataContexto))]
-    [Migration("20241109200029_AddProfilesRoles")]
-    partial class AddProfilesRoles
+    [Migration("20241110200034_RemovidoRoleIdProfile")]
+    partial class RemovidoRoleIdProfile
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -175,9 +175,6 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("AutorizacoesId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<byte[]>("Avatar")
                         .HasColumnType("varbinary(max)");
 
@@ -199,15 +196,13 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<int>("Numero")
                         .HasColumnType("int");
 
-                    b.Property<string>("RoleId")
+                    b.Property<string>("Roles")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AutorizacoesId");
 
                     b.HasIndex("UserId");
 
@@ -341,9 +336,6 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
 
-                    b.Property<string>("Nome")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasDiscriminator().HasValue("Roles");
                 });
 
@@ -400,17 +392,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Profiles", b =>
                 {
-                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", "Autorizacoes")
-                        .WithMany("Profiles")
-                        .HasForeignKey("AutorizacoesId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", "Usuarios")
                         .WithMany("Profiles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
-
-                    b.Navigation("Autorizacoes");
 
                     b.Navigation("Usuarios");
                 });
@@ -432,11 +417,6 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", b =>
-                {
-                    b.Navigation("Profiles");
-                });
-
-            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", b =>
                 {
                     b.Navigation("Profiles");
                 });

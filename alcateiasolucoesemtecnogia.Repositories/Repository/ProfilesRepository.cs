@@ -15,18 +15,6 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             _dataContexto = dataContexto;
         }
 
-        public async Task<IEnumerable<ProfilesResultado>> ObterProfile(string UserId)
-        {
-            var perfil = await _dataContexto.Set<ProfilesResultado>().FindAsync(UserId);
-            if (perfil != null)
-            {
-                return (IEnumerable<ProfilesResultado>)perfil;
-            }
-            else
-            {
-                return null;
-            }
-           
-        }
+       
     }
 }

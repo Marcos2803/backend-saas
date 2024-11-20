@@ -6,6 +6,6 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
 {
     public interface IProfilesRepository:IBaseRepository<Profiles>
     {
-        Task<IEnumerable<ProfilesResultado>> ObterProfile(string UserId);
+        
     }
 }

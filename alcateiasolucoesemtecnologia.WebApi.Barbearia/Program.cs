@@ -1,9 +1,7 @@
 using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
-using alcateiasolucoesemtecnologia.Domain.Configurations;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.Jwt;
-using alcateiasolucoesemtecnologia.Domain.Services;
 using alcateiasolucoesemtecnologia.Repositories.Repository;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Jwt;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -11,7 +9,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Newtonsoft.Json;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);

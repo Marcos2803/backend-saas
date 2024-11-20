@@ -7,6 +7,7 @@ using alcateiasolucoesemtecnologia.Domain.Services;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
@@ -21,18 +22,18 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-
+        private readonly SignInManager<Usuarios> _signInManager;
 
         public AuthController(IUnitOfWork unitOfWork,
             IMapper mapper,
-            IHttpContextAccessor httpContextAccessor
-
+            IHttpContextAccessor httpContextAccessor,
+            SignInManager<Usuarios> signInManager
             )
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
-
+            _signInManager = signInManager;
         }
         [AllowAnonymous]
         [HttpPost("SignUp")]
@@ -122,6 +123,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
 
                 var result = await _unitOfWork.UsuariosRepository.SignInManager(mapper, model.Password);
+              
                 if (result.Succeeded)
                 {
                     var token = await _unitOfWork.GenerateJwtTokenrRepository.CreateToken(mapper); //GenerateJwtToken(user);

@@ -24,10 +24,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
               .IsRequired(false)
               .OnDelete(DeleteBehavior.Cascade);
 
-            builder.HasOne(p => p.Roles)
-              .WithMany(r => r.Profiles)
-              .HasPrincipalKey(p=>p.Id)
-              .OnDelete(DeleteBehavior.Cascade);
+            //builder.HasOne(p => p.Roles)
+            //  .WithMany(r => r.Profiles)
+            //  .HasPrincipalKey(p=>p.Id)
+            //  .OnDelete(DeleteBehavior.Cascade);
 
         }
     }

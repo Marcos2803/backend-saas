@@ -12,6 +12,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels
         [Display(Name = "Senha")]
         [Required(ErrorMessage = ErrorMessages.RequiredField)]
         [StringLength(255, ErrorMessage = ErrorMessages.InvalidPassword, MinimumLength = 6)]
-        public string?Password { get; set; }    
+        public string?Password { get; set; }
+        public bool RememberMe { get; set; }
     }
 }

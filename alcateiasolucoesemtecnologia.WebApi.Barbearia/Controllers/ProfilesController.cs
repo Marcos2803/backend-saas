@@ -27,10 +27,21 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             try
             {
                 var mapper = _mapper.Map<Profiles>(model);
-                               
-                await _unitOfWork.BaseRepository<Profiles>().Cadastrar(mapper);
-                await _unitOfWork.Save();
-                return Ok(new {message = "Perfil criado com sucesso."});
+
+                var user = await _unitOfWork.UsuariosRepository.FindUserById(model.UserId);
+                if (user != null)
+                {
+                    var roles = await _unitOfWork.UsuariosRepository.GetRoles(user);
+                    mapper.Roles = (List<string>?)roles;
+                    await _unitOfWork.BaseRepository<Profiles>().Cadastrar(mapper);
+                    await _unitOfWork.Save();
+                    return Ok(new { message = "Perfil criado com sucesso." });
+                }
+                else
+                {
+                    return BadRequest(new { message = "Nenhum usuário encontrao" });
+                }
+                
             }
             catch (Exception ex)
             {
@@ -45,21 +56,22 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         {
             try
             {
-               
-               var result = await _unitOfWork.BaseRepository<Profiles>().BuscarPorId(UserId);
-                var roles = await _unitOfWork.BaseRepository<IdentityRole>().BuscarPorId(result.UserId);
-                result.Roles = new Roles
-                {
-                    Name = roles.Name
-                };
-                if (result != null)
-                {
-                    return Ok(result);
-                }
-                else
-                {
-                    return NotFound(new { message = "Nenhum resultado encontado" });
-                }
+
+                //var result = await _unitOfWork.BaseRepository<Profiles>().BuscarPorId(UserId);
+                // var roles = await _unitOfWork.BaseRepository<IdentityRole>().BuscarPorId(result.UserId);
+                // result.Roles = new Roles
+                // {
+                //     Name = roles.Name
+                // };
+                // if (result != null)
+                // {
+                //     return Ok(result);
+                // }
+                // else
+                // {
+                //     return NotFound(new { message = "Nenhum resultado encontado" });
+                // }
+                return Ok();
                
             }
             catch (Exception ex)

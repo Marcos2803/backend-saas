@@ -22,7 +22,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<TipoConta>(new TipoContaConfiguration().Configure);
             builder.Entity<Profiles>(new ProfilesConfiguration().Configure);
             builder.Entity<LogsError>(new LogsErrorConfiguration().Configure);
-            //builder.Entity<Roles>().HasNoDiscriminator();
+            builder.Entity<Roles>().HasNoDiscriminator();
             base.OnModelCreating(builder);
         }
     }

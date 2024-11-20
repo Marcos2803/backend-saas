@@ -193,18 +193,13 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<int>("Numero")
                         .HasColumnType("int");
 
-                    b.Property<string>("RoleId")
+                    b.Property<string>("Roles")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("RolesId")
-                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("RolesId");
 
                     b.HasIndex("UserId");
 
@@ -338,9 +333,6 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
 
-                    b.Property<string>("Nome")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasDiscriminator().HasValue("Roles");
                 });
 
@@ -397,17 +389,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Profiles", b =>
                 {
-                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", "Roles")
-                        .WithMany("Profiles")
-                        .HasForeignKey("RolesId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", "Usuarios")
                         .WithMany("Profiles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
-
-                    b.Navigation("Roles");
 
                     b.Navigation("Usuarios");
                 });
@@ -429,11 +414,6 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", b =>
-                {
-                    b.Navigation("Profiles");
-                });
-
-            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", b =>
                 {
                     b.Navigation("Profiles");
                 });

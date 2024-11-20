@@ -9,8 +9,8 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
         public Usuarios? Usuarios { get; set; }
         public string? CaminhoAvatar { get; set; }   
         public byte[]? Avatar { get; set; }
-        public string? RoleId { get; set; }
-        public Roles? Roles{get; set;}
+        public List<string>? Roles { get; set; }
+       
 
     }
 }

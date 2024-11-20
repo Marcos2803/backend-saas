@@ -186,31 +186,30 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 throw ex;
             }
         }
-
         [HttpGet("ObterRolesPorId")]
-       public async Task<IActionResult> ObterRolesPorId(string UserId)
+        public async Task<IActionResult> ObterRolesPorId(string userId)
         {
-            try
+            var user = await _unitOfWork.UsuariosRepository.FindUserById(userId);
+            if (user != null)
             {
-                var result = await _unitOfWork.UserManagerRepository.GetByUserRolesById(UserId);
-                if (result.Any())
-                {
-                    return Ok(result.ToList());
+                var roles = await _unitOfWork.UsuariosRepository.GetRoles(user);
+                if (roles.Count > 0) {
+                    return Ok(roles);
                 }
-                return NotFound(ErrorMessages.NotFound);
+                else
+                {
+                    return NotFound(new { message = "Nenhum papel encontrado." });
+                }
+
+               
             }
-            catch (Exception ex)
+            else
             {
-                var httpContext = _httpContextAccessor.HttpContext;
-                await ErrorLoggerService.LogErrorAsync(
-                    _unitOfWork,
-                    "UserManagerController / GetByUserId",
-                    ex.Message,
-                    null,
-                    httpContext
-                    );
-                throw ex;
+                return NotFound(new {message = "Nenhum resultado encontrado."});
             }
+           
+            
         }
+      
     }
 }
