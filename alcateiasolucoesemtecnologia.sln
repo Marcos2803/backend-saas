@@ -27,6 +27,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "5.UI", "5.UI", "{804A2D83-7
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "alcateriasolucoesemtecnologia.UI.Web", "alcateriasolucoesemtecnologia.UI.Web\alcateriasolucoesemtecnologia.UI.Web.csproj", "{0B521364-54FA-4507-A518-DCE489D479EB}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "6.HangFire", "6.HangFire", "{2DF9B806-545A-42ED-B9D8-9FC22273199D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "alcateirasolucoesemtecnlogia.HangFire", "alcateirasolucoesemtecnlogia.HangFire\alcateirasolucoesemtecnlogia.HangFire.csproj", "{4B235900-D95B-44C0-9A4F-A5598BE7EE9C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -53,6 +57,10 @@ Global
 		{0B521364-54FA-4507-A518-DCE489D479EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0B521364-54FA-4507-A518-DCE489D479EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0B521364-54FA-4507-A518-DCE489D479EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B235900-D95B-44C0-9A4F-A5598BE7EE9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B235900-D95B-44C0-9A4F-A5598BE7EE9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B235900-D95B-44C0-9A4F-A5598BE7EE9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B235900-D95B-44C0-9A4F-A5598BE7EE9C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -65,6 +73,7 @@ Global
 		{EF5847B0-5002-42AB-A2A9-1CCB5B19CD1D} = {12B03D6A-89C0-4B3B-A5E4-4FF139FCFC0A}
 		{AF8A679D-0F05-453E-86AB-3344E7873F1E} = {ECD3274E-85B0-4C38-BF14-9EC5A18C3D59}
 		{0B521364-54FA-4507-A518-DCE489D479EB} = {804A2D83-7A81-4FCF-9DA4-1520E82DC830}
+		{4B235900-D95B-44C0-9A4F-A5598BE7EE9C} = {2DF9B806-545A-42ED-B9D8-9FC22273199D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {6A72BF1B-4981-44D9-AEA9-1DA7D26F8B11}

@@ -11,6 +11,8 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IGenerateJwtTokenrRepository GenerateJwtTokenrRepository { get; }
         IUserManagerRepository UserManagerRepository { get; }
         IValidatedEmailRepository ValidatedEmailRepository { get; }
+        IClientesBarbeariaRepository ClientesBarbeariaRepository { get; }
+        IClientesSistemaRepository clientesSistemaRepository { get; }
         Task Save();
     }
 }

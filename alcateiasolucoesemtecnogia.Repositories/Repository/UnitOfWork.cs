@@ -23,6 +23,8 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         private IGenerateJwtTokenrRepository _generateJwtTokenRepository;
         private IUserManagerRepository _userManagerRepository;
         private IValidatedEmailRepository _validatedEmailRepository;
+        private IClientesBarbeariaRepository _clientesBarbeariaRepository;
+        private IClientesSistemaRepository _clientesSistemaRepository;
         public UnitOfWork(
             DataContexto dataContexto, 
             UserManager<Usuarios> userManager,
@@ -44,6 +46,10 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         public IUserManagerRepository UserManagerRepository => _userManagerRepository ??= new UserManagerRepository(_roleManager);
 
         public IValidatedEmailRepository ValidatedEmailRepository => _validatedEmailRepository ??=new ValidateEmailRepository(_dataContexto);
+
+        public IClientesBarbeariaRepository ClientesBarbeariaRepository => _clientesBarbeariaRepository ??=new ClientesBarbeariaRepository(_dataContexto);
+
+        public IClientesSistemaRepository clientesSistemaRepository => _clientesSistemaRepository ??= new ClientesSistemaRepository(_dataContexto);
 
         public IBaseRepository<T> BaseRepository<T>() where T : class
         {

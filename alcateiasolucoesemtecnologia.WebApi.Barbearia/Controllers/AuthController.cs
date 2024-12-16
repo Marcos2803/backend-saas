@@ -238,6 +238,14 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             catch (Exception ex)
             {
 
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "AuthController / GetRolesUser",
+                    ex.Message,
+                    Id,
+                    httpContext
+                    );
             }
             return BadRequest();
         }

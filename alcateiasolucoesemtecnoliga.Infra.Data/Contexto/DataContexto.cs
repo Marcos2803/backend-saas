@@ -16,12 +16,22 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         public DbSet<TipoConta> TipoConta { get; set; }
         public DbSet<Profiles> Profiles { get; set; }
         public DbSet<LogsError> LogsErrors { get; set; }
+        public DbSet<ClientesBarbearia> Clientes { get; set; }
+        public DbSet<ClientesSistema> ClientesSistemas { get; set; }
+        public DbSet<StatusAgendamento> StatusAgendamento { get; set; }
+        public DbSet<TipoServicos> TipoServicos { get; set; }
+            
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.Entity<Usuarios>(new UsuariosConfiguration().Configure);
             builder.Entity<TipoConta>(new TipoContaConfiguration().Configure);
             builder.Entity<Profiles>(new ProfilesConfiguration().Configure);
             builder.Entity<LogsError>(new LogsErrorConfiguration().Configure);
+            builder.Entity<ClientesBarbearia>(new ClientesBarbeariaConfiguraration().Configure);
+            builder.Entity<ClientesSistema>(new ClientesSistemaConfiguration().Configure);
+            builder.Entity<Agendamentos>(new AgendamentosConfiguration().Configure);
+            builder.Entity<StatusAgendamento>(new StatusAgendamentosConfiguration().Configure);
+            builder.Entity<TipoConta>(new TipoContaConfiguration().Configure);
             builder.Entity<Roles>().HasNoDiscriminator();
             base.OnModelCreating(builder);
         }

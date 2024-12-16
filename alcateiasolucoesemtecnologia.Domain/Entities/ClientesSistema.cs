@@ -1,0 +1,16 @@
+﻿using alcateiasolucoesemtecnologia.Domain.Entities.Generics;
+
+namespace alcateiasolucoesemtecnologia.Domain.Entities
+{
+    public class ClientesSistema:EntityGenerics
+    {
+        public long? Id { get; set; }
+        public string? NomeFantasia { get; set; }
+        public DateTime DataCadastro { get; set; }
+        public string? Cnpj { get; set; }
+        public string? CnpjMask { get; set; }
+        public string? Contato { get; set; }
+        public ClientesBarbearia? ClientesBarbearias { get; set; }
+        public ICollection<Agendamentos>? Agendamentos { get; set; }
+    }
+}

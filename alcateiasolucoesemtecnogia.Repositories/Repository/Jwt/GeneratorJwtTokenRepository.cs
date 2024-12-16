@@ -28,7 +28,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Jwt
            
         }
         public async Task<string> CreateToken(Usuarios usuarios)
-        {
+         {
             var claims = new List<Claim>
                 {
                     new Claim(JwtRegisteredClaimNames.Sub, usuarios.Id.ToString()), // ID do usuário
