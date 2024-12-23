@@ -20,9 +20,13 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                 .HasColumnType("varchar(50)")
                 .IsRequired();
 
-          builder.HasOne(cs=>cs.ClientesSistema)
-                .WithOne(cb=>cb.ClientesBarbearias)
-                .HasForeignKey<ClientesBarbearia>(cs=>cs.ClientesSistemaId)
+            builder.Property(x => x.Contato)
+               .HasColumnType("varchar(15)")
+               .IsRequired();
+
+            builder.HasOne(cs=>cs.ClientesSistema)
+                .WithMany(cb=>cb.ClientesBarbearias)
+                .HasForeignKey(cs=>cs.ClientesSistemaId)
                 .OnDelete(DeleteBehavior.Cascade);
 
         }

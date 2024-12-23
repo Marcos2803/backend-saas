@@ -8,6 +8,7 @@
         public long ClienteSistemaId { get; set; }  
         public ClientesSistema? ClientesSistema { get; set; }
         public DateTime DataAgendamento { get; set; }
+        public DateTime Hora { get;set; }
         public int Dia { get; set; }
         public string? Semana { get; set; }
         public string? Mes { get;set; }

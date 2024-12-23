@@ -332,6 +332,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<int>("Dia")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("Hora")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Mes")
                         .IsRequired()
                         .HasColumnType("varchar(30)");
@@ -376,8 +379,15 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<long>("ClientesSistemaId")
                         .HasColumnType("bigint");
 
+                    b.Property<string>("Contato")
+                        .IsRequired()
+                        .HasColumnType("varchar(15)");
+
                     b.Property<DateTime>("DataCadastro")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Endereco")
                         .HasColumnType("nvarchar(max)");
@@ -394,8 +404,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ClientesSistemaId")
-                        .IsUnique();
+                    b.HasIndex("ClientesSistemaId");
 
                     b.ToTable("ClientesBarbearia", (string)null);
                 });
@@ -617,8 +626,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClientesBarbearia", b =>
                 {
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.ClientesSistema", "ClientesSistema")
-                        .WithOne("ClientesBarbearias")
-                        .HasForeignKey("alcateiasolucoesemtecnologia.Domain.Entities.ClientesBarbearia", "ClientesSistemaId")
+                        .WithMany("ClientesBarbearias")
+                        .HasForeignKey("ClientesSistemaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

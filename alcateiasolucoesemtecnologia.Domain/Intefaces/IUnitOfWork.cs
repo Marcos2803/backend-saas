@@ -12,7 +12,8 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IUserManagerRepository UserManagerRepository { get; }
         IValidatedEmailRepository ValidatedEmailRepository { get; }
         IClientesBarbeariaRepository ClientesBarbeariaRepository { get; }
-        IClientesSistemaRepository clientesSistemaRepository { get; }
+        IClientesSistemaRepository ClientesSistemaRepository { get; }
+        IAgendamentosRepository AgendamentosRepository { get; }
         Task Save();
     }
 }

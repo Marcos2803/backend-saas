@@ -3,6 +3,7 @@ using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Repositories.Repository;
 using alcateirasolucoesemtecnlogia.HangFire.Interfaces;
 using alcateirasolucoesemtecnlogia.HangFire.Servicos;
+using AutoMapper.Features;
 using Hangfire;
 using Hangfire.SqlServer;
 using HangfireBasicAuthenticationFilter;
@@ -31,6 +32,8 @@ builder.Services.AddHangfireServer();
 builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<TarefasServices>();
 builder.Services.AddScoped<ITipoContaServices, TipoContaServices>();
+builder.Services.AddScoped<IAgendamentoServices, AgendamentosServices>();
+builder.Services.AddScoped<ILogsErrorRepository, LogsErrorRepository>();
 var app = builder.Build();
 
 
@@ -63,7 +66,12 @@ app.MapGet("/", () => "hangfire");
 RecurringJob.AddOrUpdate<ITipoContaServices>(
     "BuscarMensalidadesVencidasJob",
     service => service.BuscarTipoConta(),
-    Cron.MinuteInterval(5));
+    "*/5 * * * *");
+
+RecurringJob.AddOrUpdate<IAgendamentoServices>(
+    "BuscarAgendamentosJob",
+    service => service.BuscarAgendamentos(),
+    "*/5 * * * *");
 
 
 // Configure the HTTP request pipeline.

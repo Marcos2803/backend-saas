@@ -34,12 +34,15 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Jwt
                     new Claim(JwtRegisteredClaimNames.Sub, usuarios.Id.ToString()), // ID do usuário
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()), // ID único do token
                     new Claim(ClaimTypes.NameIdentifier, usuarios.Id.ToString()),
-                    new Claim(ClaimTypes.Name, usuarios.UserName)
-                   
+                    new Claim(ClaimTypes.Name, usuarios.UserName),
+                                       
                 };
 
             var user = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(usuarios.UserName);
-
+            if (user == null)
+            {
+                throw new InvalidOperationException("Usuário não encontrado.");
+            }
             var userClaims = await _unitOfWork.UsuariosRepository.GetClaimsAsync(user);
             if (userClaims != null)
             {
@@ -57,13 +60,17 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Jwt
                 }
             }
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]));
+            if (key == null || key.KeySize <= 0)
+            {
+                throw new InvalidOperationException("Chave de segurança inválida ou não configurada.");
+            }
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
              issuer: _config["Jwt:Issuer"],
              audience: _config["Jwt:Audience"],
              claims: claims,
-             expires: DateTime.UtcNow.AddHours(3), // Expira em 3 horas
+             expires: DateTime.UtcNow.AddHours(1), // Expira em 3 horas
              signingCredentials: creds
             
          );

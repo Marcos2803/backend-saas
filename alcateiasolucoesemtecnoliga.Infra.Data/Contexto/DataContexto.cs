@@ -20,7 +20,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         public DbSet<ClientesSistema> ClientesSistemas { get; set; }
         public DbSet<StatusAgendamento> StatusAgendamento { get; set; }
         public DbSet<TipoServicos> TipoServicos { get; set; }
-            
+        public DbSet<Agendamentos> Agendamentos { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.Entity<Usuarios>(new UsuariosConfiguration().Configure);

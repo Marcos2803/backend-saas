@@ -10,7 +10,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities
         public string? Cnpj { get; set; }
         public string? CnpjMask { get; set; }
         public string? Contato { get; set; }
-        public ClientesBarbearia? ClientesBarbearias { get; set; }
+        public ICollection<ClientesBarbearia>? ClientesBarbearias { get; set; }
         public ICollection<Agendamentos>? Agendamentos { get; set; }
     }
 }
