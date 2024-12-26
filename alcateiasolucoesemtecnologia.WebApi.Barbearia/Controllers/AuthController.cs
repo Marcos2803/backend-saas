@@ -119,7 +119,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
                 if (!await _unitOfWork.UsuariosRepository.IsEmailConfirmedAsync(ckeckUser))
                 {
-                    return Unauthorized(new { message = "E-mail não confirmado." });
+                    return Unauthorized(new { message = "E-mail não confirmado. Sua conta ainda esta em processo validação. Entre em contado com o administrador." });
                 }
 
                 var result = await _unitOfWork.UsuariosRepository.SignInManager(mapper, model.Password);
@@ -337,6 +337,29 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     httpContext
                     );
                 return StatusCode((int)HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        [HttpGet("GetUsuerAll")]
+        public async Task<IActionResult> GetUsuerAll()
+        {
+            try
+            {
+               
+                var result = await _unitOfWork.BaseRepository<Usuarios>().BuscarTodos();
+                if (result!=null && result.Any())
+                {
+                    return Ok(result);
+                }
+                else
+                {
+                    NoContent();
+                }
+                return BadRequest("Houve um erro");
+            }
+            catch (Exception ex)
+            {
+
+                throw new Exception(ex.Message);
             }
         }
     }
