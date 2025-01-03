@@ -340,15 +340,40 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
         }
         [HttpGet("GetUsuerAll")]
-        public async Task<IActionResult> GetUsuerAll()
+        [CustomAuthorizationFilterAttribute("Admin")]
+        public async Task<IActionResult> GetUsuerAll(int status)
         {
             try
             {
-               
-                var result = await _unitOfWork.BaseRepository<Usuarios>().BuscarTodos();
-                if (result!=null && result.Any())
+                IEnumerable<Usuarios> result;
+                if (status == 0)
                 {
-                    return Ok(result);
+                    result = await _unitOfWork.UsuariosTipoServicosRepository.BuscarUsuarios();
+                }
+                else
+                {
+                    result = await _unitOfWork.UsuariosTipoServicosRepository.BuscarUsuariosPorStatus(status);
+                }
+                
+
+                if (result != null && result.Any())
+                {
+
+                    return Ok(result.Select(u => new
+                    {
+                        u.Id,
+                        u.UserName,
+                        u.PrimeiroNome,
+                        u.UltimoNome,
+                        u.Email,
+                        u.DataCadastro,
+                        u.EmailConfirmed,
+                        TipoConta = new
+                        {
+                            u.TipoConta?.Id,
+                            u.TipoConta?.Tipo,
+                        }
+                    }));
                 }
                 else
                 {
@@ -359,7 +384,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             catch (Exception ex)
             {
 
-                throw new Exception(ex.Message);
+                return StatusCode(500, $"Erro ao buscar usuários: {ex.Message}");
             }
         }
     }

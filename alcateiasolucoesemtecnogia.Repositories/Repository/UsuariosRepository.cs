@@ -42,6 +42,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         {
             return await _userManager.CreateAsync(user, password);
         }
+              
 
         public async Task<IdentityResult> DeleteUserAsync(Usuarios user)
         {

@@ -7,5 +7,6 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
     {
         Task IsValidated(Usuarios usuarios);
         Task IsInvalidated(Usuarios usuarios);
+        Task Delete(Usuarios usuarios);
     }
 }

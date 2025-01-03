@@ -26,5 +26,6 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         Task<string> GenerateEmailConfirmationTokenAsync(Usuarios user);
         Task<SignInResult> SignInManager(Usuarios user, string password);
        
+       
     }
 }

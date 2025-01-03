@@ -26,6 +26,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         private IClientesBarbeariaRepository _clientesBarbeariaRepository;
         private IClientesSistemaRepository _clientesSistemaRepository;
         private IAgendamentosRepository _agendamentosRepository;
+        private IUsuariosTipoServicosRepository _usuariosTipoServicosRepository;
         public UnitOfWork(
             DataContexto dataContexto, 
             UserManager<Usuarios> userManager,
@@ -53,6 +54,8 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         public IClientesSistemaRepository ClientesSistemaRepository => _clientesSistemaRepository ??= new ClientesSistemaRepository(_dataContexto);
 
         public IAgendamentosRepository AgendamentosRepository => _agendamentosRepository ??= new AgendamentosRepository(_dataContexto);
+
+        public IUsuariosTipoServicosRepository UsuariosTipoServicosRepository => _usuariosTipoServicosRepository ??= new UsuarioTipoServicosRepository(_dataContexto);
 
         public IBaseRepository<T> BaseRepository<T>() where T : class
         {

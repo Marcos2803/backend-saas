@@ -4,6 +4,7 @@ using alcateiasolucoesemtecnologia.Domain.MessagesErros;
 using alcateiasolucoesemtecnologia.Domain.Services;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
@@ -42,11 +43,12 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 string texto = model.Name;
                 mapper.Name = char.ToUpper(texto[0]) + texto.Substring(1).ToLower();
                 mapper.NormalizedName = model.Name.ToUpper();
-               string message = await _unitOfWork.UserManagerRepository.AddNewRoles(mapper);
+                string message = await _unitOfWork.UserManagerRepository.AddNewRoles(mapper);
                 if (message.Contains("Sucesso"))
                 {
                     return Ok("Role cadastrada com sucesso!");
-                }else if (message.Contains("Já existe"))
+                }
+                else if (message.Contains("Já existe"))
                 {
                     return Conflict(new { menssage = message });
                 }
@@ -95,7 +97,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 {
                     return BadRequest(new { mensagem = message });
                 }
-               
+
 
             }
             catch (Exception ex)
@@ -118,7 +120,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         {
             try
             {
-                 var result = await _unitOfWork.UserManagerRepository.GetAllRoles();
+                var result = await _unitOfWork.UserManagerRepository.GetAllRoles();
                 if (result.Any())
                 {
                     return Ok(result.ToList());
@@ -144,7 +146,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         {
             try
             {
-               
+
                 var mapper = _mapper.Map<Usuarios>(model);
                 await _unitOfWork.ValidatedEmailRepository.IsValidated(mapper);
                 return Ok(ErrorMessages.CustomMessage("Usuário ativado com sucesso."));
@@ -193,7 +195,8 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             if (user != null)
             {
                 var roles = await _unitOfWork.UsuariosRepository.GetRoles(user);
-                if (roles.Count > 0) {
+                if (roles.Count > 0)
+                {
                     return Ok(roles);
                 }
                 else
@@ -201,15 +204,38 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     return NotFound(new { message = "Nenhum papel encontrado." });
                 }
 
-               
+
             }
             else
             {
-                return NotFound(new {message = "Nenhum resultado encontrado."});
+                return NotFound(new { message = "Nenhum resultado encontrado." });
             }
-           
-            
+
+
         }
-      
+        [HttpPut("DeletarUsuarios")]
+        [CustomAuthorizationFilterAttribute("Admin")]
+        public async Task<IActionResult> DeletarUsuarios(ConfirmEmailViewModel usuarios)
+        {
+            try
+            {
+                var mapper = _mapper.Map<Usuarios>(usuarios);
+                await _unitOfWork.ValidatedEmailRepository.Delete(mapper);
+                return Ok(new { message = ErrorMessages.CustomMessage("Usuário deletado com sucesso.") });
+            }
+            catch (Exception ex)
+            {
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "UserManagerController / DeletarUsuarios",
+                    ex.Message,
+                    null,
+                    httpContext
+                    );
+                throw ex;
+            }
+        }
+
     }
 }

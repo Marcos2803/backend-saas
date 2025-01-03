@@ -80,6 +80,34 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             }
         }
 
+        public async Task DeleteUser(Usuarios usuarios)
+        {
+            try
+            {
+                var user = await _dataContexto.Set<Usuarios>()
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(e => e.Email == usuarios.Email);
+
+                if (user != null)
+                {
+                    user.isDeletado = true; // Altere aqui
+                    _dataContexto.Set<Usuarios>().Update(user);
+                    await _dataContexto.SaveChangesAsync();
+                }
+                else
+                {
+                   
+                    throw new Exception($"Usuário com email {usuarios.Email} não encontrado.");
+                }
+            }
+            catch (Exception ex)
+            {
+               
+                Console.WriteLine($"Erro ao deletar usuário: {ex.Message}");
+                throw;
+            }
+        }
+
         public async Task<IEnumerable<IdentityRole>> GetAllRoles()
         {
             try

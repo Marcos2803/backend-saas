@@ -15,6 +15,18 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             _dataContexto = dataContexto;
         }
 
+        public async Task Delete(Usuarios usuarios)
+        {
+            var user = await _dataContexto.Set<Usuarios>().AsNoTracking().FirstOrDefaultAsync(e => e.Email == usuarios.Email);
+            user.isDeletado = true;
+            if (user != null)
+            {
+                _dataContexto.Set<Usuarios>().Update(user);
+            }
+
+            await _dataContexto.SaveChangesAsync();
+        }
+
         public async Task IsInvalidated(Usuarios usuarios)
         {
             var user = await _dataContexto.Set<Usuarios>().AsNoTracking().FirstOrDefaultAsync(e => e.Email == usuarios.Email);
