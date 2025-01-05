@@ -21,6 +21,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         public DbSet<StatusAgendamento> StatusAgendamento { get; set; }
         public DbSet<TipoServicos> TipoServicos { get; set; }
         public DbSet<Agendamentos> Agendamentos { get; set; }
+        public DbSet<ProfilesResultado> ProfilesResultados { get; set; }
+        public DbSet<ClientesBlobs> ClientesBlobs { get; set; }
+        public DbSet<TipoBlobs> TipoBlobs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -33,6 +36,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<Agendamentos>(new AgendamentosConfiguration().Configure);
             builder.Entity<StatusAgendamento>(new StatusAgendamentosConfiguration().Configure);
             builder.Entity<TipoConta>(new TipoContaConfiguration().Configure);
+            builder.Entity<ClientesEnderecos>(new ClientesEnderecosConfiguration().Configure);
+            builder.Entity<ClientesBlobs>(new ClientesBlobsConfiguration().Configure);
+            builder.Entity<TipoBlobs>(new TipoBlobsConfiguration().Configure);
             builder.Entity<Roles>().HasNoDiscriminator();
             base.OnModelCreating(builder);
         }

@@ -6,6 +6,8 @@ using AutoMapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+using System.Text.Json;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 {
@@ -32,7 +34,6 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 if (user != null)
                 {
                     var roles = await _unitOfWork.UsuariosRepository.GetRoles(user);
-                    mapper.Roles = (List<string>?)roles;
                     await _unitOfWork.BaseRepository<Profiles>().Cadastrar(mapper);
                     await _unitOfWork.Save();
                     return Ok(new { message = "Perfil criado com sucesso." });
@@ -52,31 +53,53 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         }
 
         [HttpGet("ObterProfiles")]
-        public async Task<IActionResult> ObterProfiles(string UserId)
+        public async Task<IActionResult> ObterProfiles(string email)
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(email))
+                {
+                    return BadRequest(new { message = "O UserId não pode ser nulo ou vazio." });
+                }
+                var result = await _unitOfWork.ProfilesRepository.BuscarPerfil(email);
+                var listaRoles = new List<string>();
+                foreach (var role in result) {
+                   listaRoles.Add(role.Roles.Name);
+                }
+                var lista = result.Select(x => new ProfilesResultado
+                {
+                    Id = x.Id,
+                    Nome = x.Usuarios != null? $"{x.Usuarios.PrimeiroNome} {x.Usuarios.UltimoNome}".Trim(): "Não informado",
+                    Email = x.Usuarios?.Email?? "Não informado",
+                    Avatar = x.ClientesBlobs?.Blobs,
+                    Roles = listaRoles,//x.Roles?.Name != null ? new List<string> { x.Roles.Name } : new List<string>(),
+                    Endereco = x.ClientesEnderecos?.Endereco ?? "Não informado",
+                    Numero = x.ClientesEnderecos?.Numero ?? 0,
+                    Bairro = x.ClientesEnderecos?.Bairro ?? "Não informado",
+                    Cidade = x.ClientesEnderecos?.Cidade ?? "Não informado",
+                    Estado = x.ClientesEnderecos?.Estado ?? "Não informado"
 
-                //var result = await _unitOfWork.BaseRepository<Profiles>().BuscarPorId(UserId);
-                // var roles = await _unitOfWork.BaseRepository<IdentityRole>().BuscarPorId(result.UserId);
-                // result.Roles = new Roles
-                // {
-                //     Name = roles.Name
-                // };
-                // if (result != null)
-                // {
-                //     return Ok(result);
-                // }
-                // else
-                // {
-                //     return NotFound(new { message = "Nenhum resultado encontado" });
-                // }
-                return Ok();
+                }).FirstOrDefault();
+                if (result != null)
+                {
+                    return Ok(lista);
+                }
+                else
+                {
+                    return NoContent();
+                }
+                
                
+               
+            }
+            catch (JsonException jsonEx)
+            {
+                // Trata erros de JSON inválido
+                return BadRequest(new { message = $"Erro ao processar o perfil: {jsonEx.Message}" });
             }
             catch (Exception ex)
             {
-                return BadRequest(new { message = $"Erro ao criar o perfil: {ex.Message}" });
+                return StatusCode(500, new { message = $"Erro interno ao buscar o perfil: {ex.Message}" });
                 throw new Exception(ex.Message);
             }
 

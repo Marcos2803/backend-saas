@@ -1,8 +1,21 @@
-﻿namespace alcateiasolucoesemtecnologia.Domain.Entities
+﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace alcateiasolucoesemtecnologia.Domain.Entities
 {
     public class ProfilesResultado
     {
+       
+        public int Id { get; set; }
+        public string? Nome { get; set; }
+        public string? Email { get; set; }
         public string? CaminhoAvatar { get; set; }
-        public string? Avatar { get; set; }
+        public byte[]? Avatar { get; set; }
+        public List<string>? Roles { get; set; }
+        public string? Endereco { get; set; }
+        public int Numero { get; set; }
+        public string? Bairro { get; set; }
+        public string? Cidade { get; set; }
+        public string? Estado { get; set; }
     }
 }

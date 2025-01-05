@@ -3,6 +3,9 @@ using alcateiasolucoesemtecnologia.Domain.Entities;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Base;
+using Azure;
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 namespace alcateiasolucoesemtecnologia.Repositories.Repository
 {
@@ -15,6 +18,37 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             _dataContexto = dataContexto;
         }
 
-       
+        public async Task<IEnumerable<Profiles>> BuscarPerfil(string email)
+        {
+            try
+            {
+
+                var response = await _dataContexto.Set<Profiles>()
+                    .Include(u => u.Usuarios)
+                    .Include(r => r.Roles)
+                    .Include(e => e.ClientesEnderecos)
+                    .Include(b =>b.ClientesBlobs)
+                    .Where(u => u.Usuarios.Email == email).ToListAsync();
+
+                if (response != null && response.Any()) {
+                    return response;
+                }
+                else
+                {
+                    return Enumerable.Empty<Profiles>();
+                }
+                
+
+            }
+            catch (JsonException jsonEx)
+            {
+                Console.WriteLine($"Erro de JSON ao buscar perfil: {jsonEx.Message}");
+                throw new Exception($"Erro ao desserializar o perfil: {jsonEx.Message}", jsonEx);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Erro ao buscar o perfil: {ex.Message}", ex);
+            }
+        }
     }
 }

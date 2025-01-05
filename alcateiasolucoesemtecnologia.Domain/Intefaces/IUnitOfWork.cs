@@ -15,6 +15,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IClientesSistemaRepository ClientesSistemaRepository { get; }
         IAgendamentosRepository AgendamentosRepository { get; }
         IUsuariosTipoServicosRepository UsuariosTipoServicosRepository { get; }
+        IProfilesRepository ProfilesRepository { get; }
         Task Save();
     }
 }

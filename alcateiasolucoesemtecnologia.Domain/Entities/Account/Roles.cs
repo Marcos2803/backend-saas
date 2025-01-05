@@ -2,7 +2,8 @@
 
 namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
 {
-    public class Roles:IdentityRole
+    public class Roles : IdentityRole
     {
-     }
+        public ICollection<Profiles>? Profiles { get; set; }
+    }
 }

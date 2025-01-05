@@ -14,9 +14,12 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
             builder.Property(p => p.CaminhoAvatar)
               .HasColumnType("varchar(255)");
 
-           
-            builder.Property(p => p.Avatar)
-                   .HasColumnType("varbinary(max)");
+
+            builder.HasOne(p => p.ClientesBlobs)
+              .WithMany(u => u.Profiles)
+              .HasForeignKey(p => p.BlobId) // FK em Profiles
+              .IsRequired(false)
+              .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(p => p.Usuarios)
               .WithMany(u => u.Profiles)
@@ -24,10 +27,15 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
               .IsRequired(false)
               .OnDelete(DeleteBehavior.Cascade);
 
-            //builder.HasOne(p => p.Roles)
-            //  .WithMany(r => r.Profiles)
-            //  .HasPrincipalKey(p=>p.Id)
-            //  .OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(r => r.Roles)
+              .WithMany(p => p.Profiles)
+              .HasForeignKey(r => r.RoleId)
+              .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(r => r.ClientesEnderecos)
+             .WithMany(p => p.Profiles)
+             .HasForeignKey(r => r.EnderecoId)
+             .OnDelete(DeleteBehavior.Restrict);
 
         }
     }
