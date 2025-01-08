@@ -104,5 +104,51 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
 
         }
+        [HttpPut("Atualizar")]
+        public async Task<IActionResult> Atualizar(ProfilesViewModel profiles)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(profiles.UserId))
+                {
+                    return BadRequest(new { message = "O email não pode ser nulo ou vazio." });
+                   
+                }
+                var existingProfile = await _unitOfWork.BaseRepository<Profiles>().BuscarPorId(profiles.UserId);
+                if (existingProfile == null)
+                {
+                    return NotFound(new { message = "Perfil não encontrado." });
+                }
+                // Atualiza somente as propriedades que foram alteradas
+                if (!string.IsNullOrWhiteSpace(profiles.CaminhoAvatar))
+                {
+                    existingProfile.CaminhoAvatar = profiles.CaminhoAvatar;
+                }
+                if (profiles.BlobId.HasValue)
+                {
+                    existingProfile.BlobId = profiles.BlobId;
+                }
+                if (!string.IsNullOrWhiteSpace(profiles.RoleId))
+                {
+                    existingProfile.RoleId = profiles.RoleId;
+                }
+
+                if (profiles.EnderecoId.HasValue)
+                {
+                    existingProfile.EnderecoId = profiles.EnderecoId;
+                }
+                //var mapper = _mapper.Map<Profiles>(profiles);
+                await _unitOfWork.BaseRepository<Profiles>().Atualizar(existingProfile);
+                await _unitOfWork.Save();
+
+                return Ok(new { message = "Perfil atualizado com sucesso." });
+
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = $"Erro interno ao buscar o perfil: {ex.Message}" });
+                throw;
+            }
+        }
     }
 }

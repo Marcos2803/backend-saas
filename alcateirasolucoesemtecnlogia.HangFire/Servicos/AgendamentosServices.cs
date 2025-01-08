@@ -4,7 +4,6 @@ using alcateiasolucoesemtecnologia.Domain.Entities;
 using alcateiasolucoesemtecnologia.Domain.Enumerables;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.Services;
-using alcateiasolucoesemtecnologia.Repositories.Repository;
 using alcateirasolucoesemtecnlogia.HangFire.Interfaces;
 using Microsoft.EntityFrameworkCore;
 

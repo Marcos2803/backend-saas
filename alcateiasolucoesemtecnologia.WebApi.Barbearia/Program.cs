@@ -134,12 +134,20 @@ builder.Services.AddAutoMapper(typeof(Program));
 //});
 
 var app = builder.Build();
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
 
-app.UseCors(options => options.WithOrigins(new[] {"http://localhost:3000"} )
-                       .AllowAnyHeader()
-                       .AllowAnyMethod()
-                       .AllowCredentials()
-                        );
+app.UseCors(options => options
+    .WithOrigins(allowedOrigins)
+    .AllowAnyHeader()
+    .AllowAnyMethod()
+    .AllowCredentials()
+);
+//app.UseCors(options => options
+//            .WithOrigins(new[] {"http://localhost:3000", "https://alcateiast.com.br" } )
+//                       .AllowAnyHeader()
+//                       .AllowAnyMethod()
+//                       .AllowCredentials()
+//                        );
 
 //app.UseCors("AllowAll");
 

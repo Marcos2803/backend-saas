@@ -546,10 +546,16 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<string>("Cidade")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Endereco")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Estado")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nome")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Numero")
@@ -558,15 +564,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<string>("Roles")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("UsuariosId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("UsuariosId");
 
                     b.ToTable("ProfilesResultados");
                 });
@@ -775,15 +773,6 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("TipoBlobs");
-                });
-
-            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ProfilesResultado", b =>
-                {
-                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", "Usuarios")
-                        .WithMany()
-                        .HasForeignKey("UsuariosId");
-
-                    b.Navigation("Usuarios");
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.TipoConta", b =>
