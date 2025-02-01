@@ -122,16 +122,6 @@ builder.Services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenReposi
 //builder.Services.AddSwaggerAutorizeConfiguration();
 builder.Services.AddAutoMapper(typeof(Program));
 
-//builder.Services.AddCors(options =>
-//{
-//    options.AddPolicy("AllowAll", builder =>
-//    {
-//        builder.AllowAnyOrigin()
-//                .AllowAnyMethod()
-//                .AllowAnyHeader()
-//                .AllowAnyOrigin();
-//    });
-//});
 
 var app = builder.Build();
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
@@ -142,14 +132,14 @@ app.UseCors(options => options
     .AllowAnyMethod()
     .AllowCredentials()
 );
-//app.UseCors(options => options
-//            .WithOrigins(new[] {"http://localhost:3000", "https://alcateiast.com.br" } )
-//                       .AllowAnyHeader()
-//                       .AllowAnyMethod()
-//                       .AllowCredentials()
-//                        );
+app.UseCors(options => options
+            .WithOrigins(new[] { "http://localhost:3000", "https://alcateiast.com.br" })
+                       .AllowAnyHeader()
+                       .AllowAnyMethod()
+                       .AllowCredentials()
+                        );
 
-//app.UseCors("AllowAll");
+app.UseCors("AllowAll");
 
 
 
