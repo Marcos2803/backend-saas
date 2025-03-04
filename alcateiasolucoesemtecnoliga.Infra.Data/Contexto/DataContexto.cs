@@ -12,12 +12,13 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         {
                 
         }
-        public DbSet<Usuarios> usuarios { get; set; }
+        public DbSet<Usuarios> Usuarios { get; set; }
         public DbSet<TipoConta> TipoConta { get; set; }
         public DbSet<Profiles> Profiles { get; set; }
         public DbSet<LogsError> LogsErrors { get; set; }
         public DbSet<ClientesBarbearia> Clientes { get; set; }
         public DbSet<ClientesSistema> ClientesSistemas { get; set; }
+        public DbSet<ClientesEnderecos> ClientesEnderecos { get; set; }
         public DbSet<StatusAgendamento> StatusAgendamento { get; set; }
         public DbSet<TipoServicos> TipoServicos { get; set; }
         public DbSet<Agendamentos> Agendamentos { get; set; }

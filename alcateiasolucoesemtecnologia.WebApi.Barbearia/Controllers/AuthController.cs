@@ -135,7 +135,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                             token,
                             TokenExpiraEm = jsonToken?.ValidTo,
                             UserName = model.UserName,
-                            Name = ckeckUser.PrimeiroNome
+                            Name = $"{ckeckUser.PrimeiroNome} { ckeckUser.UltimoNome}"
                         });
                 }
                 if (result.IsLockedOut)
