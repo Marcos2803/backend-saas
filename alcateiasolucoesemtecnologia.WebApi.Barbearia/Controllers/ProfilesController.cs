@@ -74,7 +74,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     Numero = x.ClientesEnderecos?.Numero ?? 0,
                     Bairro = x.ClientesEnderecos?.Bairro ?? "Não informado",
                     Cidade = x.ClientesEnderecos?.Cidade ?? "Não informado",
-                    Estado = x.ClientesEnderecos?.Estado ?? "Não informado"
+                    Genero = x.Generos != null ? $"{x.Generos.Name}".Trim() : "Não informado"
 
                 }).FirstOrDefault();
                 if (result != null)
@@ -116,6 +116,11 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 {
                     return NotFound(new { message = "Perfil não encontrado." });
                 }
+                var existeUsuario = await _unitOfWork.UsuariosRepository.FindUserById(profiles.UserId);
+                if(existeUsuario == null)
+                {
+                    return NotFound(new { message = "Usuário não encontrado." });
+                }
                 // Atualiza somente as propriedades que foram alteradas
                 if (!string.IsNullOrWhiteSpace(profiles.CaminhoAvatar))
                 {
@@ -135,6 +140,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     existingProfile.EnderecoId = profiles.EnderecoId;
                 }
                 //var mapper = _mapper.Map<Profiles>(profiles);
+                existeUsuario.PrimeiroNome = profiles.PrimeiroNome;
+                existeUsuario.UltimoNome = profiles.UltimoNome;
+                await _unitOfWork.UsuariosRepository.UpdateUserAsync(existeUsuario);
                 await _unitOfWork.BaseRepository<Profiles>().Atualizar(existingProfile);
                 await _unitOfWork.Save();
 

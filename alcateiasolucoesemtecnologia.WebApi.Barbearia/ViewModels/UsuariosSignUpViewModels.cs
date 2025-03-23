@@ -14,6 +14,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels
         [Required(ErrorMessage = "Campo obrigatório")]
         [EmailAddress(ErrorMessage ="E-mail obrigatório")]
         public string? Email { get; set; }
+        [Display(Name = "Genero")]
+        [Required(ErrorMessage = "Campo obrigatório")]
+        public int GenerosId { get; set; }   
 
         [Display(Name = "Senha")]
         [Required(ErrorMessage = "Campo obrigatório")]

@@ -349,6 +349,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 if (status == 0)
                 {
                     result = await _unitOfWork.UsuariosTipoServicosRepository.BuscarUsuarios();
+                        
                 }
                 else
                 {
@@ -368,11 +369,18 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                         u.Email,
                         u.DataCadastro,
                         u.EmailConfirmed,
+                        u.GenerosId,
                         TipoConta = new
                         {
                             u.TipoConta?.Id,
                             u.TipoConta?.Tipo,
+                        },
+                        Generos = new
+                        {
+                            u.Generos?.Id,
+                            u.Generos?.Name
                         }
+                        
                     }));
                 }
                 else

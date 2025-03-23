@@ -30,7 +30,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 
         }
         [HttpPost("CreateNewRoles")]
-        [CustomAuthorizationFilterAttribute("Admin")]
+        //[CustomAuthorizationFilterAttribute("Admin")]
         public async Task<IActionResult> CreateNewRoles([FromBody] CreateRolesViewModel model)
         {
             try

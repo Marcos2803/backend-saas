@@ -37,6 +37,11 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
              .HasForeignKey(r => r.EnderecoId)
              .OnDelete(DeleteBehavior.Restrict);
 
+            builder.HasOne(r => r.Generos)
+            .WithMany(p => p.Profiles)
+            .HasForeignKey(r => r.GenerosId)
+            .OnDelete(DeleteBehavior.SetNull);
+
         }
     }
 }

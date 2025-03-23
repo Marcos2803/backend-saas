@@ -25,6 +25,11 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
            .WithMany(x => x.Usuarios)
            .HasForeignKey(x => x.TipoContaId);
 
+            builder.HasOne(g => g.Generos)
+                .WithMany(u => u.Usuarios)
+                .HasForeignKey(u => u.GenerosId)
+                .OnDelete(DeleteBehavior.SetNull) ;
+
 
         }
     }

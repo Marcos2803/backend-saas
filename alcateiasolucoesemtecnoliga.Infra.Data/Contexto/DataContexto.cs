@@ -6,11 +6,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
 {
-    public class DataContexto: IdentityDbContext<Usuarios>
+    public class DataContexto : IdentityDbContext<Usuarios>
     {
-        public DataContexto(DbContextOptions<DataContexto> options):base(options)
+        public DataContexto(DbContextOptions<DataContexto> options) : base(options)
         {
-                
+
         }
         public DbSet<Usuarios> Usuarios { get; set; }
         public DbSet<TipoConta> TipoConta { get; set; }
@@ -25,6 +25,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         public DbSet<ProfilesResultado> ProfilesResultados { get; set; }
         public DbSet<ClientesBlobs> ClientesBlobs { get; set; }
         public DbSet<TipoBlobs> TipoBlobs { get; set; }
+        public DbSet<Generos> Generos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -40,6 +41,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<ClientesEnderecos>(new ClientesEnderecosConfiguration().Configure);
             builder.Entity<ClientesBlobs>(new ClientesBlobsConfiguration().Configure);
             builder.Entity<TipoBlobs>(new TipoBlobsConfiguration().Configure);
+            builder.Entity<Generos>(new GenerosConfiguration().Configure);
             builder.Entity<Roles>().HasNoDiscriminator();
             base.OnModelCreating(builder);
         }

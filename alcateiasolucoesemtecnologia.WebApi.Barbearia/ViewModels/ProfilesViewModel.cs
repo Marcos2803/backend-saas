@@ -1,5 +1,4 @@
-﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
-using alcateiasolucoesemtecnologia.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels
 {
@@ -12,7 +11,19 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels
         public long? BlobId { get; set; }
         public string? RoleId { get; set; }
         public long? EnderecoId { get; set; }
-       
+
+        #region Usuarios
+        public string? PrimeiroNome { get; set; }
+        public string? UltimoNome { get; set; }
+        public string? Email { get; set; }
+        #endregion
+        #region Endereço
+        public string? Endereco { get; set; }
+        public int Numero { get; set; }
+        public string? Bairro { get; set; }
+        public string? Estado { get; set; }
+        #endregion
+
 
     }
 }

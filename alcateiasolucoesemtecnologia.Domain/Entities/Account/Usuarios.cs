@@ -11,5 +11,8 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
         public bool isDeletado { get; set; }
         public TipoConta? TipoConta { get; set; }
         public ICollection<Profiles>? Profiles {get; set; } 
+
+        public int? GenerosId { get; set; }
+        public Generos? Generos { get; set; }
     }
 }

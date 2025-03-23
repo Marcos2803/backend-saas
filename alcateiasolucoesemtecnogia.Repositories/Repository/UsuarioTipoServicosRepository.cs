@@ -20,6 +20,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             {
                 var result = await _dataContexto.Set<Usuarios>()
                     .Include(t => t.TipoConta)
+                    .Include(g=>g.Generos)
                     .Where(x=>x.isDeletado == false)
                     .ToListAsync();
 
@@ -41,6 +42,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
                     .Where(X => X.EmailConfirmed == Convert.ToBoolean(status)
                     && X.isDeletado == false)
                     .Include(t => t.TipoConta)
+                    .Include(g=>g.Generos)
                     .ToListAsync();
 
                 return result;

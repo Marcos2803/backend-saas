@@ -244,6 +244,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("GenerosId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -292,6 +295,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                         .HasColumnType("bit");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("GenerosId");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -506,6 +511,23 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.ToTable("ClientesSistema", (string)null);
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Generos", b =>
+                {
+                    b.Property<int?>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int?>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Generos", (string)null);
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.LogsError", b =>
                 {
                     b.Property<int>("Id")
@@ -566,7 +588,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProfilesResultados");
+                    b.ToTable("ProfilesResultados", (string)null);
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.StatusAgendamento", b =>
@@ -616,7 +638,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TipoServicos");
+                    b.ToTable("TipoServicos", (string)null);
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", b =>
@@ -710,11 +732,18 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", b =>
                 {
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Generos", "Generos")
+                        .WithMany("Usuarios")
+                        .HasForeignKey("GenerosId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.TipoConta", "TipoConta")
                         .WithMany("Usuarios")
                         .HasForeignKey("TipoContaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Generos");
 
                     b.Navigation("TipoConta");
                 });
@@ -805,6 +834,11 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Navigation("Agendamentos");
 
                     b.Navigation("ClientesBarbearias");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Generos", b =>
+                {
+                    b.Navigation("Usuarios");
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.StatusAgendamento", b =>

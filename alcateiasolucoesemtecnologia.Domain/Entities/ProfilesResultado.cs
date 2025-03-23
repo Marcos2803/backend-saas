@@ -1,7 +1,4 @@
-﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
-using System.ComponentModel.DataAnnotations.Schema;
-
-namespace alcateiasolucoesemtecnologia.Domain.Entities
+﻿namespace alcateiasolucoesemtecnologia.Domain.Entities
 {
     public class ProfilesResultado
     {
@@ -17,5 +14,6 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities
         public string? Bairro { get; set; }
         public string? Cidade { get; set; }
         public string? Estado { get; set; }
+        public string? Genero { get; set; }
     }
 }
