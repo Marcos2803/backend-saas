@@ -1,4 +1,5 @@
 ﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+using System.Text.Json.Serialization;
 
 namespace alcateiasolucoesemtecnologia.Domain.Entities
 {

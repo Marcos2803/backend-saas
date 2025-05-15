@@ -76,5 +76,17 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
 
             _disposed = true;
         }
+
+        public async Task<long> CadastrarComRetorno(TEntity entity)
+        {
+            await _dataContexto.Set<TEntity>().AddAsync(entity);
+            await SaveChangesAsync();
+
+            var idProperty = typeof(TEntity).GetProperty("Id");
+            if (idProperty == null)
+                throw new InvalidOperationException("A entidade não possui uma propriedade 'Id'.");
+
+            return (long)idProperty.GetValue(entity);
+        }
     }
 }

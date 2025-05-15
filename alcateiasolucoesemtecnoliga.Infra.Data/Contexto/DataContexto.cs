@@ -26,7 +26,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         public DbSet<ClientesBlobs> ClientesBlobs { get; set; }
         public DbSet<TipoBlobs> TipoBlobs { get; set; }
         public DbSet<Generos> Generos { get; set; }
-
+       
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.Entity<Usuarios>(new UsuariosConfiguration().Configure);

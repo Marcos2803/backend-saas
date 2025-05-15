@@ -14,7 +14,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
         public Roles? Roles { get; set; }
         public long? EnderecoId { get; set; }
         public ClientesEnderecos? ClientesEnderecos { get; set; }
-        public int GenerosId { get; set; }
+        public int? GenerosId { get; set; }
         public Generos? Generos { get; set; }
 
     }

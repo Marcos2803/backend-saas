@@ -1,5 +1,6 @@
 ﻿using alcateiasolucoesemtecnologia.Domain.Entities;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+using alcateiasolucoesemtecnologia.Domain.Enumerables;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
@@ -26,11 +27,29 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             try
             {
                 var mapper = _mapper.Map<Profiles>(model);
-
+                
                 var user = await _unitOfWork.UsuariosRepository.FindUserById(model.UserId);
                 if (user != null)
                 {
                     var roles = await _unitOfWork.UsuariosRepository.GetRoles(user);
+                    if(roles == null || roles.Count() == 0)
+                        return BadRequest(new { message = "Nenhum papel encontrado para o usuário! Primeiro adicione um papel." });
+                    
+                    long enderecoId = await _unitOfWork.BaseRepository<ClientesEnderecos>().CadastrarComRetorno(new ClientesEnderecos
+                    {
+                        Endereco = model.Endereco,
+                        Bairro = model.Bairro,
+                        Numero = model.Numero,
+                        Cidade = model.Cidade,
+                        Estado = model.Estado
+                    });
+                   long blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(new ClientesBlobs
+                    {
+                        TipoBlobsId = (int)TipoBlobsEnum.Avatar,
+                        Blobs = Convert.FromBase64String(model.Blobs)
+                    });
+                    mapper.BlobId = blobId;
+                    mapper.EnderecoId = enderecoId;
                     await _unitOfWork.BaseRepository<Profiles>().Cadastrar(mapper);
                     await _unitOfWork.Save();
                     return Ok(new { message = "Perfil criado com sucesso." });

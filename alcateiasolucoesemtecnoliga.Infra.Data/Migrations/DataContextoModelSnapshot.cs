@@ -181,6 +181,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<long?>("EnderecoId")
                         .HasColumnType("bigint");
 
+                    b.Property<int?>("GenerosId")
+                        .HasColumnType("int");
+
                     b.Property<string>("RoleId")
                         .HasColumnType("nvarchar(450)");
 
@@ -192,6 +195,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.HasIndex("BlobId");
 
                     b.HasIndex("EnderecoId");
+
+                    b.HasIndex("GenerosId");
 
                     b.HasIndex("RoleId");
 
@@ -577,6 +582,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<string>("Estado")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Genero")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Nome")
                         .HasColumnType("nvarchar(max)");
 
@@ -588,7 +596,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProfilesResultados", (string)null);
+                    b.ToTable("ProfilesResultados");
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.StatusAgendamento", b =>
@@ -638,7 +646,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TipoServicos", (string)null);
+                    b.ToTable("TipoServicos");
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", b =>
@@ -711,6 +719,11 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                         .HasForeignKey("EnderecoId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Generos", "Generos")
+                        .WithMany("Profiles")
+                        .HasForeignKey("GenerosId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", "Roles")
                         .WithMany("Profiles")
                         .HasForeignKey("RoleId")
@@ -724,6 +737,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Navigation("ClientesBlobs");
 
                     b.Navigation("ClientesEnderecos");
+
+                    b.Navigation("Generos");
 
                     b.Navigation("Roles");
 
@@ -838,6 +853,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Generos", b =>
                 {
+                    b.Navigation("Profiles");
+
                     b.Navigation("Usuarios");
                 });
 

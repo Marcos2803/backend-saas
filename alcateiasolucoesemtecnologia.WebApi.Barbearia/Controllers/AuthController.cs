@@ -50,7 +50,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     mapper.TipoContaId = (int)TipoContaEnum.GUEST;
                     mapper.PasswordHash = models.Senha;
                     mapper.UserName = models.Email;
-
+                    
                     if (models.Senha != models.ConfirmeSenha)
                     {
                         return BadRequest(new {message = ErrorMessages.CustomMessage("As senhas não conferem")});

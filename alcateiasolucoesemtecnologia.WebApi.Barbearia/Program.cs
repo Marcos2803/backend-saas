@@ -16,13 +16,25 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
  
-var environment = builder.Environment;
+//var environment = builder.Environment;
 var envName = builder.Environment.EnvironmentName;
 
-builder.Services.AddCors();
+//builder.Services.AddCors();
 
 builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
     .AddJsonFile($"appsettings.{envName}.json", optional: true, reloadOnChange: true);
+
+// CORS: configurar política nomeada
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("DevelopmentCorsPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:3001", "https://alcateiast.com.br")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
 
 if (string.IsNullOrEmpty(connectionString))
 {
@@ -35,7 +47,8 @@ builder.Services.AddDbContext<DataContexto>(options =>
     options.UseSqlServer(connectionString, sqlOptions =>
     {
         sqlOptions.MigrationsAssembly("DataContexto");
-        sqlOptions.EnableRetryOnFailure(5);
+        sqlOptions.EnableRetryOnFailure();
+       
     });
 });
 
@@ -82,10 +95,6 @@ builder.Services.AddIdentity<Usuarios, IdentityRole>(options =>
   .AddRoleManager<RoleManager<IdentityRole>>()
   .AddDefaultTokenProviders(); 
 
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
@@ -117,44 +126,30 @@ builder.Services.AddSwaggerGen(c =>
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenRepository>();
-
-
-//builder.Services.AddSwaggerAutorizeConfiguration();
 builder.Services.AddAutoMapper(typeof(Program));
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
 
 
 var app = builder.Build();
-var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
 
-app.UseCors(options => options
-    .WithOrigins(allowedOrigins)
-    .AllowAnyHeader()
-    .AllowAnyMethod()
-    .AllowCredentials()
-);
-app.UseCors(options => options
-            .WithOrigins(new[] { "http://localhost:3000", "https://alcateiast.com.br" })
-                       .AllowAnyHeader()
-                       .AllowAnyMethod()
-                       .AllowCredentials()
-                        );
-
-app.UseCors("AllowAll");
-
+app.UseCors("DevelopmentCorsPolicy");
 
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Alcatéia API V1");
+        c.RoutePrefix = string.Empty; // Swagger disponível em `/`
+    });
 }
 
 app.UseHttpsRedirection();
-
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
