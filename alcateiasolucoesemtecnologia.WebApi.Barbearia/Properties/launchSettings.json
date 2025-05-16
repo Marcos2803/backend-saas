@@ -18,7 +18,7 @@
         "ASPNETCORE_ENVIRONMENT": "Production"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "https://localhost:7253"
+      "applicationUrl": "https://localhost:7253;http://localhost:522"
     },
     "IIS Express": {
       "commandName": "IISExpress",
