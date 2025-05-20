@@ -102,7 +102,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             return BadRequest(new {message = $"Ocorreu um erro interno. Tente novamente mais tarde." });
         }
         [HttpPost("SignIn")]
-        public async Task<IActionResult> SignIn(UsuariosSignInViewModel model)
+        public async Task<IActionResult> SignIn([FromBody] UsuariosSignInViewModel model)
         {
             try
             {

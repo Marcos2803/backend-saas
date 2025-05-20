@@ -15,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
- 
+
 //var environment = builder.Environment;
 var envName = builder.Environment.EnvironmentName;
 
@@ -29,7 +29,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("DevelopmentCorsPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:3001", "https://alcateiast.com.br")
+        policy.WithOrigins("http://localhost:3001", "http://192.168.0.112")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -43,12 +43,12 @@ if (string.IsNullOrEmpty(connectionString))
 
 builder.Services.AddDbContext<DataContexto>(options =>
 {
-   
+
     options.UseSqlServer(connectionString, sqlOptions =>
     {
         sqlOptions.MigrationsAssembly("DataContexto");
         sqlOptions.EnableRetryOnFailure();
-       
+
     });
 });
 
@@ -60,7 +60,7 @@ builder.Services.AddAuthentication(x =>
 .AddJwtBearer(x =>
 {
 
-    x.RequireHttpsMetadata = true;
+    x.RequireHttpsMetadata = builder.Environment.IsProduction();
     x.SaveToken = true;
     x.TokenValidationParameters = new TokenValidationParameters
     {
@@ -93,7 +93,7 @@ builder.Services.AddIdentity<Usuarios, IdentityRole>(options =>
 }).AddEntityFrameworkStores<DataContexto>()
   .AddUserManager<UserManager<Usuarios>>()
   .AddRoleManager<RoleManager<IdentityRole>>()
-  .AddDefaultTokenProviders(); 
+  .AddDefaultTokenProviders();
 
 builder.Services.AddSwaggerGen(c =>
 {
@@ -110,7 +110,7 @@ builder.Services.AddSwaggerGen(c =>
         Name = "Authorization",
         Type = SecuritySchemeType.Http,
         Scheme = "bearer",
-        BearerFormat ="JWT",
+        BearerFormat = "JWT",
         In = ParameterLocation.Header,
         Description = "Insira o token JWT no campo de texto: Bearer {token}"
     };
@@ -142,12 +142,15 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Alcatéia API V1");
-        c.RoutePrefix = string.Empty; // Swagger disponível em `/`
+        c.SwaggerEndpoint("/alcateiaapi/swagger/v1/swagger.json", "Alcatéia API V1");
+        c.RoutePrefix = "alcateiaapi/swagger";//string.Empty; // Swagger disponível em `/`
     });
 }
 
-app.UseHttpsRedirection();
+//if (app.Environment.IsProduction())
+//{
+//    app.UseHttpsRedirection();
+//}
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
