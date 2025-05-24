@@ -97,31 +97,40 @@ builder.Services.AddIdentity<Usuarios, IdentityRole>(options =>
 
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo
+    try
     {
-        Title = "Alcatéia Sistema de gestão de barbearia",
-        Description = "Api responsável por gerenciamento de autenticação e regras de negocio",
-        Contact = new OpenApiContact() { Name = "Alcatéia Sistema de Gestão", Email = "lemosinfotec@gmail.com" },
-        Version = "v1"
-    });
+        c.SwaggerDoc("v1", new OpenApiInfo
+        {
+            Title = "Alcatéia Sistema de gestão de barbearia",
+            Description = "Api responsável por gerenciamento de autenticação e regras de negocio",
+            Contact = new OpenApiContact() { Name = "Alcatéia Sistema de Gestão", Email = "lemosinfotec@gmail.com" },
+            Version = "v1"
+        });
 
-    var securityScheme = new OpenApiSecurityScheme
-    {
-        Name = "Authorization",
-        Type = SecuritySchemeType.Http,
-        Scheme = "bearer",
-        BearerFormat = "JWT",
-        In = ParameterLocation.Header,
-        Description = "Insira o token JWT no campo de texto: Bearer {token}"
-    };
+        var securityScheme = new OpenApiSecurityScheme
+        {
+            Name = "Authorization",
+            Type = SecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "JWT",
+            In = ParameterLocation.Header,
+            Description = "Insira o token JWT no campo de texto: Bearer {token}"
+        };
 
-    var securityRequirement = new OpenApiSecurityRequirement
+        var securityRequirement = new OpenApiSecurityRequirement
     {
         { securityScheme, new[] { "Bearer" } }
     };
 
-    c.AddSecurityDefinition("Bearer", securityScheme);
-    c.AddSecurityRequirement(securityRequirement);
+        c.AddSecurityDefinition("Bearer", securityScheme);
+        c.AddSecurityRequirement(securityRequirement);
+    }
+    catch (Exception ex)
+    {
+
+        Console.WriteLine("Erro ao configurar Swagger: " + ex.Message);
+    }
+   
 });
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -129,7 +138,6 @@ builder.Services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenReposi
 builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-
 
 var app = builder.Build();
 
@@ -142,9 +150,13 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/alcateiaapi/swagger/v1/swagger.json", "Alcatéia API V1");
-        c.RoutePrefix = "alcateiaapi/swagger";//string.Empty; // Swagger disponível em `/`
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Alcatéia API V1");
+        c.RoutePrefix = string.Empty; 
     });
+}
+if (app.Environment.IsProduction())
+{
+    app.UseDeveloperExceptionPage();
 }
 
 //if (app.Environment.IsProduction())
