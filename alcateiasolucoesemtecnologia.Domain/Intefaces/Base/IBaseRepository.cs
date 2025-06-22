@@ -10,5 +10,6 @@
         Task<IEnumerable<TEntity>> BuscarTodos();
         Task<TEntity> BuscarPorId(string Id);
         Task SaveChangesAsync();
+        
     }
 }

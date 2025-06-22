@@ -44,7 +44,12 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
        
         public async Task Excluir(int Id)
         {
-            _dataContexto.Remove(Id);
+            var entidade = await _dataContexto.Set<TEntity>().FindAsync(Id);
+
+            if (entidade == null)
+                throw new InvalidOperationException($"Entidade com ID {Id} não encontrada.");
+
+            _dataContexto.Remove(entidade);
             await SaveChangesAsync();
         }
 
@@ -88,5 +93,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
 
             return (long)idProperty.GetValue(entity);
         }
+
+       
     }
 }

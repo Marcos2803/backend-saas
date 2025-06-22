@@ -29,7 +29,9 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("DevelopmentCorsPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:3001", "http://192.168.0.112")
+        policy.WithOrigins("http://localhost:3001", 
+            "http://192.168.0.112:3001", 
+            "http://www.alcateiast.com.br")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();

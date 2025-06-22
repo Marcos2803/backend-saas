@@ -27,14 +27,14 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             try
             {
                 var mapper = _mapper.Map<Profiles>(model);
-                
+
                 var user = await _unitOfWork.UsuariosRepository.FindUserById(model.UserId);
                 if (user != null)
                 {
                     var roles = await _unitOfWork.UsuariosRepository.GetRoles(user);
-                    if(roles == null || roles.Count() == 0)
+                    if (roles == null || roles.Count() == 0)
                         return BadRequest(new { message = "Nenhum papel encontrado para o usuário! Primeiro adicione um papel." });
-                    
+
                     long enderecoId = await _unitOfWork.BaseRepository<ClientesEnderecos>().CadastrarComRetorno(new ClientesEnderecos
                     {
                         Endereco = model.Endereco,
@@ -43,7 +43,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                         Cidade = model.Cidade,
                         Estado = model.Estado
                     });
-                   long blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(new ClientesBlobs
+                    long blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(new ClientesBlobs
                     {
                         TipoBlobsId = (int)TipoBlobsEnum.Avatar,
                         Blobs = Convert.FromBase64String(model.Blobs)
@@ -58,14 +58,14 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 {
                     return BadRequest(new { message = "Nenhum usuário encontrao" });
                 }
-                
+
             }
             catch (Exception ex)
             {
                 return BadRequest(new { message = $"Erro ao criar o perfil: {ex.Message}" });
                 throw new Exception(ex.Message);
             }
-            
+
         }
 
         [HttpGet("ObterProfiles")]
@@ -79,14 +79,15 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
                 var result = await _unitOfWork.ProfilesRepository.BuscarPerfil(email);
                 var listaRoles = new List<string>();
-                foreach (var role in result) {
-                   listaRoles.Add(role.Roles.Name);
+                foreach (var role in result)
+                {
+                    listaRoles.Add(role.Roles.Name);
                 }
                 var lista = result.Select(x => new ProfilesResultado
                 {
                     Id = x.Id,
-                    Nome = x.Usuarios != null? $"{x.Usuarios.PrimeiroNome} {x.Usuarios.UltimoNome}".Trim(): "Não informado",
-                    Email = x.Usuarios?.Email?? "Não informado",
+                    Nome = x.Usuarios != null ? $"{x.Usuarios.PrimeiroNome} {x.Usuarios.UltimoNome}".Trim() : "Não informado",
+                    Email = x.Usuarios?.Email ?? "Não informado",
                     Avatar = x.ClientesBlobs?.Blobs,
                     Roles = listaRoles,//x.Roles?.Name != null ? new List<string> { x.Roles.Name } : new List<string>(),
                     Endereco = x.ClientesEnderecos?.Endereco ?? "Não informado",
@@ -104,9 +105,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 {
                     return NoContent();
                 }
-                
-               
-               
+
+
+
             }
             catch (JsonException jsonEx)
             {
@@ -125,26 +126,61 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(profiles.UserId))
+                if (string.IsNullOrWhiteSpace(profiles.Id.ToString()))
                 {
-                    return BadRequest(new { message = "O email não pode ser nulo ou vazio." });
-                   
+                    return BadRequest(new { message = "O Id não pode ser nulo ou vazio." });
+
                 }
-                var existingProfile = await _unitOfWork.BaseRepository<Profiles>().BuscarPorId(profiles.UserId);
-                if (existingProfile == null)
+               
+                var existingProfile = await _unitOfWork.BaseRepository<Profiles>().BuscarPorId(profiles.Id.ToString());
+                
+                if (existingProfile != null)
+                {
+                        var existeUsuario = await _unitOfWork.UsuariosRepository.FindUserById(profiles.UserId);
+
+                    if (existeUsuario != null)
+                    {
+                        //Atualiza tabela Identity AspNetUsers
+                        
+                        existeUsuario.PrimeiroNome = profiles.PrimeiroNome;
+                        existeUsuario.UltimoNome = profiles.UltimoNome;
+                        existeUsuario.Email = profiles.Email;
+                        existeUsuario.UserName = profiles.Email;
+                        existeUsuario.NormalizedEmail = profiles.Email;
+                        existeUsuario.GenerosId = (int?)profiles.GenerosId;
+
+                        await _unitOfWork.UsuariosRepository.UpdateUserAsync(existeUsuario);
+                    }
+                    else
+                    {
+                        return NotFound(new { message = "Usuário não encontrado." });
+                    }
+
+                    var existeEndereco = await _unitOfWork.BaseRepository<ClientesEnderecos>().BuscarPorId(Convert.ToString(profiles.EnderecoId));
+                    if (existeEndereco != null) {
+
+                        await _unitOfWork.BaseRepository<ClientesEnderecos>().Atualizar(new ClientesEnderecos
+                        {
+                            Endereco = profiles.Endereco,
+                            Numero = profiles.Numero,
+                            Bairro = profiles.Bairro,
+                            Cidade = profiles.Cidade,
+                            Estado = profiles.Estado,
+                        });
+
+                    }
+                    else
+                    {
+                        return NotFound(new { message = "Endereço não existe." });
+                    }
+
+                }
+                else
                 {
                     return NotFound(new { message = "Perfil não encontrado." });
                 }
-                var existeUsuario = await _unitOfWork.UsuariosRepository.FindUserById(profiles.UserId);
-                if(existeUsuario == null)
-                {
-                    return NotFound(new { message = "Usuário não encontrado." });
-                }
-                // Atualiza somente as propriedades que foram alteradas
-                if (!string.IsNullOrWhiteSpace(profiles.CaminhoAvatar))
-                {
-                    existingProfile.CaminhoAvatar = profiles.CaminhoAvatar;
-                }
+                                  
+               
                 if (profiles.BlobId.HasValue)
                 {
                     existingProfile.BlobId = profiles.BlobId;
@@ -159,9 +195,8 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     existingProfile.EnderecoId = profiles.EnderecoId;
                 }
                 //var mapper = _mapper.Map<Profiles>(profiles);
-                existeUsuario.PrimeiroNome = profiles.PrimeiroNome;
-                existeUsuario.UltimoNome = profiles.UltimoNome;
-                await _unitOfWork.UsuariosRepository.UpdateUserAsync(existeUsuario);
+                
+               
                 await _unitOfWork.BaseRepository<Profiles>().Atualizar(existingProfile);
                 await _unitOfWork.Save();
 
@@ -174,5 +209,32 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 throw;
             }
         }
+        [HttpDelete("Deletar")]
+        public async Task<IActionResult> Deletar(int? Id)
+        {
+            try
+            {
+                if (Id == 0 || Id == null)
+                {
+                    return BadRequest(new { message = "O Id não pode ser nulo" });
+
+                }
+
+                var profile = await _unitOfWork.BaseRepository<Profiles>().BuscarPorId(Id.ToString());
+                if (profile == null) {
+                    return NotFound(new { message = "Nenhum registro encontrado" });
+                }
+                await _unitOfWork.BaseRepository<Profiles>().Excluir(profile.Id);
+                return Ok($"{Id} Excluido com sucesso");
+            }
+            catch (Exception ex)
+            {
+
+                return StatusCode(500, new { message = $"Erro interno ao buscar o perfil: {ex.Message}" });
+                throw new Exception(ex.Message);
+            }
+
+        }
+
     }
 }
