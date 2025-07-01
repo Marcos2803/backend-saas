@@ -13,6 +13,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
 
         }
         public DbSet<Usuarios> Usuarios { get; set; }
+        public DbSet<AvatarCliente> AvatarCliente { get; set; }
         public DbSet<TipoConta> TipoConta { get; set; }
         public DbSet<Profiles> Profiles { get; set; }
         public DbSet<LogsError> LogsErrors { get; set; }
@@ -43,6 +44,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<TipoBlobs>(new TipoBlobsConfiguration().Configure);
             builder.Entity<Generos>(new GenerosConfiguration().Configure);
             builder.Entity<Roles>().HasNoDiscriminator();
+            builder.Entity<AvatarCliente>().ToView(null);
             base.OnModelCreating(builder);
         }
     }

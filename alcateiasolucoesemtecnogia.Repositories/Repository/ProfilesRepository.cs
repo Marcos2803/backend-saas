@@ -3,7 +3,6 @@ using alcateiasolucoesemtecnologia.Domain.Entities;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Base;
-using Azure;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 
@@ -18,6 +17,29 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             _dataContexto = dataContexto;
         }
 
+        public async Task<IEnumerable<AvatarCliente>> BuscarAvatar(string email)
+        {
+            try
+            {
+                var response = await _dataContexto.Set<AvatarCliente>()
+                    .FromSqlRaw("EXEC SpBuscarAvatarCliente @Email = {0}", email)
+                    .ToListAsync();
+
+                return response.Select(x=> new AvatarCliente{
+                    Avatar =x.Avatar,
+                    Id = x.Id,
+                    NomeCompleto = x.NomeCompleto,
+                    Email = x.Email
+                });
+ 
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        }
+
         public async Task<IEnumerable<Profiles>> BuscarPerfil(string email)
         {
             try
@@ -30,7 +52,9 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
                     .Include(b => b.ClientesBlobs)
                     .Where(u => u.Usuarios.Email == email).ToListAsync();
 
-                
+
+                //var response = await _dataContexto.Set<Profiles>()
+                //                        .FromSqlRaw("SpBuscarPerfil @Email = {0}", email).ToListAsync();
 
                 if (response != null && response.Any()) {
                     return (IEnumerable<Profiles>)response;
@@ -52,8 +76,6 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
                 throw new Exception($"Erro ao buscar o perfil: {ex.Message}", ex);
             }
         }
-
-        
         
     }
 }

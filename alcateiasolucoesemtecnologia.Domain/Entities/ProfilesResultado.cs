@@ -5,6 +5,7 @@
        
         public int Id { get; set; }
         public string? Nome { get; set; }
+        public string? UltimoNome {  get; set; }
         public string? Email { get; set; }
         public string? CaminhoAvatar { get; set; }
         public byte[]? Avatar { get; set; }
@@ -14,6 +15,7 @@
         public string? Bairro { get; set; }
         public string? Cidade { get; set; }
         public string? Estado { get; set; }
+        public int GeneroId{get; set; }
         public string? Genero { get; set; }
     }
 }

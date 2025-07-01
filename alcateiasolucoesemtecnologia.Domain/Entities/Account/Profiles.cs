@@ -1,9 +1,8 @@
-﻿
-
-namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
+﻿namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
 {
     public class Profiles
     {
+        
         public int Id { get; set; }
         public string? UserId { get; set; }
         public Usuarios? Usuarios { get; set; }
