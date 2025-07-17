@@ -8,6 +8,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
     {
         Task<IEnumerable<Profiles>> BuscarPerfil(string email);
         Task<IEnumerable<AvatarCliente>> BuscarAvatar(string email);
+        Task<string> CadastrarProfile(Profiles profile);
        
     }
 }

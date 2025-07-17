@@ -46,7 +46,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
 
         public IGenerateJwtTokenrRepository GenerateJwtTokenrRepository => _generateJwtTokenRepository ??= new GeneratorJwtTokenRepository(_config, this);
 
-        public IUserManagerRepository UserManagerRepository => _userManagerRepository ??= new UserManagerRepository(_roleManager);
+        public IUserManagerRepository UserManagerRepository => _userManagerRepository ??= new UserManagerRepository(_roleManager, _userManager);
 
         public IValidatedEmailRepository ValidatedEmailRepository => _validatedEmailRepository ??=new ValidateEmailRepository(_dataContexto);
 

@@ -5,6 +5,7 @@ using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq;
 using System.Security.Cryptography.Xml;
 using System.Text.Json;
 
@@ -30,27 +31,61 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 var mapper = _mapper.Map<Profiles>(model);
 
                 var user = await _unitOfWork.UsuariosRepository.FindUserById(model.UserId);
-                if (user != null)
+                var email = await _unitOfWork.UsuariosRepository.FindUserByNameAsync(model.Email);
+                if (user != null || email!=null)
                 {
-                    var roles = await _unitOfWork.UsuariosRepository.GetRoles(user);
-                    if (roles == null || roles.Count() == 0)
-                        return BadRequest(new { message = "Nenhum papel encontrado para o usuário! Primeiro adicione um papel." });
 
-                    var endereco = await _unitOfWork.BaseRepository<ClientesEnderecos>().BuscarPorId(model.EnderecoId.ToString());
-                    if (endereco != null)
+                    //CADASTRAR ROLES EM CASO AINDA NÃO TENHA
+                    var roles = await _unitOfWork.ProfilesRepository.BuscarPerfil(user?.Email);
+                    if (roles == null || roles.Count() == 0 && user!=null)
                     {
-                        await _unitOfWork.BaseRepository<ClientesEnderecos>().Cadastrar(endereco);
+                        await _unitOfWork.UserManagerRepository.RegisterRolesToUser(roles.FirstOrDefault().UserId, model.RoleId);
+
                     }
-
-                    long blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(new ClientesBlobs
+                    long enderecoId = 0;
+                    if (model.EnderecoId == null || model.EnderecoId <= 0)
                     {
-                        TipoBlobsId = (int)TipoBlobsEnum.Avatar,
-                        Blobs = Convert.FromBase64String(model.Blobs)
-                    });
+                        enderecoId = await _unitOfWork.BaseRepository<ClientesEnderecos>().CadastrarComRetorno(new ClientesEnderecos
+                        {
+                            Endereco = model.Endereco,
+                            Numero = model.Numero,
+                            Bairro = model.Bairro,
+                            Cidade = model.Cidade,
+                            Estado = model.Estado,
+                        });
+
+                    }
+                    else
+                    {
+                        enderecoId = (long)model.EnderecoId;
+                    }
+                    long blobId = 0;
+                    if (model.BlobId == null || model.BlobId <= 0 && model.Blobs!=null)
+                    {
+                        blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(new ClientesBlobs
+                        {
+                            TipoBlobsId = (int)TipoBlobsEnum.Avatar,
+                            Blobs = Convert.FromBase64String(model.Blobs)
+                        });
+                    }
+                    else
+                    {
+                        blobId = (long)model.BlobId;
+                    }
+                    var todas = await _unitOfWork.UserManagerRepository.GetAllRoles();
+                    var perfil = todas.FirstOrDefault(x => x.NormalizedName == ProfilesEnum.GUEST.ToString());
+                    var userId = user?.Id ?? email?.Id;
+                    //if (user != null && user.Id == null)
+                    //    RolesId = email?.Id;
+                    //else if (email != null && email.Id == null)
+                    //    RolesId = user?.Id;
+
                     mapper.BlobId = blobId;
-                    mapper.EnderecoId = endereco.Id;
+                    mapper.UserId = userId;
+                    mapper.RoleId = perfil.Id;
+                    mapper.EnderecoId = enderecoId;
+                    mapper.DataCriacao = DateTime.Now;
                     await _unitOfWork.BaseRepository<Profiles>().Cadastrar(mapper);
-                    await _unitOfWork.Save();
                     return Ok(new { message = "Perfil criado com sucesso." });
                 }
                 else
@@ -77,6 +112,40 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     return BadRequest(new { message = "O UserId não pode ser nulo ou vazio." });
                 }
                 var result = await _unitOfWork.ProfilesRepository.BuscarPerfil(email);
+                if (result.Count() <=0)
+                    return NotFound("Perfil não existe");
+
+                var rolesExistente = await _unitOfWork.UserManagerRepository.BuscarRolesPorUserId(result.FirstOrDefault().UserId);
+
+                if (rolesExistente.Count() > result.Count())
+                {
+
+                    foreach (var role in rolesExistente)
+                    {
+
+                        var roles = result.FirstOrDefault(x => x.Roles.Name.ToString() == role.RoleId);
+                        if (roles == null)
+                        {
+                            var todasRoles = await _unitOfWork.UserManagerRepository.GetAllRoles();
+
+                            var roleEncontrada = todasRoles.FirstOrDefault(x => x.Name == role.RoleId);
+
+                            await _unitOfWork.ProfilesRepository.Cadastrar(new Profiles
+                            {
+                                UserId = result.FirstOrDefault().UserId,
+                                CaminhoAvatar = null,
+                                RoleId = roleEncontrada.Id,
+                                EnderecoId = result.FirstOrDefault().EnderecoId,
+                                BlobId = result.FirstOrDefault().BlobId,
+                                GenerosId = result.FirstOrDefault().GenerosId
+
+                            });
+
+                            result = await _unitOfWork.ProfilesRepository.BuscarPerfil(email);
+                        }
+                    }
+                }
+
                 var listaRoles = new List<string>();
                 foreach (var role in result)
                 {
@@ -85,18 +154,20 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 var lista = result.Select(x => new ProfilesResultado
                 {
                     Id = x.Id,
+                    UserId = x.UserId,
                     Nome = x.Usuarios != null ? $"{x.Usuarios.PrimeiroNome}".Trim() : "Não informado",
-                    UltimoNome =x.Usuarios!=null? $"{x.Usuarios.UltimoNome}".Trim() : "Não informado",
+                    UltimoNome = x.Usuarios != null ? $"{x.Usuarios.UltimoNome}".Trim() : "Não informado",
                     Email = x.Usuarios?.Email ?? "Não informado",
                     Avatar = x.ClientesBlobs?.Blobs,
                     Roles = listaRoles,//x.Roles?.Name != null ? new List<string> { x.Roles.Name } : new List<string>(),
+                    RoleId = x.RoleId,
                     Endereco = x.ClientesEnderecos?.Endereco ?? "Não informado",
                     Numero = x.ClientesEnderecos?.Numero ?? 0,
                     Bairro = x.ClientesEnderecos?.Bairro ?? "Não informado",
                     Cidade = x.ClientesEnderecos?.Cidade ?? "Não informado",
                     Estado = x.ClientesEnderecos?.Estado ?? "Não informado",
-                    GeneroId =x.GenerosId ?? 0,
-                    Genero = x.GenerosId == 1 ? "Masculino":
+                    GeneroId = x.GenerosId ?? 0,
+                    Genero = x.GenerosId == 1 ? "Masculino" :
                              x.GenerosId == 2 ? "Feminino" :
                              x.GenerosId == 3 ? "Outros" :
                              "Não informado"
@@ -196,7 +267,8 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
 
                 var profile = await _unitOfWork.BaseRepository<Profiles>().BuscarPorId(Id.ToString());
-                if (profile == null) {
+                if (profile == null)
+                {
                     return NotFound(new { message = "Nenhum registro encontrado" });
                 }
                 await _unitOfWork.BaseRepository<Profiles>().Excluir(profile.Id);
@@ -232,5 +304,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 throw;
             }
         }
+
+
     }
 }

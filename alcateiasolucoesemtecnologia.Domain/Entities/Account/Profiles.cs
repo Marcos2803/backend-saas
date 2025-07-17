@@ -4,6 +4,7 @@
     {
         
         public int Id { get; set; }
+        public DateTime DataCriacao { get; set; }
         public string? UserId { get; set; }
         public Usuarios? Usuarios { get; set; }
         public string? CaminhoAvatar { get; set; }

@@ -10,6 +10,9 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         Task<IEnumerable<IdentityRole>> GetAllRoles();
         Task<IEnumerable<IdentityRole>> GetByUserId(string userId); 
         Task DeleteUser(Usuarios usuarios);
-               
+        Task<string> RegisterRolesToUser(string UserId, string RoleId);
+        Task<IEnumerable<RolesUsers>> BuscarRolesPorUserId(string userId);
+
+
     }
 }

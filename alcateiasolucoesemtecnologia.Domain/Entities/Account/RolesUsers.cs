@@ -2,7 +2,7 @@
 
 namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
 {
-    public class RolesUsers:IdentityUserRole<string>
+    public class RolesUsers : IdentityUserRole<string>
     {
        
     }

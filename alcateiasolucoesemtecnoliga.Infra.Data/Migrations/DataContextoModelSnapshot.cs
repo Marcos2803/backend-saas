@@ -178,6 +178,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<string>("CaminhoAvatar")
                         .HasColumnType("varchar(255)");
 
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("datetime2");
+
                     b.Property<long?>("EnderecoId")
                         .HasColumnType("bigint");
 
@@ -367,6 +370,27 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.HasIndex("TipoServicoId");
 
                     b.ToTable("Agendamentos", (string)null);
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.AvatarCliente", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<byte[]>("Avatar")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NomeCompleto")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable((string)null);
+
+                    b.ToView(null, (string)null);
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClientesBarbearia", b =>
@@ -585,13 +609,25 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<string>("Genero")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("GeneroId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Nome")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Numero")
                         .HasColumnType("int");
 
+                    b.Property<string>("RoleId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Roles")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UltimoNome")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

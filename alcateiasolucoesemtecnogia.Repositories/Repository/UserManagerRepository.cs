@@ -1,6 +1,7 @@
 ﻿using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
@@ -12,13 +13,14 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
     {
         
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly UserManager<Usuarios> _userManager;
         private readonly DataContexto _dataContexto;
 
-        public UserManagerRepository(RoleManager<IdentityRole> roleManager)
+        public UserManagerRepository(RoleManager<IdentityRole> roleManager, UserManager<Usuarios> userManager)
         {
             
            _roleManager = roleManager;
-          
+            _userManager = userManager;
         }
         public async Task<string> AddNewRoles(Roles roles)
         {
@@ -45,6 +47,20 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             
             
             
+        }
+
+        public async Task<IEnumerable<RolesUsers>> BuscarRolesPorUserId(string userId)
+        {
+             var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return new List<RolesUsers>();
+
+            var roles = await _userManager.GetRolesAsync(user);
+            return roles.Select(r => new RolesUsers
+            {
+                RoleId = r,
+                UserId = userId
+            });
         }
 
         public async Task<string> DeleteRoles(Roles roles)
@@ -136,6 +152,25 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             return null;
         }
 
-       
+        public async Task<string> RegisterRolesToUser(string UserId, string RoleId)
+        {
+            var user = await _userManager.FindByIdAsync(UserId);
+            if (user == null)
+                return "Usuario não encontrado";
+
+            var role = await _roleManager.Roles.FirstOrDefaultAsync(r => r.Id == RoleId);
+            if (role == null)
+                return "Role não encontrada.";
+
+            if (await _userManager.IsInRoleAsync(user, role.Name))
+                return "Usuário já possui essa role.";
+
+            var result = await _userManager.AddToRoleAsync(user, role.Name);
+                       
+            if (result.Succeeded)
+                return "Role atribuída ao usuário com sucesso.";
+            else
+                return "Erro ao atribuir a role: " + string.Join(", ", result.Errors.Select(e => e.Description));
+        }
     }
 }

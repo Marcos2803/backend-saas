@@ -5,6 +5,7 @@ using alcateiasolucoesemtecnologia.Domain.Services;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
@@ -115,7 +116,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
         }
         [HttpGet("GetRolesAll")]
-        [CustomAuthorizationFilterAttribute("Admin")]
+        //[CustomAuthorizationFilterAttribute("Admin")]
         public async Task<IActionResult> GetRolesAll()
         {
             try
@@ -235,6 +236,17 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     );
                 throw ex;
             }
+        }
+        [HttpPost("CadastrarRolesToUser")]
+        public async Task<IActionResult> CadastrarRolesToUser(string UserId, string Roles)
+        {
+            var user = await _unitOfWork.UserManagerRepository.RegisterRolesToUser(UserId, Roles);
+
+            if (user == null) { 
+             return NotFound();
+            }
+
+            return Ok(user);
         }
 
     }

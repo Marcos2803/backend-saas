@@ -76,6 +76,19 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
                 throw new Exception($"Erro ao buscar o perfil: {ex.Message}", ex);
             }
         }
-        
+
+        public async Task<string> CadastrarProfile(Profiles profile)
+        {
+            try
+            {
+                await _dataContexto.Profiles.AddAsync(profile);
+                return "Profile cadastrada com sucesso!";
+            }
+            catch (Exception ex)
+            {
+
+                throw new Exception(ex.Message);
+            }
+        }
     }
 }
