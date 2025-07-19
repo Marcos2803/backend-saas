@@ -161,6 +161,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     Avatar = x.ClientesBlobs?.Blobs,
                     Roles = listaRoles,//x.Roles?.Name != null ? new List<string> { x.Roles.Name } : new List<string>(),
                     RoleId = x.RoleId,
+                    EnderecoId = x.EnderecoId ?? 0,
                     Endereco = x.ClientesEnderecos?.Endereco ?? "Não informado",
                     Numero = x.ClientesEnderecos?.Numero ?? 0,
                     Bairro = x.ClientesEnderecos?.Bairro ?? "Não informado",
@@ -230,6 +231,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 if (existeEndereco == null)
                     return NotFound(new { message = "Endereço não existe." });
 
+                existeEndereco.Id = (long)profiles.EnderecoId;
                 existeEndereco.Endereco = profiles.Endereco;
                 existeEndereco.Numero = profiles.Numero;
                 existeEndereco.Bairro = profiles.Bairro;

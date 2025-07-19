@@ -12,6 +12,7 @@
         public byte[]? Avatar { get; set; }
         public string? RoleId { get; set; }
         public List<string>? Roles { get; set; }
+        public long EnderecoId{get;set;}
         public string? Endereco { get; set; }
         public int Numero { get; set; }
         public string? Bairro { get; set; }
