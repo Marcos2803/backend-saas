@@ -2,6 +2,7 @@ using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.Jwt;
+using alcateiasolucoesemtecnologia.infra.DependencyInjection;
 using alcateiasolucoesemtecnologia.Repositories.Repository;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Jwt;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -134,9 +135,8 @@ builder.Services.AddSwaggerGen(c =>
     }
    
 });
+builder.Services.AddProjectDependencies();
 
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-builder.Services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenRepository>();
 builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

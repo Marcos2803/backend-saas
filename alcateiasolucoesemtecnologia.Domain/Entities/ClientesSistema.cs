@@ -5,6 +5,9 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities
     public class ClientesSistema:EntityGenerics
     {
         public long? Id { get; set; }
+        public string? NomeProprietario { get; set; }
+        public string? Email { get; set; }
+        public string? Site { get; set; }
         public string? NomeFantasia { get; set; }
         public DateTime DataCadastro { get; set; }
         public string? Cnpj { get; set; }

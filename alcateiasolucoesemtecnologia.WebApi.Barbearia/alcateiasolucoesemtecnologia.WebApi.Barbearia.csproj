@@ -36,6 +36,7 @@
   <ItemGroup>
     <ProjectReference Include="..\alcateiasolucoesemtecnogia.Repositories\alcateiasolucoesemtecnologia.Repositories.csproj" />
     <ProjectReference Include="..\alcateiasolucoesemtecnoliga.Infra.Data\alcateiasolucoesemtecnoliga.Infra.Data.csproj" />
+    <ProjectReference Include="..\alcateiasolucoesemtecnologia.infra.DependencyInjection\alcateiasolucoesemtecnologia.infra.DependencyInjection.csproj" />
   </ItemGroup>
 
 </Project>

@@ -404,6 +404,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<string>("Bairro")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("CEP")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Cidade")
                         .HasColumnType("nvarchar(max)");
 
@@ -504,6 +507,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<string>("Bairro")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("CEP")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Cidade")
                         .HasColumnType("nvarchar(max)");
 
@@ -522,6 +528,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Property<DateTime>("DataCadastro")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Endereco")
                         .HasColumnType("nvarchar(max)");
 
@@ -532,8 +541,14 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(50)");
 
+                    b.Property<string>("NomeProprietario")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Numero")
                         .HasColumnType("int");
+
+                    b.Property<string>("Site")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -602,6 +617,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.Property<string>("Endereco")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("EnderecoId")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Estado")
                         .HasColumnType("nvarchar(max)");
