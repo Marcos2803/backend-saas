@@ -14,5 +14,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
 
         public int? GenerosId { get; set; }
         public Generos? Generos { get; set; }
+
+        public ICollection<ClienteSistemaUsuarios>? ClienteSistemaUsuarios { get; set; }
     }
 }

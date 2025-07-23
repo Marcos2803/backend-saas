@@ -1,11 +1,9 @@
 ﻿using alcateiasolucoesemtecnologia.Domain.Entities;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.Messages;
-using alcateiasolucoesemtecnologia.Domain.MessagesErros;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Cryptography.Xml;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 {

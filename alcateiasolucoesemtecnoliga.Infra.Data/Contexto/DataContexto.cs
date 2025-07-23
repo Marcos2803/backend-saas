@@ -43,6 +43,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<ClientesBlobs>(new ClientesBlobsConfiguration().Configure);
             builder.Entity<TipoBlobs>(new TipoBlobsConfiguration().Configure);
             builder.Entity<Generos>(new GenerosConfiguration().Configure);
+            builder.Entity<ClienteSistemaUsuarios>(new ClientesSistemasUsuariosConfiguration().Configure);
             builder.Entity<Roles>().HasNoDiscriminator();
             builder.Entity<AvatarCliente>().ToView(null);
             base.OnModelCreating(builder);

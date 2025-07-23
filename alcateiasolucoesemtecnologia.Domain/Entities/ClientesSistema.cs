@@ -15,5 +15,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities
         public string? Contato { get; set; }
         public ICollection<ClientesBarbearia>? ClientesBarbearias { get; set; }
         public ICollection<Agendamentos>? Agendamentos { get; set; }
+
+        public ClienteSistemaUsuarios? ClienteSistemaUsuarios { get; set; }
     }
 }

@@ -393,6 +393,31 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.ToView(null, (string)null);
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClienteSistemaUsuarios", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("IdClienteSistema")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdClienteSistema")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ClienteSistemaUsuarios", (string)null);
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClientesBarbearia", b =>
                 {
                     b.Property<long>("Id")
@@ -852,6 +877,25 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Navigation("TipoServicos");
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClienteSistemaUsuarios", b =>
+                {
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.ClientesSistema", "ClientesSistema")
+                        .WithOne("ClienteSistemaUsuarios")
+                        .HasForeignKey("alcateiasolucoesemtecnologia.Domain.Entities.ClienteSistemaUsuarios", "IdClienteSistema")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", "Usuarios")
+                        .WithMany("ClienteSistemaUsuarios")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ClientesSistema");
+
+                    b.Navigation("Usuarios");
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClientesBarbearia", b =>
                 {
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.ClientesSistema", "ClientesSistema")
@@ -880,6 +924,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", b =>
                 {
+                    b.Navigation("ClienteSistemaUsuarios");
+
                     b.Navigation("Profiles");
                 });
 
@@ -901,6 +947,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClientesSistema", b =>
                 {
                     b.Navigation("Agendamentos");
+
+                    b.Navigation("ClienteSistemaUsuarios");
 
                     b.Navigation("ClientesBarbearias");
                 });
