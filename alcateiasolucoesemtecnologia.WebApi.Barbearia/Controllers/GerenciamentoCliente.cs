@@ -24,8 +24,26 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         [Route("Gerenciamento")]
         public async Task<IActionResult> Gerenciamento()
         {
+            var resultado = await _clientesSistemaRepository.GetAll();
+            if (!resultado.Any())  
+             return NoContent();
 
-            return Ok();
+            var dto = resultado.Select(c => new ClienteSistemaDto
+            {
+                Id = c.Id,
+                NomeFantasia = c.NomeFantasia,
+                Email = c.Email,
+                NomeProprietario = c.NomeProprietario,
+                ClienteSistemaUsuario = c.ClienteSistemaUsuarios!=null ? new ClienteSistemaUsuariosDto
+                {
+                    UserId = c.ClienteSistemaUsuarios.UserId,
+                    PrimeiroNome = c.ClienteSistemaUsuarios.Usuarios?.PrimeiroNome,
+                    UltimoNome = c.ClienteSistemaUsuarios.Usuarios?.UltimoNome
+                }:null
+            });
+
+            return Ok(dto);
+            
         }
         [HttpPost]
         [Route("Cadastrar")]
