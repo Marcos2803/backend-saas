@@ -34,11 +34,12 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 NomeFantasia = c.NomeFantasia,
                 Email = c.Email,
                 NomeProprietario = c.NomeProprietario,
+                DataCadastro = c.DataCadastro,
                 ClienteSistemaUsuario = c.ClienteSistemaUsuarios!=null ? new ClienteSistemaUsuariosDto
                 {
                     UserId = c.ClienteSistemaUsuarios.UserId,
-                    PrimeiroNome = c.ClienteSistemaUsuarios.Usuarios?.PrimeiroNome,
-                    UltimoNome = c.ClienteSistemaUsuarios.Usuarios?.UltimoNome
+                    PrimeiroNome = c.ClienteSistemaUsuarios?.Usuarios.PrimeiroNome,
+                    UltimoNome = c.ClienteSistemaUsuarios?.Usuarios.UltimoNome
                 }:null
             });
 
