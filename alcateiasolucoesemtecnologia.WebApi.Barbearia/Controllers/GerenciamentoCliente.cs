@@ -37,9 +37,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 DataCadastro = c.DataCadastro,
                 ClienteSistemaUsuario = c.ClienteSistemaUsuarios!=null ? new ClienteSistemaUsuariosDto
                 {
-                    UserId = c.ClienteSistemaUsuarios.UserId,
-                    PrimeiroNome = c.ClienteSistemaUsuarios?.Usuarios.PrimeiroNome,
-                    UltimoNome = c.ClienteSistemaUsuarios?.Usuarios.UltimoNome
+                    UserId = c.ClienteSistemaUsuarios.FirstOrDefault().UserId,
+                    PrimeiroNome = c.ClienteSistemaUsuarios?.FirstOrDefault().Usuarios.PrimeiroNome,
+                    UltimoNome = c.ClienteSistemaUsuarios?.FirstOrDefault().Usuarios.UltimoNome
                 }:null
             });
 

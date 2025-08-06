@@ -27,7 +27,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         public DbSet<ClientesBlobs> ClientesBlobs { get; set; }
         public DbSet<TipoBlobs> TipoBlobs { get; set; }
         public DbSet<Generos> Generos { get; set; }
-       
+        public DbSet<ClientesSistemasResultados> ClientesSistemasResultados { get; set; }
+        public DbSet<ClienteSistemaResultadoDashboards> ClienteSistemaResultadoDashboards { get; set; }
+        
+               
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.Entity<Usuarios>(new UsuariosConfiguration().Configure);
@@ -44,6 +47,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<TipoBlobs>(new TipoBlobsConfiguration().Configure);
             builder.Entity<Generos>(new GenerosConfiguration().Configure);
             builder.Entity<ClienteSistemaUsuarios>(new ClientesSistemasUsuariosConfiguration().Configure);
+            builder.Entity<ClienteSistemaFinanceiro>(new ClienteSistemaFinanceiroConfiguration().Configure);
+            builder.Entity<ClienteSistemaResultadoDashboards>().HasNoKey();
             builder.Entity<Roles>().HasNoDiscriminator();
             builder.Entity<AvatarCliente>().ToView(null);
             base.OnModelCreating(builder);

@@ -12,8 +12,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
             builder.HasKey(x=>x.Id);
 
             builder.HasOne(u => u.ClientesSistema)
-                .WithOne(c => c.ClienteSistemaUsuarios)
-                .HasForeignKey<ClienteSistemaUsuarios>(u => u.IdClienteSistema).IsRequired();
+                .WithMany(c => c.ClienteSistemaUsuarios)
+                .HasForeignKey(c => c.IdClienteSistema).IsRequired();
 
             builder.HasOne(u => u.Usuarios)
             .WithMany(usr => usr.ClienteSistemaUsuarios)

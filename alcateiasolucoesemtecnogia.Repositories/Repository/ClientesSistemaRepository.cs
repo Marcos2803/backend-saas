@@ -21,7 +21,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             {
                 var resultado = await _dataContexto.Set<ClientesSistema>()
                                        .Include(x=>x.ClienteSistemaUsuarios)
-                                       .Include(u=>u.ClienteSistemaUsuarios.Usuarios)
+                                       .ThenInclude(csu=>csu.Usuarios)
                                        .ToListAsync();
                 if (resultado.Any() || resultado!=null)
                 {

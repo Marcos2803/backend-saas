@@ -13,6 +13,7 @@ namespace alcateiasolucoesemtecnologia.infra.DependencyInjection
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenRepository>();
             services.AddScoped<IClientesSistemaRepository, ClientesSistemaRepository>();
+            services.AddScoped<IClienteSistemasDashboardsRepository, ClientesSistemasDashbordsRespository>();
 
             
             return services;
