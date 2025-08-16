@@ -2,6 +2,6 @@
 {
     public static class SuccessMessage
     {
-        public const string Success = "Registro {0} feito com sucesso.";
+        public const string Success = "Registro  feito com sucesso.";
     }
 }
