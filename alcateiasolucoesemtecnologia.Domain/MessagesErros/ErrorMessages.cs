@@ -16,7 +16,7 @@
         // Mensagens personalizadas
         public static string CustomMessage(string message)
         {
-            return $"Erro: {message}";
+            return $"{message}";
         }
 
         // Mensagem com suporte a placeholders (formatação)

@@ -6,6 +6,7 @@ using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Mvc;
+using System.Net.WebSockets;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 {
@@ -60,7 +61,18 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             {
                 var CpfComMascara = string.Empty;
                 var CepComMascara = string.Empty;
-                if (viewModel.Cnpj.Length != 11)
+                var cpfSemMascara = string.Empty;
+                bool TemMascara = AplicarMascarasHelpers.ValidarSeTemMascaraCpf(viewModel.Cnpj);
+                if (TemMascara) {
+
+                    cpfSemMascara = viewModel.Cnpj.Replace(".", "").Replace(".", "").Replace("-", "");
+                }
+                else
+                {
+                    cpfSemMascara = viewModel.Cnpj;
+                }
+
+                if (viewModel.Cnpj.Length != 11 && TemMascara == false)
                 {
                     CpfComMascara = AplicarMascarasHelpers.AplicaraMascaraCnpj(viewModel.Cnpj);
                 }
@@ -72,6 +84,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 var map = _mapper.Map<ClientesSistema>(viewModel);
 
                 map.CnpjMask = CpfComMascara;
+                map.Cnpj = cpfSemMascara;
                 map.CEP = CepComMascara;
                 map.Ativo = true;
                 map.DataCadastro = DateTime.Now;

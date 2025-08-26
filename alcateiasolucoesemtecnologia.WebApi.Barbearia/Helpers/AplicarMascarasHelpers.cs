@@ -1,4 +1,7 @@
 ﻿
+using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
+using System.Text.RegularExpressions;
+
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Helpers
 {
     public class AplicarMascarasHelpers
@@ -45,7 +48,12 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Helpers
             if (Cpf.Length != 8)
                 return Cpf; // Retorna sem máscara se não for válido
 
-            return Convert.ToUInt64(Cpf).ToString(@"00000\-00");
+            return Convert.ToUInt64(Cpf).ToString(@"00000\-000");
+        }
+
+        public static bool ValidarSeTemMascaraCpf(string cpf)
+        {
+            return Regex.IsMatch(cpf, @"^\d{3}\.\d{3}\.\d{3}-\d{2}$");
         }
     }
 }

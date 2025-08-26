@@ -115,7 +115,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 
                 if (ckeckUser == null)
                 {
-                    return Unauthorized(new { message = ErrorMessages.CustomMessage("Usuário não autorizado! Usuário não encontrado!") });
+                    return Unauthorized(new { message = ErrorMessages.CustomMessage("Usuário não autorizado!") });
                 }
                 if (!await _unitOfWork.UsuariosRepository.IsEmailConfirmedAsync(ckeckUser))
                 {
