@@ -15,6 +15,11 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             _dataContexto = dataContexto;
         }
 
+        public Task<IEnumerable<ClientesSistema>> BuscarPorFiltros()
+        {
+            throw new NotImplementedException();
+        }
+
         public async Task<IEnumerable<ClientesSistema>> GetAll()
         {
             try
