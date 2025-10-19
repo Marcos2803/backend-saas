@@ -1,10 +1,6 @@
 using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
-using alcateiasolucoesemtecnologia.Domain.Intefaces;
-using alcateiasolucoesemtecnologia.Domain.Jwt;
 using alcateiasolucoesemtecnologia.infra.DependencyInjection;
-using alcateiasolucoesemtecnologia.Repositories.Repository;
-using alcateiasolucoesemtecnologia.Repositories.Repository.Jwt;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -31,8 +27,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("DevelopmentCorsPolicy", policy =>
     {
         policy.WithOrigins("http://localhost:3001", 
-            "http://192.168.0.112:3001", 
-            "http://www.alcateiast.com.br")
+            "http://192.168.0.195:3001", 
+            "http://www.alcateiabarbershop.com.br")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -152,8 +148,8 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Alcatéia API V1");
-        c.RoutePrefix = string.Empty; 
+        c.SwaggerEndpoint("swagger/v1/swagger.json", "Alcatéia API V1");
+        c.RoutePrefix = "api"; 
     });
 }
 if (app.Environment.IsProduction())

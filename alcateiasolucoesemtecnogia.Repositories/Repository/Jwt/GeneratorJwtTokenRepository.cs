@@ -35,7 +35,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Jwt
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()), // ID único do token
                     new Claim(ClaimTypes.NameIdentifier, usuarios.Id.ToString()),
                     new Claim(ClaimTypes.Name, usuarios.UserName),
-                                       
+                                                           
                 };
 
             var user = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(usuarios.UserName);
@@ -59,6 +59,14 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Jwt
                     claims.Add(new Claim(ClaimTypes.Role, role));
                 }
             }
+
+            var nomeCompleto = $"{user.PrimeiroNome} {user.UltimoNome}".Trim();
+
+            if (!string.IsNullOrWhiteSpace(nomeCompleto))
+            {
+                claims.Add(new Claim("FullName", nomeCompleto));
+            }
+
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]));
             if (key == null || key.KeySize <= 0)
             {
@@ -70,6 +78,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Jwt
              issuer: _config["Jwt:Issuer"],
              audience: _config["Jwt:Audience"],
              claims: claims,
+             
              expires: DateTime.UtcNow.AddHours(1), // Expira em 3 horas
              signingCredentials: creds
             

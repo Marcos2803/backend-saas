@@ -68,5 +68,6 @@ namespace alcateirasolucoesemtecnlogia.HangFire.Servicos
                 throw;
             }
         }
+       
     }
 }

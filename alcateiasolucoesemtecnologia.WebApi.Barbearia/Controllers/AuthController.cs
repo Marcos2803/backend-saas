@@ -1,9 +1,11 @@
-﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+﻿using alcateiasolucoesemtecnologia.Domain.Constantes;
+using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Enumerables;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.Messages;
 using alcateiasolucoesemtecnologia.Domain.MessagesErros;
 using alcateiasolucoesemtecnologia.Domain.Services;
+using alcateiasolucoesemtecnologia.Repositories.Repository;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
@@ -22,17 +24,20 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILogsErrorRepository _logsErrorRepository;
         private readonly SignInManager<Usuarios> _signInManager;
 
         public AuthController(IUnitOfWork unitOfWork,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor,
+            ILogsErrorRepository logsErrorRepository,
             SignInManager<Usuarios> signInManager
             )
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _logsErrorRepository = logsErrorRepository;
             _signInManager = signInManager;
         }
         [AllowAnonymous]
@@ -50,10 +55,10 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     mapper.TipoContaId = (int)TipoContaEnum.GUEST;
                     mapper.PasswordHash = models.Senha;
                     mapper.UserName = models.Email;
-                    
+
                     if (models.Senha != models.ConfirmeSenha)
                     {
-                        return BadRequest(new {message = ErrorMessages.CustomMessage("As senhas não conferem")});
+                        return BadRequest(new { message = ErrorMessages.CustomMessage("As senhas não conferem") });
                     }
 
                     var result = await _unitOfWork.UsuariosRepository.CreateUserAsync(mapper, models.Senha);
@@ -61,16 +66,30 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     {
 
                         var token = await _unitOfWork.UsuariosRepository.GenerateEmailConfirmationTokenAsync(mapper);
-                        return Ok(new {message = $"Conta criada com sucesso para, {models.PrimeiroNome}!" });
+                        var enviarEmail = new EnviarEmailAgendamentosServices(
+                                         fromEmail: EmailServer.FROM_EMAIL,
+                                         fromPassword: EmailServer.FROM_PASS
+                                     );
+
+                        var teste = enviarEmail;
+
+                        var retorno = await enviarEmail.EnviarEmailAsync(
+                             NomeCompleto: $"{models.PrimeiroNome} {models.UltimoNome}",
+                             destinatario: models.Email,
+                             assunto: "Alcateia Barber Shop",
+                             mensagem: "Conta criada com sucesso!",
+                             _logsErrorRepository
+                             );
+                        return Ok(new { message = $"Conta criada com sucesso para, {models.PrimeiroNome}! {retorno}" });
                     }
                     else
                     {
                         foreach (var erro in result.Errors)
                         {
-                            return BadRequest(new {message = ErrorMessages.CustomMessage(erro.Description) });
+                            return BadRequest(new { message = ErrorMessages.CustomMessage(erro.Description) });
                         }
                     }
-                   
+
                 }
                 else
                 {
@@ -82,7 +101,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                         ExistUser.Id,
                         httpContext
                         );
-                    return BadRequest(new {message = ErrorMessages.CustomMessage("Usuário já existe") });
+                    return BadRequest(new { message = ErrorMessages.CustomMessage("Usuário já existe") });
                 }
 
 
@@ -99,7 +118,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     httpContext
                     );
             }
-            return BadRequest(new {message = $"Ocorreu um erro interno. Tente novamente mais tarde." });
+            return BadRequest(new { message = $"Ocorreu um erro interno. Tente novamente mais tarde." });
         }
         [HttpPost("SignIn")]
         public async Task<IActionResult> SignIn([FromBody] UsuariosSignInViewModel model)
@@ -123,7 +142,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
 
                 var result = await _unitOfWork.UsuariosRepository.SignInManager(mapper, model.Password);
-              
+
                 if (result.Succeeded)
                 {
                     var token = await _unitOfWork.GenerateJwtTokenrRepository.CreateToken(mapper); //GenerateJwtToken(user);
@@ -135,7 +154,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                             token,
                             TokenExpiraEm = jsonToken?.ValidTo,
                             UserName = model.UserName,
-                            Name = $"{ckeckUser.PrimeiroNome} { ckeckUser.UltimoNome}"
+                            Name = $"{ckeckUser.PrimeiroNome} {ckeckUser.UltimoNome}"
                         });
                 }
                 if (result.IsLockedOut)
@@ -156,7 +175,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     );
                 return StatusCode(500, new { message = "Ocorreu um erro interno ao tentar realizar o login." });
             }
-           
+
         }
         [HttpPost("ChangePassWord")]
         public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
@@ -271,7 +290,8 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             try
             {
                 var user = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(model.Email);
-                if (user != null) {
+                if (user != null)
+                {
 
                     var result = await _unitOfWork.UsuariosRepository.ResetPasswordAsync(user, model.Token, model.Password);
                     if (!result.Succeeded)
@@ -314,10 +334,10 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 if (email == null)
                 {
                     return BadRequest("Usuário não encontrado.");
-                   
+
                 }
                 email.EmailConfirmed = true;
-                var token = await _unitOfWork.UsuariosRepository.ForgotPassword(email);
+                var token = await _unitOfWork.UsuariosRepository.GenerateEmailConfirmationTokenAsync(email);
                 var result = await _unitOfWork.UsuariosRepository.ConfirmEmailAsync(email, token);
                 if (result.Succeeded)
                 {
@@ -349,13 +369,13 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 if (status == 0)
                 {
                     result = await _unitOfWork.UsuariosTipoServicosRepository.BuscarUsuarios();
-                        
+
                 }
                 else
                 {
                     result = await _unitOfWork.UsuariosTipoServicosRepository.BuscarUsuariosPorStatus(status);
                 }
-                
+
 
                 if (result != null && result.Any())
                 {
@@ -380,7 +400,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                             u.Generos?.Id,
                             u.Generos?.Name
                         }
-                        
+
                     }));
                 }
                 else
@@ -395,5 +415,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 return StatusCode(500, $"Erro ao buscar usuários: {ex.Message}");
             }
         }
+
+        
     }
 }
