@@ -52,7 +52,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 if (ExistUser == null)
                 {
                     mapper.DataCadastro = DateTime.Now;
-                    mapper.TipoContaId = (int)TipoContaEnum.GUEST;
+                    mapper.TipoContaId = (int)TipoContaEnum.ALFA;
                     mapper.PasswordHash = models.Senha;
                     mapper.UserName = models.Email;
 

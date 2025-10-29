@@ -46,12 +46,14 @@ namespace alcateirasolucoesemtecnlogia.HangFire.Servicos
 
                     foreach (var agendamento in resultados) {
 
-                        await enviarEmail.EnviarEmailAsync(
-                             destinatario:"edinaldolemos@yahoo.com.br",
-                             assunto:"Agendamento",
-                             mensagem: "Você tem hora agendada hoje para as 15:00",
-                             _logsErrorRepository
-                            );
+
+                         //await enviarEmail.EnviarEmailAsync(
+                         //    NomeCompleto: $"{models.PrimeiroNome} {models.UltimoNome}",
+                         //    destinatario: agendamento.no,
+                         //    assunto: "Alcateia Barber Shop",
+                         //    mensagem: "Conta criada com sucesso!",
+                         //    _logsErrorRepository
+                         //    );
                     }
                     return resultados;
                 }

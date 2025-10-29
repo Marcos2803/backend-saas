@@ -25,13 +25,14 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
                     .FromSqlRaw("EXEC SpBuscarAvatarCliente @Email = {0}", email)
                     .ToListAsync();
 
-                return response.Select(x=> new AvatarCliente{
-                    Avatar =x.Avatar,
+                return response.Select(x => new AvatarCliente
+                {
+                    Avatar = x.Avatar,
                     Id = x.Id,
                     NomeCompleto = x.NomeCompleto,
                     Email = x.Email
                 });
- 
+
             }
             catch (Exception ex)
             {
@@ -45,25 +46,38 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             try
             {
 
-                var response = await _dataContexto.Set<Profiles>()
-                    .Include(u => u.Usuarios)
-                    .Include(r => r.Roles)
-                    .Include(e => e.ClientesEnderecos)
-                    .Include(b => b.ClientesBlobs)
-                    .Where(u => u.Usuarios.Email == email).ToListAsync();
+                //var response = await _dataContexto.Set<Profiles>()
+                //    .Include(u => u.Usuarios)
+                //    .Include(r => r.Roles)
+                //    .Include(e => e.ClientesEnderecos)
+                //    .Include(b => b.ClientesBlobs)
+                //    .Where(u => u.Usuarios.Email == email).ToListAsync();
 
 
                 //var response = await _dataContexto.Set<Profiles>()
                 //                        .FromSqlRaw("SpBuscarPerfil @Email = {0}", email).ToListAsync();
 
-                if (response != null && response.Any()) {
+                                    var response = await (
+                                        from profile in _dataContexto.Set<Profiles>()
+                                            .Include(p => p.Roles)
+                                            .Include(p => p.ClientesEnderecos)
+                                            .Include(p => p.ClientesBlobs)
+                                        from usuario in _dataContexto.Set<Usuarios>()
+                                            .Where(u => u.Id == profile.UserId && u.Email == email)
+                                            .DefaultIfEmpty() // LEFT JOIN
+                                        select profile
+                                    ).ToListAsync();
+
+
+                if (response != null && response.Any())
+                {
                     return (IEnumerable<Profiles>)response;
                 }
                 else
                 {
                     return Enumerable.Empty<Profiles>();
                 }
-                
+
 
             }
             catch (JsonException jsonEx)

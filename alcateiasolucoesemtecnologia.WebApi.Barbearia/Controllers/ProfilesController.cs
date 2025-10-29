@@ -32,12 +32,12 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 
                 var user = await _unitOfWork.UsuariosRepository.FindUserById(model.UserId);
                 var email = await _unitOfWork.UsuariosRepository.FindUserByNameAsync(model.Email);
-                if (user != null || email!=null)
+                if (user != null || email != null)
                 {
 
                     //CADASTRAR ROLES EM CASO AINDA NÃO TENHA
                     var roles = await _unitOfWork.ProfilesRepository.BuscarPerfil(user?.Email);
-                    if (roles == null || roles.Count() == 0 && user!=null)
+                    if (roles == null || roles.Count() == 0 && user != null)
                     {
                         await _unitOfWork.UserManagerRepository.RegisterRolesToUser(roles.FirstOrDefault().UserId, model.RoleId);
 
@@ -59,8 +59,8 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     {
                         enderecoId = (long)model.EnderecoId;
                     }
-                    long blobId = 0;
-                    if (model.BlobId == null || model.BlobId <= 0 && model.Blobs!=null)
+                    long? blobId = 0;
+                    if ((model.BlobId == null || model.BlobId <= 0) && !string.IsNullOrEmpty(model.Blobs))
                     {
                         blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(new ClientesBlobs
                         {
@@ -70,7 +70,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     }
                     else
                     {
-                        blobId = (long)model.BlobId;
+                        blobId = model.BlobId;
                     }
                     var todas = await _unitOfWork.UserManagerRepository.GetAllRoles();
                     var perfil = todas.FirstOrDefault(x => x.NormalizedName == ProfilesEnum.GUEST.ToString());
@@ -101,6 +101,87 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
 
         }
+        [HttpPost("CadastrarAvatar")]
+        public async Task<IActionResult> CadastrarAvatar(CadastrarAvatarViewModel model)
+        {
+            try
+            {
+                var mapper = _mapper.Map<Profiles>(model);
+                var email = await _unitOfWork.UsuariosRepository.FindUserByNameAsync(model.Email);
+
+                var profile = await _unitOfWork.ProfilesRepository.BuscarPorId(email.Id);
+
+                if(profile.BlobId <= 0 || profile.BlobId == null)
+                {
+                    var blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(new ClientesBlobs
+                    {
+                        TipoBlobsId = (int)TipoBlobsEnum.Avatar,
+                        Blobs = Convert.FromBase64String(model.Blobs)
+                    });
+
+                    var userId = email?.Id;
+
+                    mapper.BlobId = blobId;
+                    mapper.UserId = userId;
+
+                    await _unitOfWork.BaseRepository<Profiles>().Atualizar(mapper);
+                    return Ok("Avatar cadastrado com sucesso.");
+                }
+                else
+                {
+                    var blobs = new ClientesBlobs
+                    {
+                        Id = (long)profile.BlobId,
+                        Blobs = Convert.FromBase64String(model.Blobs)
+                    };
+                    await _unitOfWork.BaseRepository<ClientesBlobs>().Atualizar(blobs);
+                    return Ok("Avatar atualizado com sucesso.");
+                }
+
+                    
+
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
+        [HttpPut("AlterarEndereco")]
+        public async Task<IActionResult> AlterarEndereco(AtualizarEnderecoClienteViewModel model)
+        {
+            try
+            {
+                if (model.Email == null)
+                    throw new Exception("E-mail nao econtrado");
+
+                var user = await _unitOfWork.UsuariosRepository.FindUserByNameAsync(model.Email);
+
+                var profile = await _unitOfWork.ProfilesRepository.BuscarPorId(user.Id);
+
+
+                await _unitOfWork.BaseRepository<ClientesEnderecos>().Atualizar(new ClientesEnderecos
+                {
+                    Id = (long)profile.EnderecoId,
+                    Endereco = model.Endereco,
+                    Numero = model.Numero,
+                    Bairro = model.Bairro,
+                    Cidade = model.Cidade,
+                    Estado = model.Estado
+                });
+
+                //await _unitOfWork.BaseRepository<ClientesEnderecos>().Atualizar(model);
+
+                return Ok("Endereço atualizado com sucesso!");
+
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
 
         [HttpGet("ObterProfiles")]
         public async Task<IActionResult> ObterProfiles(string email)
@@ -112,7 +193,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     return BadRequest(new { message = "O UserId não pode ser nulo ou vazio." });
                 }
                 var result = await _unitOfWork.ProfilesRepository.BuscarPerfil(email);
-                if (result.Count() <=0)
+                if (result.Count() <= 0)
                     return NotFound("Perfil não existe");
 
                 var rolesExistente = await _unitOfWork.UserManagerRepository.BuscarRolesPorUserId(result.FirstOrDefault().UserId);
