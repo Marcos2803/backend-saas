@@ -15,7 +15,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
         public async Task Atualizar(TEntity entity)
         {
             _dataContexto.Set<TEntity>().Update(entity);
-            await SaveChangesAsync();
+           // await SaveChangesAsync();
         }
 
         public async Task<TEntity> BuscarPorId(string Id)

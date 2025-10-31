@@ -88,5 +88,10 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         {
            await _dataContexto.SaveChangesAsync();
         }
+
+        public async Task<int> CommitAsync()
+        {
+            return await _dataContexto.SaveChangesAsync();
+        }
     }
 }

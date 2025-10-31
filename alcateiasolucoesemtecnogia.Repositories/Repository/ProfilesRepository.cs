@@ -46,27 +46,27 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             try
             {
 
-                //var response = await _dataContexto.Set<Profiles>()
-                //    .Include(u => u.Usuarios)
-                //    .Include(r => r.Roles)
-                //    .Include(e => e.ClientesEnderecos)
-                //    .Include(b => b.ClientesBlobs)
-                //    .Where(u => u.Usuarios.Email == email).ToListAsync();
+                var response = await _dataContexto.Set<Profiles>()
+                    .Include(u => u.Usuarios)
+                    .Include(r => r.Roles)
+                    .Include(e => e.ClientesEnderecos)
+                    .Include(b => b.ClientesBlobs)
+                    .Where(u => u.Usuarios.Email == email).ToListAsync();
 
 
                 //var response = await _dataContexto.Set<Profiles>()
                 //                        .FromSqlRaw("SpBuscarPerfil @Email = {0}", email).ToListAsync();
 
-                                    var response = await (
-                                        from profile in _dataContexto.Set<Profiles>()
-                                            .Include(p => p.Roles)
-                                            .Include(p => p.ClientesEnderecos)
-                                            .Include(p => p.ClientesBlobs)
-                                        from usuario in _dataContexto.Set<Usuarios>()
-                                            .Where(u => u.Id == profile.UserId && u.Email == email)
-                                            .DefaultIfEmpty() // LEFT JOIN
-                                        select profile
-                                    ).ToListAsync();
+                //var response = await (
+                //    from profile in _dataContexto.Set<Profiles>()
+                //        .Include(p => p.Roles)
+                //        .Include(p => p.ClientesEnderecos)
+                //        .Include(p => p.ClientesBlobs)
+                //    from usuario in _dataContexto.Set<Usuarios>()
+                //        .Where(u => u.Id == profile.UserId && u.Email == email)
+                //        .DefaultIfEmpty() // LEFT JOIN
+                //    select profile
+                //).ToListAsync();
 
 
                 if (response != null && response.Any())
@@ -88,6 +88,22 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             catch (Exception ex)
             {
                 throw new Exception($"Erro ao buscar o perfil: {ex.Message}", ex);
+            }
+        }
+
+        public async Task<Profiles> BuscarPorUsuarioIdAsync(string UserId)
+        {
+            if (string.IsNullOrWhiteSpace(UserId))
+                throw new ArgumentException("O ID do usuário não pode ser nulo ou vazio.", nameof(UserId));
+
+            try
+            {
+                return await _dataContexto.Profiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == UserId);
+            }
+            catch (Exception ex)
+            {
+                
+                throw new InvalidOperationException($"Erro ao buscar o perfil do usuário {UserId}.", ex);
             }
         }
 

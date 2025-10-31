@@ -104,28 +104,39 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         [HttpPost("CadastrarAvatar")]
         public async Task<IActionResult> CadastrarAvatar(CadastrarAvatarViewModel model)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
             try
             {
                 var mapper = _mapper.Map<Profiles>(model);
-                var email = await _unitOfWork.UsuariosRepository.FindUserByNameAsync(model.Email);
+                var usuario = await _unitOfWork.UsuariosRepository.FindUserByNameAsync(model.Email);
+                if (usuario == null)
+                    return NotFound("Usuário não encontrado.");
 
-                var profile = await _unitOfWork.ProfilesRepository.BuscarPorId(email.Id);
+                var profile = await _unitOfWork.ProfilesRepository.BuscarPorUsuarioIdAsync(usuario.Id);
+                if (profile == null)
+                    return NotFound("Perfil não encontrado para o usuário.");
 
-                if(profile.BlobId <= 0 || profile.BlobId == null)
+                if (profile.BlobId <= 0 || profile.BlobId == null)
                 {
-                    var blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(new ClientesBlobs
+                    var blob = new ClientesBlobs
                     {
                         TipoBlobsId = (int)TipoBlobsEnum.Avatar,
                         Blobs = Convert.FromBase64String(model.Blobs)
-                    });
-
-                    var userId = email?.Id;
-
+                    };
+                    var blobId = await _unitOfWork.BaseRepository<ClientesBlobs>().CadastrarComRetorno(blob);
+                                        
                     mapper.BlobId = blobId;
-                    mapper.UserId = userId;
+                    mapper.UserId = profile?.UserId;
+                    mapper.Id = profile.Id;
+                    mapper.RoleId = profile.RoleId;
+                    mapper.DataCriacao = DateTime.Now;
+                    mapper.EnderecoId = profile.EnderecoId;
+                    mapper.GenerosId = profile.GenerosId;
 
-                    await _unitOfWork.BaseRepository<Profiles>().Atualizar(mapper);
-                    return Ok("Avatar cadastrado com sucesso.");
+                    await _unitOfWork.ProfilesRepository.Atualizar(mapper);
+                    await _unitOfWork.CommitAsync();
+                    return Ok(new { message= "Avatar cadastrado com sucesso." });
                 }
                 else
                 {
@@ -135,7 +146,8 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                         Blobs = Convert.FromBase64String(model.Blobs)
                     };
                     await _unitOfWork.BaseRepository<ClientesBlobs>().Atualizar(blobs);
-                    return Ok("Avatar atualizado com sucesso.");
+                    await _unitOfWork.CommitAsync();
+                    return Ok(new { message = "Avatar atualizado com sucesso." });
                 }
 
                     
@@ -171,9 +183,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     Estado = model.Estado
                 });
 
-                //await _unitOfWork.BaseRepository<ClientesEnderecos>().Atualizar(model);
-
-                return Ok("Endereço atualizado com sucesso!");
+               return Ok(new { message = "Endereço atualizado com sucesso!" });
 
             }
             catch (Exception)

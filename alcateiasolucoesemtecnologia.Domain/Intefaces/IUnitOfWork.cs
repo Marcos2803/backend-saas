@@ -17,5 +17,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IUsuariosTipoServicosRepository UsuariosTipoServicosRepository { get; }
         IProfilesRepository ProfilesRepository { get; }
         Task Save();
+        Task<int> CommitAsync();
+
     }
 }
