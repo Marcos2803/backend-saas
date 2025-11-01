@@ -10,8 +10,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataFactory
         {
             var optionsBuilder = new DbContextOptionsBuilder<DataContexto>();
             //DEV
-            //optionsBuilder.UseSqlServer("Data Source=192.168.0.195,1401; Initial Catalog=DbAlcateiaBarbearia; User ID=sa;Password=Lab@2025;Trust Server Certificate=True");
-            optionsBuilder.UseSqlServer("workstation id=DbAlcateia.mssql.somee.com;packet size=4096;user id=edilemos_SQLLogin_1;pwd=9hij59d7rz;data source=DbAlcateia.mssql.somee.com;persist security info=False;initial catalog=DbAlcateia;TrustServerCertificate=True");
+            optionsBuilder.UseSqlServer("Data Source=192.168.0.195,1401; Initial Catalog=DbAlcateiaBarbearia; User ID=sa;Password=Lab@2025;Trust Server Certificate=True");
+            //optionsBuilder.UseSqlServer("workstation id=DbAlcateia.mssql.somee.com;packet size=4096;user id=edilemos_SQLLogin_1;pwd=9hij59d7rz;data source=DbAlcateia.mssql.somee.com;persist security info=False;initial catalog=DbAlcateia;TrustServerCertificate=True");
             //PROD
             //optionsBuilder.UseSqlServer("Data Source=hd2.nspmanaged.com,1435;Initial Catalog=DbAlcateiaBarbearia;User ID=DbAlcateiaBarbearia;Password=@LemosAlcateia2025;Trust Server Certificate=True");
 

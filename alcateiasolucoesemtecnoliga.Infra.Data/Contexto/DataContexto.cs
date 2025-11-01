@@ -29,6 +29,11 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         public DbSet<Generos> Generos { get; set; }
         public DbSet<ClientesSistemasResultados> ClientesSistemasResultados { get; set; }
         public DbSet<ClienteSistemaResultadoDashboards> ClienteSistemaResultadoDashboards { get; set; }
+        public DbSet<Empresas> Empresas { get; set; }
+        public DbSet<Estabelecimentos> Estabelecimentos { get; set; }
+        public DbSet<EnderecoEstabelecimentos> EnderecoEstabelecimentos { get; set; }
+        public DbSet<UsuarioEstabelecimentoCargosLst> UsuarioEstabelecimentoCargos { get; set; }
+        public DbSet<UsuarioEstabelecimento> UsuarioEstabelecimentos { get; set; }
         
                
         protected override void OnModelCreating(ModelBuilder builder)
