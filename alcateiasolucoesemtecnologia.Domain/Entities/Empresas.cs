@@ -8,7 +8,9 @@
         public string? CNPJ { get; set; }
         public string? Telefone { get; set; }
         public string? Email { get; set; }
-        public string? DataCriacao { get; set; }
+        public DateTime? DataCriacao { get; set; } = DateTime.Now;
+        public DateTime? DataAt { get; set; }
         public bool? Ativo { get; set; }
+        public ICollection<Estabelecimentos>? Estabelecimentos { get; set; }
     }
 }

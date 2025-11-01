@@ -149,7 +149,7 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("swagger/v1/swagger.json", "Alcatéia API V1");
-        c.RoutePrefix = "api"; 
+        c.RoutePrefix = string.Empty;//"api"; Descomentar para publicar
     });
 }
 if (app.Environment.IsProduction())
