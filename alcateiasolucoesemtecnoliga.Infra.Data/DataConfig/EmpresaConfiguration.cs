@@ -21,7 +21,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                .IsRequired();
 
                 builder.Property(x => x.CNPJ)
-               .HasColumnType("varchar(14)")
+               .HasColumnType("varchar(18)")
                .IsRequired();
 
             builder.Property(x => x.Telefone)
@@ -35,6 +35,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
             builder.HasMany(et => et.Estabelecimentos)
                 .WithOne(e => e.Empresas)
                 .HasForeignKey(et => et.EmpresaId);
+
+            builder.HasOne(u => u.Usuarios)
+                .WithOne(e => e.Empresas)
+                .HasForeignKey<Empresas>(e => e.UserId);
           
 
         }

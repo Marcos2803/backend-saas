@@ -21,7 +21,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                .IsRequired();
 
             builder.Property(p => p.CNPJ)
-               .HasColumnType("varchar(14)")
+               .HasColumnType("varchar(18)")
                .IsRequired();
 
             builder.Property(p => p.Telefone)
@@ -29,7 +29,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                .IsRequired();
 
             builder.Property(p => p.Email)
-               .HasColumnType("varchar(30)")
+               .HasColumnType("varchar(50)")
                .IsRequired();
 
             builder.HasOne(e=>e.EnderecoEstabelecimentos)

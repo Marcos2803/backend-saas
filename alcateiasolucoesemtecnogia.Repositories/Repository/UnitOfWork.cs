@@ -28,8 +28,11 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         private IAgendamentosRepository _agendamentosRepository;
         private IUsuariosTipoServicosRepository _usuariosTipoServicosRepository;
         private IProfilesRepository _profilesRepository;
+        private IEmpresasRepository _empresaRepository;
+        private IEstabelecimentosRepository _estabelecimentosRepository;
+        private IEnderecoEstabelecimentoRepository _enderecoEstabelecimento;
         public UnitOfWork(
-            DataContexto dataContexto, 
+            DataContexto dataContexto,
             UserManager<Usuarios> userManager,
             SignInManager<Usuarios> signInManager,
             IConfiguration config, RoleManager<IdentityRole> roleManager)
@@ -48,9 +51,9 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
 
         public IUserManagerRepository UserManagerRepository => _userManagerRepository ??= new UserManagerRepository(_roleManager, _userManager);
 
-        public IValidatedEmailRepository ValidatedEmailRepository => _validatedEmailRepository ??=new ValidateEmailRepository(_dataContexto);
+        public IValidatedEmailRepository ValidatedEmailRepository => _validatedEmailRepository ??= new ValidateEmailRepository(_dataContexto);
 
-        public IClientesBarbeariaRepository ClientesBarbeariaRepository => _clientesBarbeariaRepository ??=new ClientesBarbeariaRepository(_dataContexto);
+        public IClientesBarbeariaRepository ClientesBarbeariaRepository => _clientesBarbeariaRepository ??= new ClientesBarbeariaRepository(_dataContexto);
 
         public IClientesSistemaRepository ClientesSistemaRepository => _clientesSistemaRepository ??= new ClientesSistemaRepository(_dataContexto);
 
@@ -60,13 +63,20 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
 
         public IProfilesRepository ProfilesRepository => _profilesRepository ??= new ProfilesRepository(_dataContexto);
 
+        public IEmpresasRepository EmpresasRepository => _empresaRepository ??= new EmpresasRepository(_dataContexto);
+
+        public IEstabelecimentosRepository EstabelecimentosRepository => _estabelecimentosRepository ??= new EstabelecimentosRepository(_dataContexto);
+
+        public IEnderecoEstabelecimentoRepository EnderecoEstabelecimentoRepository => _enderecoEstabelecimento ??= new EnderecoEstabelecimentoRepository(_dataContexto);
+
         public IBaseRepository<T> BaseRepository<T>() where T : class
         {
             return new BaseRepository<T>(_dataContexto);
         }
 
-        
-        protected virtual void Dispose(bool disposing) {
+
+        protected virtual void Dispose(bool disposing)
+        {
 
             if (!_disposed)
             {
@@ -86,7 +96,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
 
         public async Task Save()
         {
-           await _dataContexto.SaveChangesAsync();
+            await _dataContexto.SaveChangesAsync();
         }
 
         public async Task<int> CommitAsync()

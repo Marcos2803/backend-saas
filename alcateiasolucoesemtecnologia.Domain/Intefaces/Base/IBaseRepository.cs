@@ -7,6 +7,7 @@
         Task Atualizar(TEntity entity); 
         Task Excluir(int Id);
         Task<IEnumerable<TEntity>> BuscarPorTexto(string texto);
+        Task<TEntity> Filtros(TEntity entity);
         Task<IEnumerable<TEntity>> BuscarTodos();
         Task<TEntity> BuscarPorId(string Id);
         Task SaveChangesAsync();

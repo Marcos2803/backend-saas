@@ -1,4 +1,6 @@
-﻿namespace alcateiasolucoesemtecnologia.Domain.Entities
+﻿using alcateiasolucoesemtecnologia.Domain.Entities.Account;
+
+namespace alcateiasolucoesemtecnologia.Domain.Entities
 {
     public class Empresas
     {
@@ -11,6 +13,8 @@
         public DateTime? DataCriacao { get; set; } = DateTime.Now;
         public DateTime? DataAt { get; set; }
         public bool? Ativo { get; set; }
+        public string? UserId { get; set; }
+        public Usuarios? Usuarios { get; set; }
         public ICollection<Estabelecimentos>? Estabelecimentos { get; set; }
     }
 }

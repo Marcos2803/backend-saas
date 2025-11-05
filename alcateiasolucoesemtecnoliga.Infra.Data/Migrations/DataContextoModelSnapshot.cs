@@ -425,6 +425,20 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.ToTable("ClienteSistemaFinanceiro", (string)null);
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClienteSistemaResultadoDashboards", b =>
+                {
+                    b.Property<int>("ClientesAtivos")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ClientesInativos")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TotalClientes")
+                        .HasColumnType("int");
+
+                    b.ToTable("ClienteSistemaResultadoDashboards");
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClienteSistemaUsuarios", b =>
                 {
                     b.Property<long>("Id")
@@ -617,6 +631,170 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.ToTable("ClientesSistema", (string)null);
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClientesSistemasResultados", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<bool?>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("DiaPagamento")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("NomeFantasia")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Tipo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ValorString")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("Valores")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ClientesSistemasResultados");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Empresas", b =>
+                {
+                    b.Property<int>("EmpresaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EmpresaId"));
+
+                    b.Property<bool?>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("CNPJ")
+                        .IsRequired()
+                        .HasColumnType("varchar(18)");
+
+                    b.Property<DateTime?>("DataAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataCriacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("ProprietarioNome")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("RazaoSocial")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Telefone")
+                        .IsRequired()
+                        .HasColumnType("varchar(15)");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("EmpresaId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("[UserId] IS NOT NULL");
+
+                    b.ToTable("Empresas", (string)null);
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.EnderecoEstabelecimentos", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Bairro")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Cep")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Cidade")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Estado")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Rua")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EnderecoEstabelecimentos");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", b =>
+                {
+                    b.Property<int>("EstabelecimentoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EstabelecimentoId"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("CNPJ")
+                        .IsRequired()
+                        .HasColumnType("varchar(18)");
+
+                    b.Property<DateTime?>("DataAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataCriacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("EmpresaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EnderecoEstabelecimentosId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NomeFantasia")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("RazaoSocial")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Telefone")
+                        .IsRequired()
+                        .HasColumnType("varchar(15)");
+
+                    b.HasKey("EstabelecimentoId");
+
+                    b.HasIndex("EmpresaId");
+
+                    b.HasIndex("EnderecoEstabelecimentosId")
+                        .IsUnique();
+
+                    b.ToTable("Estabelecimentos", (string)null);
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Generos", b =>
                 {
                     b.Property<int?>("Id")
@@ -763,6 +941,68 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("TipoServicos");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.UsuarioEstabelecimento", b =>
+                {
+                    b.Property<int>("UsuarioEstabelecimentoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UsuarioEstabelecimentoId"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("CargoId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("DataAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataCadastro")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EstabelecimentoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UsuarioId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UsuarioEstabelecimentoId");
+
+                    b.HasIndex("CargoId")
+                        .IsUnique();
+
+                    b.HasIndex("EstabelecimentoId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("UsuarioEstabelecimento", (string)null);
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.UsuarioEstabelecimentoCargosLst", b =>
+                {
+                    b.Property<int>("CargoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CargoId"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Cargo")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("varchar(200)");
+
+                    b.HasKey("CargoId");
+
+                    b.ToTable("UsuarioEstabelecimentoCargosLst", (string)null);
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", b =>
@@ -973,6 +1213,59 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Navigation("TipoBlobs");
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Empresas", b =>
+                {
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", "Usuarios")
+                        .WithOne("Empresas")
+                        .HasForeignKey("alcateiasolucoesemtecnologia.Domain.Entities.Empresas", "UserId");
+
+                    b.Navigation("Usuarios");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", b =>
+                {
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Empresas", "Empresas")
+                        .WithMany("Estabelecimentos")
+                        .HasForeignKey("EmpresaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.EnderecoEstabelecimentos", "EnderecoEstabelecimentos")
+                        .WithOne("Estabelecimentos")
+                        .HasForeignKey("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", "EnderecoEstabelecimentosId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Empresas");
+
+                    b.Navigation("EnderecoEstabelecimentos");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.UsuarioEstabelecimento", b =>
+                {
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.UsuarioEstabelecimentoCargosLst", "UsuarioEstabelecimentoCargosLst")
+                        .WithOne("UsuarioEstabelecimento")
+                        .HasForeignKey("alcateiasolucoesemtecnologia.Domain.Entities.UsuarioEstabelecimento", "CargoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", "Estabelecimentos")
+                        .WithMany("UsuarioEstabelecimentos")
+                        .HasForeignKey("EstabelecimentoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Account.Usuarios", "Usuarios")
+                        .WithMany("UsuarioEstabelecimentos")
+                        .HasForeignKey("UsuarioId");
+
+                    b.Navigation("Estabelecimentos");
+
+                    b.Navigation("UsuarioEstabelecimentoCargosLst");
+
+                    b.Navigation("Usuarios");
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.TipoConta", b =>
                 {
                     b.Navigation("ClienteSistemaFinanceiros");
@@ -984,7 +1277,11 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                 {
                     b.Navigation("ClienteSistemaUsuarios");
 
+                    b.Navigation("Empresas");
+
                     b.Navigation("Profiles");
+
+                    b.Navigation("UsuarioEstabelecimentos");
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ClientesBarbearia", b =>
@@ -1013,6 +1310,21 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Navigation("ClientesBarbearias");
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Empresas", b =>
+                {
+                    b.Navigation("Estabelecimentos");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.EnderecoEstabelecimentos", b =>
+                {
+                    b.Navigation("Estabelecimentos");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", b =>
+                {
+                    b.Navigation("UsuarioEstabelecimentos");
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Generos", b =>
                 {
                     b.Navigation("Profiles");
@@ -1033,6 +1345,11 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.TipoServicos", b =>
                 {
                     b.Navigation("Agendamentos");
+                });
+
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.UsuarioEstabelecimentoCargosLst", b =>
+                {
+                    b.Navigation("UsuarioEstabelecimento");
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Account.Roles", b =>

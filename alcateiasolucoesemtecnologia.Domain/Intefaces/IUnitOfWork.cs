@@ -16,6 +16,9 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IAgendamentosRepository AgendamentosRepository { get; }
         IUsuariosTipoServicosRepository UsuariosTipoServicosRepository { get; }
         IProfilesRepository ProfilesRepository { get; }
+        IEmpresasRepository EmpresasRepository { get; }
+        IEstabelecimentosRepository EstabelecimentosRepository { get; }
+        IEnderecoEstabelecimentoRepository EnderecoEstabelecimentoRepository { get; }
         Task Save();
         Task<int> CommitAsync();
 

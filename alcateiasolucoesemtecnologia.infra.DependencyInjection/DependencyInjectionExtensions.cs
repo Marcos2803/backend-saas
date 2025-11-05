@@ -1,4 +1,5 @@
 ﻿using alcateiasolucoesemtecnologia.Domain.Intefaces;
+using alcateiasolucoesemtecnologia.Domain.Intefaces.Base;
 using alcateiasolucoesemtecnologia.Domain.Jwt;
 using alcateiasolucoesemtecnologia.Repositories.Repository;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Jwt;
@@ -14,6 +15,10 @@ namespace alcateiasolucoesemtecnologia.infra.DependencyInjection
             services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenRepository>();
             services.AddScoped<IClientesSistemaRepository, ClientesSistemaRepository>();
             services.AddScoped<IClienteSistemasDashboardsRepository, ClientesSistemasDashbordsRespository>();
+            services.AddScoped<IEmpresasRepository, EmpresasRepository>();
+            services.AddScoped<IEstabelecimentosRepository, EstabelecimentosRepository>();
+            services.AddScoped<IEnderecoEstabelecimentoRepository, EnderecoEstabelecimentoRepository>();
+            services.AddScoped<IUsuarioEstabelecimentoRepository, UsuarioEstabelecimentoRepository>();
             services.AddScoped<ILogsErrorRepository, LogsErrorRepository>();
             
             return services;

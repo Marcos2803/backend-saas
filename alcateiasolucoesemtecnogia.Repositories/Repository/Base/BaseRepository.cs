@@ -94,6 +94,28 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
             return (long)idProperty.GetValue(entity);
         }
 
-       
+        public async Task<TEntity> Filtros(TEntity entity)
+        {
+            var query = _dataContexto.Set<TEntity>().AsQueryable();
+            var properties = typeof(TEntity).GetProperties();
+
+            foreach (var prop in properties)
+            {
+                var value = prop.GetValue(entity);
+                if (value != null && !IsDefaultValue(value))
+                {
+                    query = query.Where(e => EF.Property<object>(e, prop.Name).Equals(value));
+                }
+            }
+
+            return await query.AsNoTracking().FirstOrDefaultAsync();
+
+        }
+
+        private static bool IsDefaultValue(object value)
+        {
+            var type = value.GetType();
+            return value.Equals(Activator.CreateInstance(type));
+        }
     }
 }

@@ -391,7 +391,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     return NoContent();
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
 
                 throw;

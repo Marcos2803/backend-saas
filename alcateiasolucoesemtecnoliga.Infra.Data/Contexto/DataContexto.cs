@@ -32,9 +32,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
         public DbSet<Empresas> Empresas { get; set; }
         public DbSet<Estabelecimentos> Estabelecimentos { get; set; }
         public DbSet<EnderecoEstabelecimentos> EnderecoEstabelecimentos { get; set; }
-        public DbSet<UsuarioEstabelecimentoCargosLst> UsuarioEstabelecimentoCargos { get; set; }
+        public DbSet<UsuarioEstabelecimentoCargosLst> UsuarioEstabelecimentoCargosLst { get; set; }
         public DbSet<UsuarioEstabelecimento> UsuarioEstabelecimentos { get; set; }
-        
+               
                
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -53,6 +53,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<Generos>(new GenerosConfiguration().Configure);
             builder.Entity<ClienteSistemaUsuarios>(new ClientesSistemasUsuariosConfiguration().Configure);
             builder.Entity<ClienteSistemaFinanceiro>(new ClienteSistemaFinanceiroConfiguration().Configure);
+            builder.Entity<Empresas>(new EmpresaConfiguration().Configure);
+            builder.Entity<Estabelecimentos>(new EstabelecimentosConfiguration().Configure);
+            builder.Entity<UsuarioEstabelecimento>(new UsuarioEstabelecimentoConfiguration().Configure);
+            builder.Entity<UsuarioEstabelecimentoCargosLst>(new EstabelecimentoCargosConfiguration().Configure);
             builder.Entity<ClienteSistemaResultadoDashboards>().HasNoKey();
             builder.Entity<Roles>().HasNoDiscriminator();
             builder.Entity<AvatarCliente>().ToView(null);

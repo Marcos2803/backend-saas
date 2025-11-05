@@ -12,6 +12,18 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
 
             builder.HasKey(k => k.UsuarioEstabelecimentoId);
 
+            builder.HasOne(x => x.Estabelecimentos)
+                .WithMany(u => u.UsuarioEstabelecimentos)
+                .HasForeignKey(x => x.EstabelecimentoId);
+
+            builder.HasOne(u => u.Usuarios)
+                .WithMany(e => e.UsuarioEstabelecimentos)
+                .HasForeignKey(e => e.UsuarioId);
+
+            builder.HasOne(c => c.UsuarioEstabelecimentoCargosLst)
+                .WithOne(x => x.UsuarioEstabelecimento)
+                .HasForeignKey<UsuarioEstabelecimento>(x => x.CargoId);
+
         }
     }
 }

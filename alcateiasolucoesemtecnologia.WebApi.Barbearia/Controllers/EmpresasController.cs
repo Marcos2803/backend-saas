@@ -1,0 +1,91 @@
+﻿using alcateiasolucoesemtecnologia.Domain.Entities;
+using alcateiasolucoesemtecnologia.Domain.Intefaces;
+using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels.Empresas;
+using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+
+namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
+{
+    [Route("api/v1/[controller]")]
+    [ApiController]
+    public class EmpresasController : ControllerBase
+    {
+        private readonly ILogger<EmpresasController> _logger;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ILogsErrorRepository _logsErrorRepository;
+        private readonly IMapper _mapper;
+
+        public EmpresasController(
+            ILogger<EmpresasController> logger,
+            IUnitOfWork unitOfWork,
+            ILogsErrorRepository logsErrorRepository,
+            IMapper mapper)
+        {
+            _logger = logger;
+            _unitOfWork = unitOfWork;
+            _logsErrorRepository = logsErrorRepository;
+            _mapper = mapper;
+        }
+        [HttpGet]
+        public IActionResult ObterEmpresas()
+        {
+            return Ok();
+        }
+        [HttpPost("CadastrarEmpresa")]
+        public async Task<IActionResult> CadastrarEmpresa(EmpresaViewModel model)
+        {
+            try
+            {
+
+                if (model == null)
+                    return BadRequest(ModelState);
+
+                var mapper = _mapper.Map<Empresas>(model);
+                var estabelecimento = _mapper.Map<Estabelecimentos>(model.Estabelecimento);
+                var endereco = _mapper.Map<EnderecoEstabelecimentos>(model.EnderecoEstabelecimento);
+
+                if (mapper == null || estabelecimento == null || endereco == null)
+                    return BadRequest("Dados da Empresa, Estabelecimento ou Endereço não podem estarem vazios. Preencham todos os campos e tente novamente.");
+                int EmpresaId = 0;
+                var existeEmpresa = await _unitOfWork.EmpresasRepository.BuscarPorUser(model.UserId);
+                if (existeEmpresa == null)
+                {
+                    EmpresaId = await _unitOfWork.EmpresasRepository.Cadastrar(mapper);
+                }
+                else
+                {
+                    EmpresaId = existeEmpresa.EmpresaId;
+                }
+
+                  int EnderecoId = await _unitOfWork.EnderecoEstabelecimentoRepository.CadastrarRetornoId(endereco);
+
+                if (EmpresaId <= 0)
+                    return BadRequest("Houve um erro ao cadastrar a Empresa");
+                if (EnderecoId <= 0)
+                    return BadRequest("Houve um erro ao cadastrar o Endereço");
+
+                if (EmpresaId > 0 && EnderecoId > 0)
+                {
+
+                    estabelecimento.EmpresaId = EmpresaId;
+                    estabelecimento.EnderecoEstabelecimentosId = EnderecoId;
+                    await _unitOfWork.EstabelecimentosRepository.Cadastrar(estabelecimento);
+                }
+
+                return Ok("Cadastro efetuado com sucesso");
+
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Erro ao cadastrar empresa.");
+                await _logsErrorRepository.Register(new LogsError
+                {
+                    DataLog = DateTime.Now,
+                    Message = ex.Message
+                });
+                return StatusCode(500, "Erro interno no servidor.");
+            }
+
+        }
+    }
+}

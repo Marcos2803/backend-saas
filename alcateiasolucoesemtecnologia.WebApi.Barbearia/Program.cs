@@ -131,6 +131,7 @@ builder.Services.AddSwaggerGen(c =>
     }
    
 });
+//Referencia para Dependencias 
 builder.Services.AddProjectDependencies();
 
 builder.Services.AddAutoMapper(typeof(Program));
