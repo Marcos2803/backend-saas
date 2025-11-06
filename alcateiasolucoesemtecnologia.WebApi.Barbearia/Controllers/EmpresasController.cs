@@ -2,6 +2,7 @@
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels.Empresas;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
@@ -26,10 +27,28 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             _logsErrorRepository = logsErrorRepository;
             _mapper = mapper;
         }
-        [HttpGet]
-        public IActionResult ObterEmpresas()
+        [HttpGet("ObterEmpresas")]
+        public async Task<IActionResult> ObterEmpresas(string UserId)
         {
-            return Ok();
+            try
+            {
+                var response = await _unitOfWork.EmpresasRepository.BuscarPorUser(UserId);
+                if (response == null)
+                    return NoContent();
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+
+                _logger.LogError(ex, "Erro ao buscar a empresa.");
+                await _logsErrorRepository.Register(new LogsError
+                {
+                    DataLog = DateTime.Now,
+                    Message = ex.Message
+                });
+                return StatusCode(500, "Erro interno no servidor.");
+            }
+           
         }
         [HttpPost("CadastrarEmpresa")]
         public async Task<IActionResult> CadastrarEmpresa(EmpresaViewModel model)
@@ -87,5 +106,6 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
 
         }
+       
     }
 }
