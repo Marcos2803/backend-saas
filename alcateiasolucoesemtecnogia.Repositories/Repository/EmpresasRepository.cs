@@ -15,9 +15,43 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             _dataContexto = dataContexto;
         }
 
+        public async Task<Empresas?> BuscarEmpresa_Estabelecimentos(string UserId, bool isAtivoEmpresa, bool isAtivoEstabelecimento)
+        {
+            return await _dataContexto.Set<Empresas>()
+                     .Where(e => e.UserId == UserId && e.Ativo == isAtivoEmpresa)
+                     .Select(e => new Empresas
+                     {
+                         EmpresaId = e.EmpresaId,
+                         RazaoSocial = e.RazaoSocial,
+                         ProprietarioNome = e.ProprietarioNome,
+                         CNPJ = e.CNPJ,
+                         Telefone = e.Telefone,
+                         Email = e.Email,
+                         Ativo = e.Ativo,
+                         DataCriacao = e.DataCriacao,
+                         Logo = e.Logo,
+                         Estabelecimentos = e.Estabelecimentos
+                             .Where(est => est.Ativo == isAtivoEstabelecimento)
+                             .Select(est => new Estabelecimentos
+                             {
+                                 EstabelecimentoId = est.EstabelecimentoId,
+                                 NomeFantasia = est.NomeFantasia,
+                                 RazaoSocial = est.RazaoSocial,
+                                 CNPJ = est.CNPJ,
+                                 Telefone = est.Telefone,
+                                 Email = est.Email,
+                                 Ativo = est.Ativo
+                             })
+                             .ToList()
+                     })
+                     .FirstOrDefaultAsync();
+        }
+
         public async Task<Empresas> BuscarPorUser(string UserId)
         {
-            return await _dataContexto.Set<Empresas>().FirstOrDefaultAsync(x => x.UserId == UserId);
+
+            return await _dataContexto.Set<Empresas>()
+                         .FirstOrDefaultAsync(e => e.UserId == UserId);
         }
 
         async Task<int> IEmpresasRepository.Cadastrar(Empresas empresa)

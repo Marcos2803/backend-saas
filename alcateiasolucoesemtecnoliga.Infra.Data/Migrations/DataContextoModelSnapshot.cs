@@ -687,6 +687,9 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(50)");
 
+                    b.Property<byte[]>("Logo")
+                        .HasColumnType("varbinary(max)");
+
                     b.Property<string>("ProprietarioNome")
                         .IsRequired()
                         .HasColumnType("varchar(50)");

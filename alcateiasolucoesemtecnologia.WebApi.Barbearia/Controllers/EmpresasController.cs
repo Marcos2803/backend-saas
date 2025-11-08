@@ -27,12 +27,13 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             _logsErrorRepository = logsErrorRepository;
             _mapper = mapper;
         }
-        [HttpGet("ObterEmpresas")]
-        public async Task<IActionResult> ObterEmpresas(string UserId)
+        [HttpGet("ObterEmpresaComEstabelecimentos")]
+        public async Task<IActionResult> ObterEmpresaComEstabelecimentos(string UserId, bool isAtivoEmpresa, bool isAtivoEstabelecimento)
         {
             try
             {
-                var response = await _unitOfWork.EmpresasRepository.BuscarPorUser(UserId);
+                var response = await _unitOfWork.EmpresasRepository.BuscarEmpresa_Estabelecimentos(UserId, isAtivoEmpresa, isAtivoEstabelecimento);
+
                 if (response == null)
                     return NoContent();
                 return Ok(response);
