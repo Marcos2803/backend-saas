@@ -39,6 +39,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "alcateiasolucoesemtecnologi
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2.Dependency", "2.Dependency", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "8.Middleware", "8.Middleware", "{4707E464-73BE-4030-ADC1-32DA1F8907B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "alcateiasolucoesemtecnologia.Middleware", "alcateiasolucoesemtecnologia.Middleware\alcateiasolucoesemtecnologia.Middleware.csproj", "{A836ACBF-A36F-474F-9289-9646018967B1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -77,6 +81,10 @@ Global
 		{AD2169C7-C607-44A2-B225-2FA81FC74E69}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AD2169C7-C607-44A2-B225-2FA81FC74E69}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AD2169C7-C607-44A2-B225-2FA81FC74E69}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A836ACBF-A36F-474F-9289-9646018967B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A836ACBF-A36F-474F-9289-9646018967B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A836ACBF-A36F-474F-9289-9646018967B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A836ACBF-A36F-474F-9289-9646018967B1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -93,6 +101,7 @@ Global
 		{12C69C78-3D73-4BF1-BAEF-13C0F0FC5C3A} = {750B4427-CD1B-46AE-BA29-EC94897A31F2}
 		{AD2169C7-C607-44A2-B225-2FA81FC74E69} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{02EA681E-C7D8-13C7-8484-4AC65E1B71E8} = {78EEF787-0DC3-4349-A218-767A8D475BE0}
+		{A836ACBF-A36F-474F-9289-9646018967B1} = {4707E464-73BE-4030-ADC1-32DA1F8907B2}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {6A72BF1B-4981-44D9-AEA9-1DA7D26F8B11}

@@ -6,6 +6,7 @@ using alcateiasolucoesemtecnologia.Domain.Jwt;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Base;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Jwt;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Configuration;
 
 namespace alcateiasolucoesemtecnologia.Repositories.Repository
@@ -102,6 +103,11 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         public async Task<int> CommitAsync()
         {
             return await _dataContexto.SaveChangesAsync();
+        }
+
+        public async Task<IDbContextTransaction> BeginTransactionAsync()
+        {
+            return await _dataContexto.Database.BeginTransactionAsync();
         }
     }
 }

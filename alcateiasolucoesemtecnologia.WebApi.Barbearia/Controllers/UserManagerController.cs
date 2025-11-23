@@ -3,6 +3,7 @@ using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.MessagesErros;
 using alcateiasolucoesemtecnologia.Domain.Services;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
+using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels.Usuarios;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -206,6 +207,29 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 }
 
 
+            }
+            else
+            {
+                return NotFound(new { message = "Nenhum resultado encontrado." });
+            }
+
+
+        }
+        [HttpGet("ObterUser")]
+        public async Task<IActionResult> ObterUser(string email)
+        {
+            var user = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(email);
+            if (user != null)
+            {
+                var model = new UsuarioRetornoViewModel
+                {
+                    Id = user.Id,
+                    PrimeiroNome = user.PrimeiroNome,
+                    UltimoNome = user.UltimoNome,
+                    Email = user.Email
+                    
+                };
+                return Ok(model);
             }
             else
             {

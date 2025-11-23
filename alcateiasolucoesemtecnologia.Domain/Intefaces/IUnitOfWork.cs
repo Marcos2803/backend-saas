@@ -1,5 +1,6 @@
 ﻿using alcateiasolucoesemtecnologia.Domain.Intefaces.Base;
 using alcateiasolucoesemtecnologia.Domain.Jwt;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace alcateiasolucoesemtecnologia.Domain.Intefaces
 {
@@ -20,6 +21,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IEstabelecimentosRepository EstabelecimentosRepository { get; }
         IEnderecoEstabelecimentoRepository EnderecoEstabelecimentoRepository { get; }
         Task Save();
+        Task<IDbContextTransaction> BeginTransactionAsync();
         Task<int> CommitAsync();
 
     }
