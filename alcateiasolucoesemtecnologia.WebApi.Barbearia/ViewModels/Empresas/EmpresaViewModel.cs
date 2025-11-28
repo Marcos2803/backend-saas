@@ -11,6 +11,7 @@
         public DateTime? DataCriacao { get; set; } = DateTime.Now;
         public DateTime? DataAt { get; set; }
         public bool? Ativo { get; set; }
+        public byte[]? Logo { get; set; }
         public string? UserId { get; set; }
         public EstabelecimentoViewModel? Estabelecimento { get; set; }
         public EnderecoEstabelecimentoViewModel? EnderecoEstabelecimento{ get; set; }

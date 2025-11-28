@@ -10,7 +10,7 @@
         public string? Email { get; set; }
         
         public int EmpresaId { get; set; }
-        public EnderecoEstabelecimentoViewModel? EnderecoEstabelecimento { get; set; }
+        public EnderecoEstabelecimentoViewModel? EnderecoEstabelecimentos { get; set; }
     }
 
 }

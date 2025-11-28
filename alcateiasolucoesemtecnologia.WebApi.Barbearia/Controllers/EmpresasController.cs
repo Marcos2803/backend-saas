@@ -107,6 +107,33 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
 
         }
-       
+        [HttpPut("AdicionarAlterarLogo")]
+        public async Task<IActionResult> AdicionarAlterarLogo(EmpresaViewModel model)
+        {
+            try
+            {
+                var empresa = await _unitOfWork.EmpresasRepository.BuscarPorId(model.EmpresaId);
+                if (empresa == null)
+                    return NotFound("Nenhum dados encontrado");
+
+                empresa.Logo = model.Logo;
+                await _unitOfWork.EmpresasRepository.Atualizar(empresa);
+                await _unitOfWork.CommitAsync();
+
+                return Ok("Logo atualizado com sucesso");
+
+            }
+            catch (Exception ex)
+            {
+
+                _logger.LogError(ex.Message, "Erro ao Adicionar o Logo da Empresa");
+                await _logsErrorRepository.Register(new LogsError
+                {
+                    DataLog = DateTime.Now,
+                    Message = ex.Message
+                });
+                return StatusCode(500, "Erro interno no servidor.");
+            }
+        }
     }
 }

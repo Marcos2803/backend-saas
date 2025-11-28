@@ -117,5 +117,16 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Base
             var type = value.GetType();
             return value.Equals(Activator.CreateInstance(type));
         }
+
+        public async Task<TEntity> BuscarPorId(object Id)
+        {
+            var key = _dataContexto.Model.FindEntityType(typeof(TEntity))?.FindPrimaryKey();
+
+            if (key == null)
+                throw new InvalidOperationException($"A entidade {typeof(TEntity).Name} não possui chave primária configurada.");
+
+            // FindAsync aceita array para chaves compostas
+            return await _dataContexto.Set<TEntity>().FindAsync(new[] { Id });
+        }
     }
 }
