@@ -17,5 +17,6 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities
         public Usuarios? Usuarios { get; set; }
         public byte[]? Logo { get; set; }
         public ICollection<Estabelecimentos>? Estabelecimentos { get; set; }
+        public Funcionarios? Funcionarios { get; set; }
     }
 }

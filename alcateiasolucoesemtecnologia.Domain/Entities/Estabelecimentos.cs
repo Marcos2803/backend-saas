@@ -16,7 +16,7 @@
         public int EnderecoEstabelecimentosId{ get; set; }
         public EnderecoEstabelecimentos? EnderecoEstabelecimentos { get; set; }
         public ICollection<UsuarioEstabelecimento>? UsuarioEstabelecimentos { get; set; }
-        
+        public ICollection<Funcionarios>? Funcionarios { get; set; }
 
     }
 }

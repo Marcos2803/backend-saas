@@ -20,6 +20,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         IEmpresasRepository EmpresasRepository { get; }
         IEstabelecimentosRepository EstabelecimentosRepository { get; }
         IEnderecoEstabelecimentoRepository EnderecoEstabelecimentoRepository { get; }
+        IFuncionariosRepository FuncionariosRepository { get; }
         Task Save();
         Task<IDbContextTransaction> BeginTransactionAsync();
         Task<int> CommitAsync();

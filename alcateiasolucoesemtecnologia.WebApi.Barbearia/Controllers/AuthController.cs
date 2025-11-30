@@ -280,9 +280,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
             catch (Exception ex)
             {
-
+                throw new Exception(ex.Message);
             }
-            return BadRequest();
+          
         }
         [HttpPost("ResetPassword")]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)

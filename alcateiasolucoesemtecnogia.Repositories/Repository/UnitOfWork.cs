@@ -1,4 +1,5 @@
 ﻿using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
+using alcateiasolucoesemtecnologia.Domain.Entities;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.Intefaces.Base;
@@ -32,6 +33,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         private IEmpresasRepository _empresaRepository;
         private IEstabelecimentosRepository _estabelecimentosRepository;
         private IEnderecoEstabelecimentoRepository _enderecoEstabelecimento;
+        private IFuncionariosRepository _funcionariosRepository;
         public UnitOfWork(
             DataContexto dataContexto,
             UserManager<Usuarios> userManager,
@@ -69,6 +71,8 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         public IEstabelecimentosRepository EstabelecimentosRepository => _estabelecimentosRepository ??= new EstabelecimentosRepository(_dataContexto);
 
         public IEnderecoEstabelecimentoRepository EnderecoEstabelecimentoRepository => _enderecoEstabelecimento ??= new EnderecoEstabelecimentoRepository(_dataContexto);
+
+        public IFuncionariosRepository FuncionariosRepository => _funcionariosRepository ??= new FuncionariosRepository(_dataContexto);
 
         public IBaseRepository<T> BaseRepository<T>() where T : class
         {

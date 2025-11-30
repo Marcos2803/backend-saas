@@ -64,12 +64,13 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 var estabelecimento = _mapper.Map<Estabelecimentos>(model.Estabelecimento);
                 var endereco = _mapper.Map<EnderecoEstabelecimentos>(model.EnderecoEstabelecimento);
 
-                if (mapper == null || estabelecimento == null || endereco == null)
+                if (mapper == null)
                     return BadRequest("Dados da Empresa, Estabelecimento ou Endereço não podem estarem vazios. Preencham todos os campos e tente novamente.");
                 int EmpresaId = 0;
                 var existeEmpresa = await _unitOfWork.EmpresasRepository.BuscarPorUser(model.UserId);
                 if (existeEmpresa == null)
                 {
+                    mapper.Ativo = true;
                     EmpresaId = await _unitOfWork.EmpresasRepository.Cadastrar(mapper);
                 }
                 else
@@ -77,20 +78,24 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     EmpresaId = existeEmpresa.EmpresaId;
                 }
 
-                  int EnderecoId = await _unitOfWork.EnderecoEstabelecimentoRepository.CadastrarRetornoId(endereco);
-
-                if (EmpresaId <= 0)
-                    return BadRequest("Houve um erro ao cadastrar a Empresa");
-                if (EnderecoId <= 0)
-                    return BadRequest("Houve um erro ao cadastrar o Endereço");
-
-                if (EmpresaId > 0 && EnderecoId > 0)
+                if(estabelecimento !=null || endereco != null)
                 {
+                    int EnderecoId = await _unitOfWork.EnderecoEstabelecimentoRepository.CadastrarRetornoId(endereco);
 
-                    estabelecimento.EmpresaId = EmpresaId;
-                    estabelecimento.EnderecoEstabelecimentosId = EnderecoId;
-                    await _unitOfWork.EstabelecimentosRepository.Cadastrar(estabelecimento);
+                    if (EmpresaId <= 0)
+                        return BadRequest("Houve um erro ao cadastrar a Empresa");
+                    if (EnderecoId <= 0)
+                        return BadRequest("Houve um erro ao cadastrar o Endereço");
+
+                    if (EmpresaId > 0 && EnderecoId > 0)
+                    {
+
+                        estabelecimento.EmpresaId = EmpresaId;
+                        estabelecimento.EnderecoEstabelecimentosId = EnderecoId;
+                        await _unitOfWork.EstabelecimentosRepository.Cadastrar(estabelecimento);
+                    }
                 }
+                  
 
                 return Ok("Cadastro efetuado com sucesso");
 
@@ -108,7 +113,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 
         }
         [HttpPut("AdicionarAlterarLogo")]
-        public async Task<IActionResult> AdicionarAlterarLogo(EmpresaViewModel model)
+        public async Task<IActionResult> AdicionarAlterarLogo(EmpresaLogoViewModel model)
         {
             try
             {
@@ -135,5 +140,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 return StatusCode(500, "Erro interno no servidor.");
             }
         }
+
+        
     }
 }

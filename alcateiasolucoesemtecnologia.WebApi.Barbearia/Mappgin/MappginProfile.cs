@@ -2,6 +2,7 @@
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels.Empresas;
+using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels.Funcionarios;
 using AutoMapper;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Mappgin
@@ -24,6 +25,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Mappgin
             CreateMap<EstabelecimentoViewModel, Estabelecimentos>().ReverseMap();
             CreateMap<EnderecoEstabelecimentoViewModel, EnderecoEstabelecimentos>().ReverseMap();
             CreateMap<UsuarioEstabelecimentoViewModel, UsuarioEstabelecimento>().ReverseMap();
+            CreateMap<CadastroFuncionarioViewModel, Funcionarios>().ReverseMap();
             //CreateMap<ProfilesViewModel, Profiles>()
             //    .ForMember(dest => dest.Avatar, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.Avatar)? Convert.FromBase64String(src.Avatar):null))
             //    .ReverseMap();
