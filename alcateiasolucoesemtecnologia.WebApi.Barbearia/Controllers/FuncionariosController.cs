@@ -40,7 +40,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 return Ok("Funcionario cadastrado com sucesso.");
             }
             catch (Exception ex)
-            {
+            { 
 
                 _logger.LogError(ex, "Erro ao cadastrar o Funcionarios.");
                 await _logsErrorRepository.Register(new LogsError
