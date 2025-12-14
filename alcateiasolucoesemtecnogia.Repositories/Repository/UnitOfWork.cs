@@ -34,6 +34,8 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         private IEstabelecimentosRepository _estabelecimentosRepository;
         private IEnderecoEstabelecimentoRepository _enderecoEstabelecimento;
         private IFuncionariosRepository _funcionariosRepository;
+        private ITipoUsuarioRepository _tipoUsuarioRepository;
+        private ITipoUsuarioContratoRepository _tipoUsuarioContratoRepository;
         public UnitOfWork(
             DataContexto dataContexto,
             UserManager<Usuarios> userManager,
@@ -73,6 +75,11 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         public IEnderecoEstabelecimentoRepository EnderecoEstabelecimentoRepository => _enderecoEstabelecimento ??= new EnderecoEstabelecimentoRepository(_dataContexto);
 
         public IFuncionariosRepository FuncionariosRepository => _funcionariosRepository ??= new FuncionariosRepository(_dataContexto);
+
+        public ITipoUsuarioContratoRepository TipoUsuarioContratoRepository => _tipoUsuarioContratoRepository??=new TipoUsuarioContratoRepository(_dataContexto);
+
+        public ITipoUsuarioRepository TipoUsuarioRepository => _tipoUsuarioRepository ??=new TipoUsuarioRepository(_dataContexto);
+        
 
         public IBaseRepository<T> BaseRepository<T>() where T : class
         {

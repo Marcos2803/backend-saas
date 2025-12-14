@@ -26,6 +26,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Mappgin
             CreateMap<EnderecoEstabelecimentoViewModel, EnderecoEstabelecimentos>().ReverseMap();
             CreateMap<UsuarioEstabelecimentoViewModel, UsuarioEstabelecimento>().ReverseMap();
             CreateMap<CadastroFuncionarioViewModel, Funcionarios>().ReverseMap();
+            CreateMap<TipoUsuarioViewModel, TipoUsuario>().ReverseMap();
             //CreateMap<ProfilesViewModel, Profiles>()
             //    .ForMember(dest => dest.Avatar, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.Avatar)? Convert.FromBase64String(src.Avatar):null))
             //    .ReverseMap();

@@ -17,6 +17,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities.Account
 
         public ICollection<ClienteSistemaUsuarios>? ClienteSistemaUsuarios { get; set; }
         public ICollection<UsuarioEstabelecimento>? UsuarioEstabelecimentos { get; set; }
+        public ICollection<TipoUsuario>? TipoUsuario { get; set; }
         public Empresas? Empresas { get; set; }
         public Funcionarios? Funcionarios { get; set; }
     }

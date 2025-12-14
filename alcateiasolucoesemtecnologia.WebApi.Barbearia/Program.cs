@@ -26,9 +26,11 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("DevelopmentCorsPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:3001", 
-            "http://192.168.0.195:3001", 
-            "http://www.alcateiabarbershop.com.br")
+        policy.WithOrigins("http://localhost:3001",
+            "http://192.168.0.195:3001",
+            "http://www.alcateiabarbershop.com.br",
+            "https://alcateiabarbershop.com.br",
+             "https://www.alcateiabarbershop.com.br")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -129,7 +131,7 @@ builder.Services.AddSwaggerGen(c =>
 
         Console.WriteLine("Erro ao configurar Swagger: " + ex.Message);
     }
-   
+
 });
 //Referencia para Dependencias 
 builder.Services.AddProjectDependencies();

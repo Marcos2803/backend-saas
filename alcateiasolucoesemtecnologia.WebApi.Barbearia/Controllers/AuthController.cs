@@ -80,7 +80,15 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                              mensagem: "Conta criada com sucesso!",
                              _logsErrorRepository
                              );
-                        return Ok(new { message = $"Conta criada com sucesso para, {models.PrimeiroNome}! {retorno}" });
+                        return Ok(new
+                        {
+                            success = true,
+                            message = $"Conta criada com sucesso, {models.PrimeiroNome}!",
+                            data = new
+                            {
+                                userId = mapper.Id
+                            }
+                        });
                     }
                     else
                     {

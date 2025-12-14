@@ -21,6 +21,8 @@ namespace alcateiasolucoesemtecnologia.infra.DependencyInjection
             services.AddScoped<IUsuarioEstabelecimentoRepository, UsuarioEstabelecimentoRepository>();
             services.AddScoped<ILogsErrorRepository, LogsErrorRepository>();
             services.AddScoped<IFuncionariosRepository, FuncionariosRepository>();
+            services.AddScoped<ITipoUsuarioContratoRepository, TipoUsuarioContratoRepository>();
+            services.AddScoped<ITipoUsuarioRepository, TipoUsuarioRepository>();
             
             return services;
         }
