@@ -49,7 +49,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 });
                 return StatusCode(500, "Erro interno no servidor.");
             }
-           
+
         }
         [HttpPost("CadastrarEmpresa")]
         public async Task<IActionResult> CadastrarEmpresa(EmpresaViewModel model)
@@ -78,7 +78,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     EmpresaId = existeEmpresa.EmpresaId;
                 }
 
-                if(estabelecimento !=null || endereco != null)
+                if (estabelecimento != null || endereco != null)
                 {
                     int EnderecoId = await _unitOfWork.EnderecoEstabelecimentoRepository.CadastrarRetornoId(endereco);
 
@@ -95,7 +95,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                         await _unitOfWork.EstabelecimentosRepository.Cadastrar(estabelecimento);
                     }
                 }
-                  
+
 
                 return Ok("Cadastro efetuado com sucesso");
 
@@ -133,6 +133,41 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 
                 _logger.LogError(ex.Message, "Erro ao Adicionar o Logo da Empresa");
                 await _logsErrorRepository.Register(new LogsError
+                { 
+                    DataLog = DateTime.Now,
+                    Message = ex.Message
+                });
+                return StatusCode(500, "Erro interno no servidor.");
+            }
+        }
+        [HttpGet("BuscarEmpresa")]
+        //[Authorize]
+        public async Task<IActionResult> BuscarEmpresa([FromQuery] string? razaoSocial, [FromQuery] string? proprietarioNome)
+        {
+            try
+            {
+
+                if (string.IsNullOrWhiteSpace(razaoSocial) &&
+                    string.IsNullOrWhiteSpace(proprietarioNome))
+                {
+                    var empresas = await _unitOfWork.EmpresasRepository.BuscarTodos();
+                    return Ok(empresas);
+                }
+
+                var empresa = await _unitOfWork.EmpresasRepository.BuscarEmpresa(razaoSocial, proprietarioNome);
+
+                if (empresa == null)
+                    return NotFound("Empresa não encontrada.");
+
+                return Ok(empresa);
+
+
+            }
+            catch (Exception ex)
+            {
+
+                _logger.LogError(ex.Message, "Erro ao buscar os dados da Empresa");
+                await _logsErrorRepository.Register(new LogsError
                 {
                     DataLog = DateTime.Now,
                     Message = ex.Message
@@ -141,6 +176,5 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
         }
 
-        
     }
 }

@@ -8,5 +8,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
         Task<int> Cadastrar(Empresas empresa);
         Task<Empresas> BuscarPorUser(string UserId);
         Task<Empresas> BuscarEmpresa_Estabelecimentos(string UserId, bool isAtivoEmpresa, bool isAtivoEstabelecimento);
+        Task<Empresas> BuscarEmpresa(string? razaoSocial, string? proprietarioNome);
+        Task<Empresas> BuscarEmpresaPorRegiao(string cidade, string regiao);
     }
 }

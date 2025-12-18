@@ -26,7 +26,6 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             _logsErrorRepository = logsErrorRepository;
         }
         [HttpPost("Cadastrar")]
-        [Authorize]
         public async Task<IActionResult> Cadastrar(TipoUsuarioViewModel model)
         {
             try
