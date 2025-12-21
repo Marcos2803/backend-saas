@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
+using System.Security.Claims;
 
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
@@ -26,12 +27,14 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ILogsErrorRepository _logsErrorRepository;
         private readonly SignInManager<Usuarios> _signInManager;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
         public AuthController(IUnitOfWork unitOfWork,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor,
             ILogsErrorRepository logsErrorRepository,
-            SignInManager<Usuarios> signInManager
+            SignInManager<Usuarios> signInManager,
+            IWebHostEnvironment webHostEnvironment
             )
         {
             _unitOfWork = unitOfWork;
@@ -39,6 +42,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             _httpContextAccessor = httpContextAccessor;
             _logsErrorRepository = logsErrorRepository;
             _signInManager = signInManager;
+            _webHostEnvironment = webHostEnvironment;
         }
         [AllowAnonymous]
         [HttpPost("SignUp")]
@@ -129,6 +133,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             return BadRequest(new { message = $"Ocorreu um erro interno. Tente novamente mais tarde." });
         }
         [HttpPost("SignIn")]
+        [AllowAnonymous]
         public async Task<IActionResult> SignIn([FromBody] UsuariosSignInViewModel model)
         {
             try
@@ -156,10 +161,27 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     var token = await _unitOfWork.GenerateJwtTokenrRepository.CreateToken(mapper); //GenerateJwtToken(user);
                     var tokenHandler = new JwtSecurityTokenHandler();
                     var jsonToken = tokenHandler.ReadToken(token) as JwtSecurityToken;
+
+                    //PRODUCAO
+                    if (_webHostEnvironment.IsProduction())
+                    {
+                        Response.Cookies.Append("authToken", token, new CookieOptions
+                        {
+                            HttpOnly = true,
+                            Secure = true, // true em produção HTTPS
+                            SameSite = SameSiteMode.None, // OBRIGATÓRIO para frontend separado
+                            Path = "/",                  // OBRIGATÓRIO
+                            Expires = jsonToken?.ValidTo
+                        });
+
+                        return Ok(new { success = true });
+                    }
+                   
+                    // Em Desenvolvimento
                     return Ok(
                         new
                         {
-                            token,
+                           // token,
                             TokenExpiraEm = jsonToken?.ValidTo,
                             UserName = model.UserName,
                             Name = $"{ckeckUser.PrimeiroNome} {ckeckUser.UltimoNome}"
@@ -424,6 +446,17 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
         }
 
-        
+        [Authorize]
+        [HttpGet("whoami")]
+        public IActionResult WhoAmI()
+        {
+            return Ok(new
+            {
+                IsAuthenticated = User.Identity?.IsAuthenticated,
+                UserId = User.FindFirstValue(ClaimTypes.NameIdentifier),
+                Roles = User.FindAll(ClaimTypes.Role).Select(r => r.Value)
+            });
+        }
+
     }
 }

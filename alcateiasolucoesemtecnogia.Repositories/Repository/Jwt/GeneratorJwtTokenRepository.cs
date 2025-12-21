@@ -66,7 +66,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository.Jwt
             {
                 claims.Add(new Claim("FullName", nomeCompleto));
             }
-
+           
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]));
             if (key == null || key.KeySize <= 0)
             {
