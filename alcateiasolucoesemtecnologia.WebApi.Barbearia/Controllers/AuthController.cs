@@ -176,16 +176,30 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 
                         return Ok(new { success = true });
                     }
-                   
-                    // Em Desenvolvimento
-                    return Ok(
-                        new
+                    if (_webHostEnvironment.IsDevelopment())
+                    {
+                        Response.Cookies.Append("authToken", token, new CookieOptions
                         {
-                           // token,
-                            TokenExpiraEm = jsonToken?.ValidTo,
-                            UserName = model.UserName,
-                            Name = $"{ckeckUser.PrimeiroNome} {ckeckUser.UltimoNome}"
+                            HttpOnly = true,
+                            Secure = false, // true em produção HTTPS
+                            SameSite = SameSiteMode.Lax, // OBRIGATÓRIO para frontend separado
+                            Path = "/",                  // OBRIGATÓRIO
+                            Expires = jsonToken?.ValidTo
                         });
+
+                        return Ok(
+                               new
+                               {
+                                   //token,
+
+                                   UserName = model.UserName,
+                                   Name = $"{ckeckUser.PrimeiroNome} {ckeckUser.UltimoNome}"
+                               });
+
+                    }
+
+                    // Em Desenvolvimento
+
                 }
                 if (result.IsLockedOut)
                 {
@@ -312,7 +326,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             {
                 throw new Exception(ex.Message);
             }
-          
+
         }
         [HttpPost("ResetPassword")]
         public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
@@ -454,8 +468,85 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             {
                 IsAuthenticated = User.Identity?.IsAuthenticated,
                 UserId = User.FindFirstValue(ClaimTypes.NameIdentifier),
+                Email = User.Identity?.Name,
                 Roles = User.FindAll(ClaimTypes.Role).Select(r => r.Value)
             });
+        }
+
+        [HttpPost("Token")]
+        [AllowAnonymous]
+        public async Task<IActionResult> Token([FromBody] UsuariosSignInViewModel model)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Dados de login inválidos.");
+                }
+                var mapper = _mapper.Map<Usuarios>(model);
+                var ckeckUser = await _unitOfWork.UsuariosRepository.FindUserByEmailAsync(model.UserName);
+
+                if (ckeckUser == null)
+                {
+                    return Unauthorized(new { message = ErrorMessages.CustomMessage("Usuário não autorizado!") });
+                }
+                if (!await _unitOfWork.UsuariosRepository.IsEmailConfirmedAsync(ckeckUser))
+                {
+                    return Unauthorized(new { message = "E-mail não confirmado. Sua conta ainda esta em processo validação. Entre em contado com o administrador." });
+                }
+
+                var result = await _unitOfWork.UsuariosRepository.SignInManager(mapper, model.Password);
+
+                if (result.Succeeded)
+                {
+                    var token = await _unitOfWork.GenerateJwtTokenrRepository.CreateToken(mapper); //GenerateJwtToken(user);
+                    var tokenHandler = new JwtSecurityTokenHandler();
+                    var jsonToken = tokenHandler.ReadToken(token) as JwtSecurityToken;
+
+
+                    // Em Desenvolvimento
+                    return Ok(
+                        new
+                        {
+                            token,
+
+                        });
+                }
+                if (result.IsLockedOut)
+                {
+                    return Unauthorized(new { message = "Conta bloqueada. Tente novamente mais tarde." });
+                }
+                return Unauthorized(new { message = "Falha na autenticação. Verifique suas credenciais." });
+            }
+            catch (Exception ex)
+            {
+                var httpContext = _httpContextAccessor.HttpContext;
+                await ErrorLoggerService.LogErrorAsync(
+                    _unitOfWork,
+                    "SignIn",
+                    ex.Message,
+                    null,
+                    httpContext
+                    );
+                return StatusCode(500, new { message = "Ocorreu um erro interno ao tentar realizar o login." });
+            }
+
+        }
+
+        [Authorize]
+        [HttpPost("Logout")]
+        public IActionResult Logout()
+        {
+            Response.Cookies.Append("authToken", "", new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,        // true em produção
+                SameSite = SameSiteMode.None,
+                Path = "/",
+                Expires = DateTime.UtcNow.AddDays(-1) // expira imediatamente
+            });
+
+            return Ok(new { success = true });
         }
 
     }
