@@ -9,6 +9,6 @@
         public string? Bairro { get; set; }
         public string? Cidade { get; set; }
         public string? Estado {  get; set; }
-        public Estabelecimentos? Estabelecimentos { get; set; }
+        public ICollection<Estabelecimentos>? Estabelecimentos { get; set; }
     }
 }

@@ -33,8 +33,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                .IsRequired();
 
             builder.HasOne(e=>e.EnderecoEstabelecimentos)
-                .WithOne(e=>e.Estabelecimentos)
-                .HasForeignKey<Estabelecimentos>(e=>e.EnderecoEstabelecimentosId)
+                .WithMany(e=>e.Estabelecimentos)
+                .HasForeignKey(e=>e.EnderecoEstabelecimentosId)
                 .OnDelete(DeleteBehavior.Cascade);
 
            

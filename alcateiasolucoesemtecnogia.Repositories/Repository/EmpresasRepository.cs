@@ -3,6 +3,7 @@ using alcateiasolucoesemtecnologia.Domain.Entities;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Base;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace alcateiasolucoesemtecnologia.Repositories.Repository
 {
@@ -25,6 +26,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             if (!string.IsNullOrWhiteSpace(proprietarioNome))
                 query = query.Where(x => x.ProprietarioNome.Contains(proprietarioNome));
 
+           
             return await query.FirstOrDefaultAsync();
 
         }
@@ -32,6 +34,53 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         public async Task<Empresas> BuscarEmpresaPorRegiao(string cidade, string regiao)
         {
             throw new NotImplementedException();
+        }
+
+        public async Task<IEnumerable<Empresas>> BuscarEmpresaVisitantes(string? razaoSocial, string? proprietarioNome)
+        {
+            
+            return await _dataContexto.Set<Empresas>()
+                    .Where(e =>  e.Ativo == true)
+                    .Select(e => new Empresas
+                    {
+                        Logo = e.Logo,
+                        EmpresaId = e.EmpresaId,
+                        RazaoSocial = e.RazaoSocial,
+                        ProprietarioNome = e.ProprietarioNome,
+                        CNPJ = e.CNPJ,
+                        Telefone = e.Telefone,
+                        Email = e.Email,
+                        Ativo = e.Ativo,
+                        DataCriacao = e.DataCriacao,
+                        
+                        Estabelecimentos = e.Estabelecimentos!
+                            .Where(est => est.Ativo == true)
+                            .Select(est => new Estabelecimentos
+                            {
+                                EstabelecimentoId = est.EstabelecimentoId,
+                                NomeFantasia = est.NomeFantasia,
+                                RazaoSocial = est.RazaoSocial,
+                                CNPJ = est.CNPJ,
+                                Telefone = est.Telefone,
+                                Email = est.Email,
+                                Ativo = est.Ativo,
+                                EnderecoEstabelecimentos = new EnderecoEstabelecimentos
+                                {
+                                    Id = est.EnderecoEstabelecimentos!.Id,
+                                    Cidade = est.EnderecoEstabelecimentos.Cidade,
+                                    Estado = est.EnderecoEstabelecimentos.Estado,
+                                    Bairro = est.EnderecoEstabelecimentos.Bairro,
+                                    Rua = est.EnderecoEstabelecimentos.Rua,
+                                    Numero = est.EnderecoEstabelecimentos.Numero,
+                                    Cep = est.EnderecoEstabelecimentos.Cep
+                                }
+                            })
+                            .ToList()
+                    })
+                    .ToListAsync();
+
+
+
         }
 
         public async Task<Empresas?> BuscarEmpresa_Estabelecimentos(string UserId, bool isAtivoEmpresa, bool isAtivoEstabelecimento)

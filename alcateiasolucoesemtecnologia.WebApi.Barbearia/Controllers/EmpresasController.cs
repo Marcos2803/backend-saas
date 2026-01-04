@@ -146,22 +146,14 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
         public async Task<IActionResult> BuscarEmpresa([FromQuery] string? razaoSocial, [FromQuery] string? proprietarioNome)
         {
             try
+            
             {
+                var empresas = await _unitOfWork.EmpresasRepository.BuscarEmpresaVisitantes(razaoSocial, proprietarioNome);
+                if (empresas == null)
+                    return NotFound("Nenhuma empresa encontrada.");
+                return Ok(empresas);
 
-                if (string.IsNullOrWhiteSpace(razaoSocial) &&
-                    string.IsNullOrWhiteSpace(proprietarioNome))
-                {
-                    var empresas = await _unitOfWork.EmpresasRepository.BuscarTodos();
-                    return Ok(empresas);
-                }
-
-                var empresa = await _unitOfWork.EmpresasRepository.BuscarEmpresa(razaoSocial, proprietarioNome);
-
-                if (empresa == null)
-                    return NotFound("Empresa não encontrada.");
-
-                return Ok(empresa);
-
+               
 
             }
             catch (Exception ex)

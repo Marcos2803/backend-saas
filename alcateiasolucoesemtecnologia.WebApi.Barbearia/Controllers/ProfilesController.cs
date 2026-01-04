@@ -182,8 +182,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     Cidade = model.Cidade,
                     Estado = model.Estado
                 });
+                await _unitOfWork.CommitAsync();
 
-               return Ok(new { message = "Endereço atualizado com sucesso!" });
+                return Ok(new { message = "Endereço atualizado com sucesso!" });
 
             }
             catch (Exception)

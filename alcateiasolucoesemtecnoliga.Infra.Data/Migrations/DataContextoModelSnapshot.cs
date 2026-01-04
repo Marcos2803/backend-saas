@@ -742,26 +742,31 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Bairro")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(50)");
 
                     b.Property<string>("Cep")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(20)");
 
                     b.Property<string>("Cidade")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(50)");
 
                     b.Property<string>("Estado")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(2)");
 
                     b.Property<int>("Numero")
                         .HasColumnType("int");
 
                     b.Property<string>("Rua")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(50)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("EnderecoEstabelecimentos");
+                    b.ToTable("EnderecoEstabelecimentos", (string)null);
                 });
 
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", b =>
@@ -811,8 +816,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.HasIndex("EmpresaId");
 
-                    b.HasIndex("EnderecoEstabelecimentosId")
-                        .IsUnique();
+                    b.HasIndex("EnderecoEstabelecimentosId");
 
                     b.ToTable("Estabelecimentos", (string)null);
                 });
@@ -1363,8 +1367,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.EnderecoEstabelecimentos", "EnderecoEstabelecimentos")
-                        .WithOne("Estabelecimentos")
-                        .HasForeignKey("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", "EnderecoEstabelecimentosId")
+                        .WithMany("Estabelecimentos")
+                        .HasForeignKey("EnderecoEstabelecimentosId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

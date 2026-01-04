@@ -63,6 +63,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Contexto
             builder.Entity<Funcionarios>(new FuncionariosConfiguration().Configure);
             builder.Entity<TipoUsuario>(new TipoUsuarioConfiguration().Configure);
             builder.Entity<TipoUsuarioContrato>(new TipoUsuarioContratoConfiguration().Configure);
+            builder.Entity<EnderecoEstabelecimentos>(new EnderecoEstabelecimentosConfiguration().Configure);
             builder.Entity<ClienteSistemaResultadoDashboards>().HasNoKey();
             builder.Entity<Roles>().HasNoDiscriminator();
             builder.Entity<AvatarCliente>().ToView(null);
