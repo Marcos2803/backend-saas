@@ -869,7 +869,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.Property<string>("Rg")
                         .IsRequired()
-                        .HasColumnType("varchar(10)");
+                        .HasColumnType("varchar(12)");
 
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -879,8 +879,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.HasIndex("CargoId")
                         .IsUnique();
 
-                    b.HasIndex("EmpresaId")
-                        .IsUnique();
+                    b.HasIndex("EmpresaId");
 
                     b.HasIndex("EstabelecimentoId");
 
@@ -1386,8 +1385,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Empresas", "Empresas")
-                        .WithOne("Funcionarios")
-                        .HasForeignKey("alcateiasolucoesemtecnologia.Domain.Entities.Funcionarios", "EmpresaId")
+                        .WithMany("Funcionarios")
+                        .HasForeignKey("EmpresaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

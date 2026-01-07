@@ -18,7 +18,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                 .IsRequired();
 
             builder.Property(x => x.Rg)
-                .HasColumnType("varchar(10)")
+                .HasColumnType("varchar(12)")
                 .IsRequired();
 
             builder.Property(x => x.Cpf_Cnpj)
@@ -45,8 +45,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
                .OnDelete(DeleteBehavior.Restrict); 
 
             builder.HasOne(u => u.Empresas)
-               .WithOne(e => e.Funcionarios)
-               .HasForeignKey<Funcionarios>(e => e.EmpresaId)
+               .WithMany(e => e.Funcionarios)
+               .HasForeignKey(e => e.EmpresaId)
                .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(x => x.Estabelecimentos)

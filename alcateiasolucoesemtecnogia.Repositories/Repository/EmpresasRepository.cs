@@ -4,6 +4,7 @@ using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Repositories.Repository.Base;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace alcateiasolucoesemtecnologia.Repositories.Repository
 {
@@ -30,7 +31,7 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
             return await query.FirstOrDefaultAsync();
 
         }
-
+ 
         public async Task<Empresas> BuscarEmpresaPorRegiao(string cidade, string regiao)
         {
             throw new NotImplementedException();
