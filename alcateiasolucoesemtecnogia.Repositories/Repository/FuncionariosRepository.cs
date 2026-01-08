@@ -19,6 +19,8 @@ namespace alcateiasolucoesemtecnologia.Repositories.Repository
         {
              var resultado = await _dataContexto.Set<Funcionarios>()
                 .Include(c=> c.Cargos)
+                .Include(e=> e.Empresas)
+                .Include(es=> es.Estabelecimentos)
                 .Where(f => f.EmpresaId == idEmpresa && f.EstabelecimentoId == idEstabelecimento)
                 .ToListAsync();
             return resultado;

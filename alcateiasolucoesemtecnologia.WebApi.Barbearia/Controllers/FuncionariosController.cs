@@ -57,14 +57,15 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 return StatusCode(500, "Erro interno no servidor.");
             }
         }
-        [HttpGet("ListarFuncionarios")]
-        public async Task<IActionResult> ListarFuncionarios(int idEmpresa, int idEstabelecimento)
+        [HttpGet("ObterFuncionarios")]
+        public async Task<IActionResult> ObterFuncionarios(int empresaId, int estabelecimentoId)
         {
             try
             {
-                var funcionarios = await _unitOfWork.FuncionariosRepository.BuscarFuncionariosPorEmpresaEstabelecimento(idEmpresa, idEstabelecimento);
-                if(funcionarios == null || !funcionarios.Any())
-                    return NotFound("Nenhum funcionario encontrado para a empresa e estabelecimento informados.");
+                var funcionarios = await _unitOfWork.FuncionariosRepository.BuscarFuncionariosPorEmpresaEstabelecimento(empresaId, estabelecimentoId);
+                if (funcionarios == null || !funcionarios.Any())
+                    return NotFound(new { sucesso = false, message = "Nenhum funcionario encontrado para a empresa e estabelecimento informados." });
+                { }
 
                 return Ok(funcionarios.Select(x => new
                 {
@@ -72,7 +73,9 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     x.NomeFuncionario,
                     x.Celular,
                     x.Email,
-                    x.Cargos?.Descricao
+                    x.Cargos?.Descricao,
+                    x.Empresas?.RazaoSocial,
+                    x.Estabelecimentos?.NomeFantasia
                    
                 }));
             }
