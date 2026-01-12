@@ -23,7 +23,7 @@ namespace alcateiasolucoesemtecnologia.infra.DependencyInjection
             services.AddScoped<IFuncionariosRepository, FuncionariosRepository>();
             services.AddScoped<ITipoUsuarioContratoRepository, TipoUsuarioContratoRepository>();
             services.AddScoped<ITipoUsuarioRepository, TipoUsuarioRepository>();
-            
+           
             return services;
         }
     }

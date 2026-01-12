@@ -6,6 +6,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities
     {
         public int Id { get; set; }
         public DateTime DataCriacao { get; set; }
+        public byte[]? Foto { get; set; }
         public string? NomeFuncionario { get; set; }
         public string? Rg { get; set; }
         public string? Cpf_Cnpj { get; set; }
@@ -22,6 +23,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Entities
         public int EstabelecimentoId { get; set; }
         public Empresas? Empresas { get; set; }
         public Estabelecimentos? Estabelecimentos{get; set;}
+        public ICollection<FuncionarioServicos>? FuncionarioServicos { get; set; }
 
     }
 }

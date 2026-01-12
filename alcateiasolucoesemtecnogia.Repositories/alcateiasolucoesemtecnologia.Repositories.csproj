@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\alcateiasolucoesemtecnoliga.Infra.Data\alcateiasolucoesemtecnoliga.Infra.Data.csproj" />
     <ProjectReference Include="..\alcateiasolucoesemtecnologia.Domain\alcateiasolucoesemtecnologia.Domain.csproj" />
+    <ProjectReference Include="..\alcateiasolucoesemtecnologia.Middleware\alcateiasolucoesemtecnologia.Middleware.csproj" />
   </ItemGroup>
 
 </Project>

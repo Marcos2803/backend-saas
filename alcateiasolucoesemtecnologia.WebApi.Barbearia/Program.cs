@@ -1,6 +1,7 @@
 using alcateiasolucoesemtecnoliga.Infra.Data.Contexto;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.infra.DependencyInjection;
+using alcateiasolucoesemtecnologia.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,8 @@ var envName = builder.Environment.EnvironmentName;
 
 builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
     .AddJsonFile($"appsettings.{envName}.json", optional: true, reloadOnChange: true);
+
+
 
 // CORS: configurar política nomeada
 builder.Services.AddCors(options =>
@@ -196,9 +199,12 @@ builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
+builder.Services.AddExceptionHandler<GlobalExceptionMiddleware>();
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
 
-app.UseCors("DevelopmentCorsPolicy");
+
 
 
 // Configure the HTTP request pipeline.
@@ -220,6 +226,8 @@ if (app.Environment.IsProduction())
 //{
 //    app.UseHttpsRedirection();
 //}
+app.UseExceptionHandler();
+app.UseCors("DevelopmentCorsPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

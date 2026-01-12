@@ -3,6 +3,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels.Funcionarios
 {
     public class CadastroFuncionarioViewModel
     {
+        public string? Foto { get; set; }
         public string? NomeFuncionario { get; set; }
         public string? Rg { get; set; }
         public string? Cpf_Cnpj { get; set; }

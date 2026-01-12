@@ -2,6 +2,7 @@
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels.Funcionarios;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
@@ -37,7 +38,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                
                 if(validarEstabelecimento.EmpresaId != validarFuncionarioParaEmpresa.EmpresaId)
                     return BadRequest("Estabelecimento não faz parte desta empresa.");
-
+                               
                 var mapper = _mapper.Map<Funcionarios>(model);
                 mapper.DataCriacao = DateTime.Now;
                 mapper.Ativo = true;
@@ -70,18 +71,70 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 return Ok(funcionarios.Select(x => new
                 {
                     x.Id,
+                    x.Usuarios?.Profiles?.FirstOrDefault()?.ClientesBlobs?.Blobs,
                     x.NomeFuncionario,
                     x.Celular,
                     x.Email,
                     x.Cargos?.Descricao,
                     x.Empresas?.RazaoSocial,
                     x.Estabelecimentos?.NomeFantasia
-                   
+
                 }));
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Erro ao listar os Funcionarios.");
+                await _logsErrorRepository.Register(new LogsError
+                {
+                    DataLog = DateTime.Now,
+                    Message = ex.Message
+                });
+                return StatusCode(500, "Erro interno no servidor.");
+            }
+
+            
+        }
+        [HttpPost("CadastrarServicoParaFuncionario")]
+        [Authorize()]
+        public async Task<IActionResult> CadastrarServicoParaFuncionario(FuncionarioServicosViewModel model)
+        {
+            try
+            {
+                var map = _mapper.Map<FuncionarioServicos>(model);
+                await _unitOfWork.FuncionariosRepository.CadastrarServicoFuncionario(map);
+                return Ok("Registro feito com sucesso.");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Erro ao obter o Funcionarios por Id.");
+                await _logsErrorRepository.Register(new LogsError
+                {
+                    DataLog = DateTime.Now,
+                    Message = ex.Message
+                });
+                return StatusCode(500, "Erro interno no servidor.");
+            }
+        }
+
+        [HttpGet("BuscarServicoParaFuncionario")]
+        [Authorize()]
+        public async Task<IActionResult> BuscarServicoParaFuncionario(int funcionarioId)
+        {
+            try
+            {
+               
+                var resultado = await _unitOfWork.FuncionariosRepository.BuscarServicosPorFuncionario(funcionarioId);
+                return Ok(resultado.Select(x => new
+                {
+                    x.Id,
+                    x.Preco,
+                    x.Duracao,
+                    x.Servicos!.NomeServico
+                }).ToList());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Erro ao obter o Funcionarios por Id.");
                 await _logsErrorRepository.Register(new LogsError
                 {
                     DataLog = DateTime.Now,

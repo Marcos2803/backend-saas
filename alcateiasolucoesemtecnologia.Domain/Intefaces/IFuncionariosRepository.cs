@@ -7,5 +7,7 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
     {
         Task<IEnumerable<Funcionarios?>> BuscarFuncionariosPorEmpresaEstabelecimento(int idEmpresa, int idEstabelecimento);
         Task<Funcionarios?> BuscarPorEstabelecimentoId(int idEmpresa);
+        Task CadastrarServicoFuncionario(FuncionarioServicos funcionarioServicos);
+        Task<IEnumerable<FuncionarioServicos>> BuscarServicosPorFuncionario(int funcionarioId);
     }
 }
