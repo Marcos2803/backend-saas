@@ -1020,6 +1020,28 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.ToTable("ProfilesResultados");
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ServicosEstalecimentos", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EstalecimentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Servico")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstalecimentId");
+
+                    b.ToTable("ServicosEstalecimentos", (string)null);
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ServicosPc", b =>
                 {
                     b.Property<int>("Id")
@@ -1483,6 +1505,17 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
                     b.Navigation("Usuarios");
                 });
 
+            modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.ServicosEstalecimentos", b =>
+                {
+                    b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", "Estabelecimentos")
+                        .WithMany("ServicosEstalecimentos")
+                        .HasForeignKey("EstalecimentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Estabelecimentos");
+                });
+
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.TipoUsuario", b =>
                 {
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.TipoUsuarioContrato", "TipoUsuarioContrato")
@@ -1593,6 +1626,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Estabelecimentos", b =>
                 {
                     b.Navigation("Funcionarios");
+
+                    b.Navigation("ServicosEstalecimentos");
 
                     b.Navigation("UsuarioEstabelecimentos");
                 });
