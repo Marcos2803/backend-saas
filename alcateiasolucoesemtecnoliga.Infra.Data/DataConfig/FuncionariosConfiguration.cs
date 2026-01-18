@@ -39,10 +39,10 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.DataConfig
 
             //Relacionamentos
 
-            builder.HasOne(u => u.Cargos)
-               .WithOne(e => e.Funcionarios)
-               .HasForeignKey<Funcionarios>(e => e.CargoId)
-               .OnDelete(DeleteBehavior.Restrict); 
+            builder.HasOne(f => f.Cargos)
+                   .WithMany(c => c.Funcionarios)
+                   .HasForeignKey(f => f.CargoId)
+                   .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(u => u.Empresas)
                .WithOne(e => e.Funcionarios)

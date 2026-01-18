@@ -5,5 +5,6 @@ namespace alcateiasolucoesemtecnologia.Domain.Intefaces
 {
     public interface IFuncionariosRepository:IBaseRepository<Funcionarios>
     {
+        Task<IEnumerable<Funcionarios>> BuscarFuncionarios();
     }
 }

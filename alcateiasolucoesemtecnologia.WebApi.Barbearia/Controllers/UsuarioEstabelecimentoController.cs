@@ -4,7 +4,6 @@ using alcateiasolucoesemtecnologia.Domain.Intefaces.Base;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels.Empresas;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Cryptography.Xml;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 {

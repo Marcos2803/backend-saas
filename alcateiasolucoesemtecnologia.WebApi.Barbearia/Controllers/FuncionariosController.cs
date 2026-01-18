@@ -51,5 +51,30 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 return StatusCode(500, "Erro interno no servidor.");
             }
         }
+
+        [HttpGet("FuncionariosAtivos")]
+        public async Task<IActionResult> BuscarFuncionarios()
+        {
+            try
+            {
+                var funcionarios = await _unitOfWork.FuncionariosRepository
+                    .BuscarFuncionarios();
+
+                return Ok(funcionarios);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Erro ao buscar funcionários ativos.");
+
+                await _logsErrorRepository.Register(new LogsError
+                {
+                    DataLog = DateTime.Now,
+                    Message = ex.Message
+                });
+
+                return StatusCode(500, "Erro interno no servidor.");
+            }
+        }
+
     }
 }

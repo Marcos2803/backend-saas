@@ -140,7 +140,5 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                 return StatusCode(500, "Erro interno no servidor.");
             }
         }
-
-        
     }
 }

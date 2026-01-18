@@ -5,7 +5,6 @@ using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.Domain.Messages;
 using alcateiasolucoesemtecnologia.Domain.MessagesErros;
 using alcateiasolucoesemtecnologia.Domain.Services;
-using alcateiasolucoesemtecnologia.Repositories.Repository;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
@@ -120,6 +119,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
             }
             return BadRequest(new { message = $"Ocorreu um erro interno. Tente novamente mais tarde." });
         }
+
         [HttpPost("SignIn")]
         public async Task<IActionResult> SignIn([FromBody] UsuariosSignInViewModel model)
         {

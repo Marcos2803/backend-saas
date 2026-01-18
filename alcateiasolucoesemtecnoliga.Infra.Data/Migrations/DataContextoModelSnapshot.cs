@@ -872,8 +872,7 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CargoId")
-                        .IsUnique();
+                    b.HasIndex("CargoId");
 
                     b.HasIndex("EmpresaId")
                         .IsUnique();
@@ -1336,8 +1335,8 @@ namespace alcateiasolucoesemtecnoliga.Infra.Data.Migrations
             modelBuilder.Entity("alcateiasolucoesemtecnologia.Domain.Entities.Funcionarios", b =>
                 {
                     b.HasOne("alcateiasolucoesemtecnologia.Domain.Entities.Cargos", "Cargos")
-                        .WithOne("Funcionarios")
-                        .HasForeignKey("alcateiasolucoesemtecnologia.Domain.Entities.Funcionarios", "CargoId")
+                        .WithMany("Funcionarios")
+                        .HasForeignKey("CargoId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

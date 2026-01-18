@@ -1,13 +1,11 @@
-﻿using alcateiasolucoesemtecnologia.Domain.Entities;
+﻿using System.Text.Json;
+using alcateiasolucoesemtecnologia.Domain.Entities;
 using alcateiasolucoesemtecnologia.Domain.Entities.Account;
 using alcateiasolucoesemtecnologia.Domain.Enumerables;
 using alcateiasolucoesemtecnologia.Domain.Intefaces;
 using alcateiasolucoesemtecnologia.WebApi.Barbearia.ViewModels;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using System.Linq;
-using System.Security.Cryptography.Xml;
-using System.Text.Json;
 
 namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
 {
@@ -148,9 +146,7 @@ namespace alcateiasolucoesemtecnologia.WebApi.Barbearia.Controllers
                     await _unitOfWork.BaseRepository<ClientesBlobs>().Atualizar(blobs);
                     await _unitOfWork.CommitAsync();
                     return Ok(new { message = "Avatar atualizado com sucesso." });
-                }
-
-                    
+                }                  
 
             }
             catch (Exception)
