@@ -1,0 +1,25 @@
+﻿
+using fourfit.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace fourfit.Infra.Data.DataConfig
+{
+    public class ClientesSistemasUsuariosConfiguration : IEntityTypeConfiguration<ClienteSistemaUsuarios>
+    {
+        public void Configure(EntityTypeBuilder<ClienteSistemaUsuarios> builder)
+        {
+            builder.ToTable(nameof(ClienteSistemaUsuarios));
+            builder.HasKey(x=>x.Id);
+
+            builder.HasOne(u => u.ClientesSistema)
+                .WithMany(c => c.ClienteSistemaUsuarios)
+                .HasForeignKey(c => c.IdClienteSistema).IsRequired();
+
+            builder.HasOne(u => u.Usuarios)
+            .WithMany(usr => usr.ClienteSistemaUsuarios)
+            .HasForeignKey(u => u.UserId).IsRequired();
+
+        }
+    }
+}

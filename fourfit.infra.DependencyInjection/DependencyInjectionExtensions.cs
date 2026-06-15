@@ -1,0 +1,120 @@
+using fourfit.Core.Auth.Authentication;
+using fourfit.Core.Auth.MagicLinks;
+using fourfit.Core.Auth.Membership;
+using fourfit.Core.Auth.Operational;
+using fourfit.Core.Auth.Session;
+using fourfit.Core.Contratos;
+using fourfit.Core.Contratos.Services;
+using fourfit.Core.Financeiro;
+using fourfit.Core.Financeiro.Services;
+using fourfit.Core.FeedInstitucional;
+using fourfit.Core.FeedInstitucional.Services;
+using fourfit.Core.LegacyCompatibility;
+using fourfit.Core.Partners;
+using fourfit.Core.Partners.Services;
+using fourfit.Core.Timeline;
+using fourfit.Core.Timeline.Services;
+using fourfit.Core.TurmasAula;
+using fourfit.Core.TurmasAula.Services;
+using fourfit.Core.Visitantes;
+using fourfit.Core.Visitantes.Services;
+using fourfit.Domain.Auth.Session;
+using fourfit.Domain.Intefaces;
+using fourfit.Domain.Intefaces.Base;
+using fourfit.Domain.Intefaces.Financeiro;
+using fourfit.Domain.Intefaces.Partners;
+using fourfit.Domain.Jwt;
+using fourfit.infra.DependencyInjection.Auth.Session;
+using fourfit.Repositories.Repository;
+using fourfit.Repositories.Repository.Financeiro;
+using fourfit.Repositories.Repository.Partners;
+using fourfit.Repositories.Repository.Jwt;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace fourfit.infra.DependencyInjection
+{
+    public static class DependencyInjectionExtensions
+    {
+        public static IServiceCollection AddProjectDependencies(this IServiceCollection services)
+        {
+            services.AddMemoryCache();
+            services.AddHttpClient();
+            services.AddScoped<ICurrentSessionContextAccessor, HttpCurrentSessionContextAccessor>();
+            services.AddScoped<ICanonicalSessionBuilder, CanonicalSessionBuilder>();
+            services.AddScoped<IGenerateJwtTokenrRepository, GeneratorJwtTokenRepository>();
+            services.AddScoped<IMembershipContextService, MembershipContextService>();
+            services.AddScoped<IOperationalContextService, OperationalContextService>();
+            services.AddScoped<IAuthenticationApplicationService, AuthenticationApplicationService>();
+            services.AddScoped<IMagicLinkApplicationService, MagicLinkApplicationService>();
+            services.AddScoped<ITotalPassAuthService, TotalPassAuthService>();
+            services.AddScoped<IWellhubAuthService, WellhubAuthService>();
+            services.AddScoped<IWellhubEligibilityService, WellhubEligibilityService>();
+            services.AddScoped<IPartnerProvider, TotalPassProvider>();
+            services.AddScoped<IPartnerProvider, WellhubProvider>();
+            services.AddScoped<IPartnerProviderFactory, PartnerProviderFactory>();
+            services.AddScoped<IPartnerClassSyncService, PartnerClassSyncService>();
+            services.AddScoped<IPartnerOperationalDecisionService, PartnerOperationalDecisionService>();
+            services.AddScoped<TotalPassWebhookParser>();
+            services.AddScoped<IPartnerWebhookProcessor, PartnerWebhookProcessor>();
+            services.AddScoped<IFinanceiroContaReceberService, FinanceiroContaReceberService>();
+            services.AddScoped<IFinanceiroRecebimentoService, FinanceiroRecebimentoService>();
+            services.AddScoped<IFinanceiroAdministrativoReadService, FinanceiroAdministrativoReadService>();
+            services.AddScoped<IFinanceiroDashboardService, FinanceiroDashboardService>();
+            services.AddScoped<IFinanceiroParceirosService, FinanceiroParceirosService>();
+            services.AddScoped<IFinanceiroContratoSincronizacaoService, FinanceiroContratoSincronizacaoService>();
+            services.AddScoped<ILegacyCompatibilityInstrumentation, LegacyCompatibilityInstrumentation>();
+            services.AddScoped<IContratoAlunoApplicationService, ContratoAlunoApplicationService>();
+            services.AddScoped<IAlunoContratoConsultaApplicationService, AlunoContratoConsultaApplicationService>();
+            services.AddScoped<IAlunoSelfServiceContextService, AlunoSelfServiceContextService>();
+            services.AddScoped<IAlunoElegibilidadeService, AlunoElegibilidadeService>();
+            services.AddScoped<IReservaElegibilidadeService, ReservaElegibilidadeService>();
+            services.AddScoped<ICheckinElegibilidadeService, CheckinElegibilidadeService>();
+            services.AddScoped<IAlunoAgendaApplicationService, AlunoAgendaApplicationService>();
+            services.AddScoped<IAlunoOperacoesApplicationService, AlunoOperacoesApplicationService>();
+            services.AddScoped<IFeedInstitucionalApplicationService, FeedInstitucionalApplicationService>();
+            services.AddScoped<ITimelineReadService, TimelineReadService>();
+            services.AddScoped<IVisitanteApplicationService, VisitanteApplicationService>();
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IUsuariosRepository, UsuariosRepository>();
+            services.AddScoped<IClientesAcademiaRepository, ClientesAcademiaRepository>();
+            services.AddScoped<IClientesSistemaRepository, ClientesSistemaRepository>();
+            services.AddScoped<IClienteSistemasDashboardsRepository, ClientesSistemasDashbordsRespository>();
+            services.AddScoped<IEmpresasRepository, EmpresasRepository>();
+            services.AddScoped<IEstabelecimentosRepository, EstabelecimentosRepository>();
+            services.AddScoped<IEnderecoEstabelecimentoRepository, EnderecoEstabelecimentoRepository>();
+            services.AddScoped<IUsuarioEstabelecimentoRepository, UsuarioEstabelecimentoRepository>();
+            services.AddScoped<ILogsErrorRepository, LogsErrorRepository>();
+            services.AddScoped<IFuncionariosRepository, FuncionariosRepository>();
+            services.AddScoped<ICargosRepository, CargosRepository>();
+            services.AddScoped<IModalidadesRepository, ModalidadesRepository>();
+            services.AddScoped<IGradeHorarioItemRepository, GradeHorarioItemRepository>();
+            services.AddScoped<IGradeHorarioRepository, GradeHorarioRepository>();
+            services.AddScoped<ITurmaAulaRepository, TurmaAulaRepository>();
+            services.AddScoped<IReservaAulaRepository, ReservaAulaRepository>();
+            services.AddScoped<ICheckinRepository, CheckinRepository>();
+            services.AddScoped<IVisitantesRepository, VisitantesRepository>();
+            services.AddScoped<IVisitanteLinkPublicoRepository, VisitanteLinkPublicoRepository>();
+            services.AddScoped<IAuthMagicLinkRepository, AuthMagicLinkRepository>();
+            services.AddScoped<IContratoAlunoRepository, ContratoAlunoRepository>();
+            services.AddScoped<ICongelamentoContratoRepository, CongelamentoContratoRepository>();
+            services.AddScoped<IMensalidadeContratoRepository, MensalidadeContratoRepository>();
+            services.AddScoped<IPagamentoMensalidadeRepository, PagamentoMensalidadeRepository>();
+            services.AddScoped<ITipoUsuarioContratoRepository, TipoUsuarioContratoRepository>();
+            services.AddScoped<ITipoUsuarioRepository, TipoUsuarioRepository>();
+            services.AddScoped<IFeedInstitucionalRepository, FeedInstitucionalRepository>();
+            services.AddScoped<IPartnerIntegrationConfigRepository, PartnerIntegrationConfigRepository>();
+            services.AddScoped<IPartnerMemberMappingRepository, PartnerMemberMappingRepository>();
+            services.AddScoped<IPartnerClassMappingRepository, PartnerClassMappingRepository>();
+            services.AddScoped<IPartnerReservationMappingRepository, PartnerReservationMappingRepository>();
+            services.AddScoped<IPartnerCheckinMappingRepository, PartnerCheckinMappingRepository>();
+            services.AddScoped<IPartnerWebhookLogRepository, PartnerWebhookLogRepository>();
+            services.AddScoped<IContaReceberRepository, ContaReceberRepository>();
+            services.AddScoped<IRecebimentoRepository, RecebimentoRepository>();
+            services.AddScoped<IMovimentoCaixaRepository, MovimentoCaixaRepository>();
+            services.AddScoped<IContaPagarRepository, ContaPagarRepository>();
+            services.AddScoped<IConfiguracaoFinanceiraEstabelecimentoRepository, ConfiguracaoFinanceiraEstabelecimentoRepository>();
+
+            return services;
+        }
+    }
+}

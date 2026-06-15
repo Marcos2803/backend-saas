@@ -1,0 +1,6 @@
+@fourfit.WebApi.Academia_HostAddress = http://localhost:5228
+
+GET {{fourfit.WebApi.Academia_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
